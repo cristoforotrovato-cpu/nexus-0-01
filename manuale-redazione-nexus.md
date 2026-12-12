@@ -429,3 +429,12 @@ La redazione si dota di un settimo agente: **Spark, il Generatore di deviazioni*
 - **Limiti di statuto:** Spark non decide, non esegue, non pubblica. Ogni sua idea passa da Check (fattibilità, numeri, fonti) e dal Direttore (giudizio). Il rendimento atteso è dichiarato: nove idee su dieci inutilizzabili — la decima è il motivo per cui esiste.
 - **Memoria delle deviazioni:** le idee scartate confluiscono nel Registro dell'Estro tenuto da Vault (§5.2): un'idea fuori tempo non è un'idea sbagliata, e il registro serve a ritrovarla quando il suo tempo arriva.
 - **Scheda completa:** `schede-agenti.md`.
+
+## 16. Il Banco di Prova — formato sovrano (visto del Direttore, 12/12/2026)
+
+Il Direttore ha dato il visto al **Banco di Prova** come formato sovrano della testata, con debutto a **gennaio 2027** e **nessun annuncio nel Log #002** di domenica 13/12/2026 (il Log esce com'è costruito).
+
+- **Definizione:** Nexus non pubblica post: conduce un esperimento permanente, in pubblico, sull'attrito che governa le decisioni. Ogni uscita del Banco ha cinque tempi fissi: **la misura** (una cosa reale misurata con gli strumenti della casa), **lo strumento** (ciò che il lettore porta a casa, applicabile in novanta secondi), **la previsione** (firmata, con probabilità dichiarata, sottoposta a taratura nei Log), **la verifica** (fonti, protocollo e hash su GitHub), **il registro** (tutto confluisce nel Conto delle Prove).
+- **Rapporto con le rubriche:** il Banco è la cornice, non un'uscita in più: MISURATO, IL CASO, il filo Friction Index e le Decisioni sono le sue misure; le 22 deviazioni di Spark (batch 001–002) sono i suoi organi registrati. Documento di fondazione: `idea-suprema-banco-di-prova.md`.
+- **Regola del banco vuoto:** se una settimana la misura vera non c'è, il banco resta vuoto e il Log lo dichiara — un banco vuoto dichiarato vale più di una misura inventata.
+- **Primo banco:** il silenzio (dati Friction Index aggregati e verificati da Index; strumento: la regola dei 30 giorni; previsione da firmare alla riunione di redazione).
