@@ -420,3 +420,12 @@ La Collana Nexus (Edizione Integrale v1.0, luglio 2026) è la ricerca del Dirett
 - **Cosa resta fuori:** apparato accademico integrale in slide; FAR v1.0 e le sue bande; risultati del Vol. 7.00 come post singoli (materiale da registro e da Log di metodo); il Manifesto 1.00 come fonte di affermazioni (è una costituzione, non una prova); il Registro 0.00 come documento da riassumere (se ne importa il metodo: registro che si aggiorna solo in avanti, correzioni che non cancellano).
 
 *Versione del Manuale: v1.2 — 12/12/2026. Novità: §13 (legge GDPR, con voci 17–18 della checklist) e §14 (integrazione della Collana Nexus: rubrica MISURATO, IL CONTO DELLE PROVE, filo Friction Index, regole di citazione).*
+
+## 15. Spark — l'agente delle deviazioni (istituito dal Direttore, 12/12/2026)
+
+La redazione si dota di un settimo agente: **Spark, il Generatore di deviazioni**. Il suo mandato, nelle parole del Direttore: trovare idee fuori da ogni previsione logica — innovative, inesplorate, geniali e applicabili.
+
+- **Postura nel sistema:** Spark è la forma permanente della quota di sorpresa (§5): non un'eccezione settimanale ma un ruolo. Propone in batch (una riga per idea + perché è inesplorata + applicazione concreta con formato, costo e rischio).
+- **Limiti di statuto:** Spark non decide, non esegue, non pubblica. Ogni sua idea passa da Check (fattibilità, numeri, fonti) e dal Direttore (giudizio). Il rendimento atteso è dichiarato: nove idee su dieci inutilizzabili — la decima è il motivo per cui esiste.
+- **Memoria delle deviazioni:** le idee scartate confluiscono nel Registro dell'Estro tenuto da Vault (§5.2): un'idea fuori tempo non è un'idea sbagliata, e il registro serve a ritrovarla quando il suo tempo arriva.
+- **Scheda completa:** `schede-agenti.md`.
