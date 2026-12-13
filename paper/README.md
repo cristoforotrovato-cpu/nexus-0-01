@@ -6,12 +6,20 @@ Questa cartella è la **casa dei paper** della redazione: i documenti lunghi, ci
 
 | Programma | Di cosa si occupa | Stato | Paper | DOI | Pre-registrazioni |
 |---|---|---|---|---|---|
-| [Banco Italia AI](banco-italia-ai/) | Cosa chiede l'Italia all'AI: analisi del dataset pubblico Anthropic Institute (CC BY 4.0), previsioni firmate prima dei calcoli | Attivo — disegno e pre-registrazione in bozza depositabile | nessuno ancora | — (primo DOI alla prima release, dopo l'attivazione Zenodo) | 1 in bozza: «Il Rifiuto, firmato prima» (deposito OSF in attesa dei click del Direttore) |
+| [Banco Italia AI](banco-italia-ai/) | Cosa chiede l'Italia all'AI: analisi del dataset pubblico Anthropic Institute (CC BY 4.0), previsioni firmate prima dei calcoli | Attivo — disegno e pre-registrazione in bozza depositabile | nessuno ancora | — (nessun DOI del programma: la release n. 1 del repository, 13/12/2026, è la verifica rCD — vedi «Release del repository» sotto) | 1 in bozza: «Il Rifiuto, firmato prima» (deposito OSF in attesa dei click del Direttore) |
 | [Friction Index](friction-index/) | L'attrito nelle candidature di lavoro: 160 candidature, il silenzio come dato | Attivo — disegno v1, dataset sanificato | nessuno ancora | — | soglie e disegno v1 nel workspace; deposito da programmare |
 | [MISURATO](misurato/) | Misurare l'asimmetria iscrizione/cancellazione nei servizi (dark pattern) con protocollo a doppia codifica | Attivo — protocollo v1 | nessuno ancora | — | protocollo v1 nel workspace |
 | P contro NP | Laboratorio pubblico sul problema del Millennio: esercizi verificabili, mai promesse di soluzione | Attivo | nel suo repo dedicato | — | [github.com/cristoforotrovato-cpu/P-contro-NP](https://github.com/cristoforotrovato-cpu/P-contro-NP) |
 
 «—» significa esattamente questo: **non esiste ancora**. Nessun DOI viene scritto in questa tabella prima che Zenodo lo abbia emesso; nessun deposito viene dichiarato prima che il registro lo confermi. I placeholder onesti sono parte del formato.
+
+## Release del repository
+
+| Release | Data | Contenuto | DOI | Record Zenodo |
+|---|---|---|---|---|
+| n. 1 — `verifica-rcd-v1.0` | 13/12/2026 | Pacchetto di verifica computazionale rCD (cartella `verifica-rcd/` alla radice del repo): dati, script, risultati, pre-registrazione fuori campione | [10.5281/zenodo.25163676](https://doi.org/10.5281/zenodo.25163676) | [zenodo.org/records/25163676](https://zenodo.org/records/25163676) |
+
+Il DOI qui sopra è quello verificato del record. Zenodo mantiene anche un DOI di concetto per la serie delle release (punta sempre all'ultima versione): il suo valore non è ancora stato confermato sulla pagina del record, e non viene scritto finché non è verificato.
 
 ## Come si cita un paper Nexus
 
