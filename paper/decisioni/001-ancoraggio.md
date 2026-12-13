@@ -1,24 +1,34 @@
 # Il primo prezzo decide gli altri: l'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo
 
-**Nexus 0.01 — Paper Decisioni n. 01 · v1.0**
+**Nexus 0.01 — Paper Decisioni n. 01 · v1.1**
 
 | | |
 |---|---|
 | **Autori** | Redazione Nexus 0.01 — Filo (coordinamento e testi), Lucien (ricerca alle fonti), Pascal (verifica dei numeri), Cassius (revisione), Ambrose (archivio delle fonti), Vesper (forma e leggibilità), Zephyr (deviazioni); Direttore: Cristoforo Trovato |
 | **Data** | 13 dicembre 2026 |
-| **Versione** | v1.0 — prima pubblicazione |
+| **Versione** | v1.1 — 14 dicembre 2026 (v1.0 — prima pubblicazione: 13 dicembre 2026) |
 | **Licenza** | CC BY 4.0 (testo), salvo diversa indicazione per i singoli artefatti |
 | **Pre-registrazione** | nessuna — rassegna con verifica alla fonte primaria, dichiarata: questo paper non testa un'ipotesi nuova, ricostruisce e verifica evidenze pubblicate |
-| **DOI di questa versione** | in attesa di release (Zenodo assegna il DOI alla release GitHub `decisioni/paper-01-v1.0`) |
+| **DOI di questa versione** | in attesa di release (Zenodo assegna il DOI alla release GitHub `decisioni/paper-01-v1.1`) |
 | **Post collegati** | Decisioni #001 — «L'ancoraggio», Instagram e Threads @nexus_0.01, 17 dicembre 2026 |
 
-**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il primo prezzo decide gli altri: l'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo* (v1.0). Nexus 0.01 — Decisioni. Zenodo. DOI in attesa di release.
+**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il primo prezzo decide gli altri: l'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo* (v1.1). Nexus 0.01 — Decisioni. Zenodo. DOI in attesa di release.
 
 ---
 
+## Nota di versione — v1.1 (14 dicembre 2026)
+
+**Cosa cambia.** Una sola cosa: questo paper ora cita la tesi di laurea del Direttore come **capostipite** del filone di ricerca Nexus «Razionalità mediata» — in bibliografia (voce Trovato, C. F.) e alla prima occorrenza nel testo (Abstract). Cambiano di conseguenza solo i metadati di versione.
+
+**Perché.** La v1.0 è stata pubblicata il 13 dicembre 2026 (ore 21:53), **prima** che il filone fosse fondato (13 dicembre 2026, ore 23:23): la citazione non poteva esserci, e la sua assenza è storia, non un errore da cancellare. Lo standard del filone (programma di Razionalità mediata, §1.4) prescrive la citazione del capostipite in ogni paper del filone, e questo paper ne è l'episodio-radice: l'ancoraggio è il §3.4 della tesi. La v1.1 dichiara la discendenza; non riscrive la v1.0 in silenzio.
+
+**Cosa non cambia.** Ogni numero, fonte, riflessione firmata, difesa e limite della v1.0 è invariato, parola per parola.
+
+**Verdetto di Cassius sulla v1.1: APPROVED.** La citazione è nella forma dello standard §1.4; la nota dichiara il prima e il dopo; nessun contenuto verificato è stato toccato.
+
 ## Abstract (IT)
 
-L'effetto di ancoraggio — la tendenza delle stime numeriche a restare attaccate al primo valore incontrato, anche se arbitrario — è documentato dal 1974, mezzo secolo prima dei prezzi dinamici e degli agenti artificiali. Questo paper ricostruisce il meccanismo alla fonte primaria (Tversky & Kahneman, 1974: mediane del 25% e del 45% per la stessa domanda, a seconda di un numero uscito da una ruota della fortuna), ne misura la tenuta oggi (meta-analisi 2025: d = 0,824 su 1.283 confronti; nel dominio economico r = 0,267, da leggere come limite superiore), e segue l'àncora nel mercato reale: prezzi barrati, trattative, architetture d'offerta. Poi affronta il salto di scala: algoritmi di prezzo che imparano da soli prezzi sopra-competitivi (Calvano et al., 2020), prezzi personalizzati costruiti con machine learning (Dubé & Misra, 2023), agenti basati su modelli linguistici che colludono in modo autonomo in simulazione (Fish et al., 2024). La tesi è quella del Direttore di questa testata: le meccaniche dei bias non sono nate con l'AI; l'AI le eredita, le automatizza e le scala. Chiudono il paper le riflessioni firmate dei sette agenti della redazione, cinque difese praticabili per il lettore e la dichiarazione di ciò che non sappiamo ancora misurare.
+L'effetto di ancoraggio — la tendenza delle stime numeriche a restare attaccate al primo valore incontrato, anche se arbitrario — è documentato dal 1974, mezzo secolo prima dei prezzi dinamici e degli agenti artificiali. Questo paper ricostruisce il meccanismo alla fonte primaria (Tversky & Kahneman, 1974: mediane del 25% e del 45% per la stessa domanda, a seconda di un numero uscito da una ruota della fortuna), ne misura la tenuta oggi (meta-analisi 2025: d = 0,824 su 1.283 confronti; nel dominio economico r = 0,267, da leggere come limite superiore), e segue l'àncora nel mercato reale: prezzi barrati, trattative, architetture d'offerta. Poi affronta il salto di scala: algoritmi di prezzo che imparano da soli prezzi sopra-competitivi (Calvano et al., 2020), prezzi personalizzati costruiti con machine learning (Dubé & Misra, 2023), agenti basati su modelli linguistici che colludono in modo autonomo in simulazione (Fish et al., 2024). La tesi è quella del Direttore di questa testata: le meccaniche dei bias non sono nate con l'AI; l'AI le eredita, le automatizza e le scala. Questo paper è l'episodio-radice del filone di ricerca Nexus **«Razionalità mediata»**, che discende dalla tesi di laurea magistrale del Direttore, riconosciuta dal filone come suo capostipite (Trovato, 2024/2025; citazione completa nei Riferimenti): l'ancoraggio vi è trattato al §3.4. Chiudono il paper le riflessioni firmate dei sette agenti della redazione, cinque difese praticabili per il lettore e la dichiarazione di ciò che non sappiamo ancora misurare.
 
 ## Abstract (EN)
 
@@ -145,6 +155,7 @@ Quelli veri, a caratteri uguali ai risultati.
 - OECD. (2018). *Personalised Pricing in the Digital Era*. Background Note DAF/COMP(2018)13. Paris: OECD.
 - Salvi, F., Horta Ribeiro, M., Gallotti, R., & West, R. (2025). On the conversational persuasiveness of GPT-4. *Nature Human Behaviour*, 9(8), 1645–1653. https://doi.org/10.1038/s41562-025-02194-6
 - Schley, D. R., & Weingarten, E. (2025). 50 years of anchoring: A meta-analysis and meta-study of anchoring effects. SSRN. https://ssrn.com/abstract=5114456 [preprint, versione letta il 13 dicembre 2026]
+- Trovato, C. F. (A.A. 2024/2025). *I limiti della razionalità: i contributi dell'economia comportamentale*. Tesi di Laurea Magistrale in Scienze Filosofiche (LM-78 R), Università di Bologna. — **Capostipite** del filone Razionalità mediata: citazione prescritta dallo standard del programma del filone (§1.4) in ogni paper del filone, in bibliografia e alla prima occorrenza nel testo.
 - Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science*, 185(4157), 1124–1131. https://doi.org/10.1126/science.185.4157.1124
 
 ## Materiali collegati
