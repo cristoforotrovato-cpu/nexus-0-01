@@ -319,6 +319,17 @@ Ogni carosello è un percorso, non una pila di immagini. La regia lo costruisce 
 
 Dopo ogni pubblicazione, la redazione confronta il percorso previsto con i dati reali (completamento del carosello, slide di abbandono se disponibile, invii e salvataggi per slide quando gli insight lo permettono) e registra nel diario di regia: cosa ha guidato bene l'occhio, cosa lo ha perso, quale millimetro si sposta nel post successivo. Nessuna rivoluzione visiva a stagione: solo aggiustamenti cumulativi, come si accorda uno strumento.
 
+### 8.5 Addendum — La regola della semplicità IG (Direttore, 13/12/2026)
+
+Sul profilo Instagram i concetti devono essere **afferrati subito, anche da chi non è esperto del settore**. Il Direttore l'ha dettata correggendo la slide «Le leve» del kit Verifica #001 v2, giudicata troppo carica di informazioni: da oggi è regola generale di regia, e si applica a ogni slide di ogni carosello.
+
+- **Una slide = un concetto.** Se una slide dice due cose, una delle due esce e va nel paper (o in un'altra slide). Il respiro — gerarchia netta, pochi elementi, vuoto intorno — non è estetica: è la condizione perché il concetto arrivi.
+- **I numeri si dicono come si sentono.** La forma che una persona ripete a voce viene prima della forma esatta: «2 su 3» prima di «63,8%», «due terzi» prima della frazione. La precisione non si perde: scende di corpo, non di verità — conteggi esatti e attribuzione stanno in una riga di precisione in corpo minore, o nel paper.
+- **Le categorie si mostrano come le vede l'utente, non col nome tecnico.** Non «Scarsità» e «Urgenza» come etichette, ma le frasi reali delle interfacce: «Ne restano solo 2!», «L'offerta scade tra 04:59» — rese come elementi visivi riconoscibili (badge, contatori). Il nome tecnico vive nel paper, dove serve a chi studia.
+- **I conteggi di dettaglio stanno nel paper.** Distribuzioni, somme per categoria, blocchi di confronto con metro dichiarato: sono materia da paper (§§20–21), non da slide. In slide entra al massimo ciò che serve a giudicare il concetto della slide (§19: nel carosello ciò che serve a giudicare, nel paper ciò che serve a rifare).
+
+*Prima applicazione: slide 5 del kit Verifica #001 v2, rifatta la sera stessa (13/12/2026) — barre e conteggi sostituiti da «2 trappole su 3», una riga di spiegazione e i due elementi d'interfaccia; Visto rapido del Revisore sulla sola slide rifatta.*
+
 ---
 
 ## 9. L'EVOLUZIONE INTERATTIVA (struttura macroscopica)
@@ -509,6 +520,7 @@ Revisione di allineamento e bilanciamento, su direttiva del Direttore delle ore 
 - **Nuova §20 — Il metodo dell'incrocio.** Ogni paper dichiara i paper/dataset Nexus che incrocia; il Registro Unico traccia gli incroci; lo Stato delle ricerche trimestrale contiene almeno un'analisi incrociata; limite dichiarato: l'incrocio combina solo dati già verificati, coi limiti delle fonti madri.
 - **Nuova §21 — Dataset autorevoli.** Lo standard nato nella linea AI in Italia è generalizzato a tutta la testata: statistica istituzionale, peer review, documenti ufficiali, dataset con licenza verificata e DOI; registro delle fonti obbligatorio per ogni dataset; fonti fuori standard solo attribuite e mai base di affermazioni centrali. Aggiunte le voci di checklist 19–21 (incroci e licenze; fedeltà delle citazioni; gratuità dello strumento).
 - **Nuova §22 — Gratuità e GDPR esteso.** Gli strumenti e le strategie per i lettori sono e restano gratuiti, in ogni formato futuro. La legge GDPR di §13 è richiamata ed estesa a tutte le sezioni nuove, con divieto specifico: nessun incrocio può abbassare le soglie di aggregazione o ri-identificare dati anonimizzati.
+- **Addendum §8.5 — Regola della semplicità IG (Direttore, 13/12/2026, ore 23:12).** Dalla correzione sulla slide «Le leve» del kit Verifica #001 v2 (troppo carica): una slide = un concetto; i numeri si dicono come si sentono («2 su 3» prima di «63,8%»); le categorie si mostrano come le vede l'utente, non col nome tecnico; i conteggi di dettaglio stanno nel paper. Prima applicazione la sera stessa: slide 5 del kit Verifica #001 v2 rifatta e vista dal Revisore.
 - **Indice e intestazione aggiornati** (v1.3, sezioni §12–§22 ora tutte in indice); richiusa la riga «Fine del manuale» a edizione 1.3.
 - **Precedenze dichiarate in questa edizione:** §17 (verificabilità > ampiezza) · §18 (i dark pattern come sotto-tema prevalgono sulla loro precedente collocazione come linea autonoma nella progettazione, che è documento subordinato) · §13 resta legge e prevale su ogni sezione nuova in materia di dati personali.
 
