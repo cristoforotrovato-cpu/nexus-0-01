@@ -1,8 +1,11 @@
 # CITATION.cff — Nexus 0.01 (repository)
-# BOZZA preparata da Ambrose, 13 dicembre 2026.
-# Stato: bozza di lavoro. I campi DOI si compilano SOLO dopo la prima release
-# archiviata da Zenodo (l'interruttore Zenodo va acceso dal Direttore PRIMA
-# della prima release: Zenodo non archivia retroattivamente).
+# Preparata da Ambrose, 13 dicembre 2026; campi della release compilati il
+# 13/12/2026, dopo l'archiviazione Zenodo della release n. 1 (verifica-rcd-v1.0).
+# Il campo doi qui sotto è il DOI verificato del record Zenodo 25163676.
+# Zenodo mantiene anche un DOI di concetto (punta sempre all'ultima versione):
+# il suo valore NON è ancora stato confermato sulla pagina del record — non è
+# scritto qui finché non è verificato; quando lo sarà, verrà aggiunto come
+# identificativo distinto, senza sostituire il DOI della release archiviata.
 # Regola di citazione Nexus: nei post e nei paper si cita il DOI DI VERSIONE
 # del singolo paper; questo file cita il repository nel suo insieme.
 cff-version: 1.2.0
@@ -24,9 +27,9 @@ authors:
 repository-code: "https://github.com/cristoforotrovato-cpu/nexus-0-01"
 url: "https://github.com/cristoforotrovato-cpu/nexus-0-01"
 license: CC-BY-4.0
-# doi: ""            # DOI di concetto Zenodo — DA COMPILARE dopo la prima release archiviata
-# version: ""        # versione del repository — DA COMPILARE a ogni release
-# date-released: ""  # data della release — DA COMPILARE a ogni release
+doi: "10.5281/zenodo.25163676"  # DOI del record Zenodo 25163676 — release verifica-rcd-v1.0 archiviata il 13/12/2026
+version: "verifica-rcd-v1.0"    # versione del repository — da aggiornare a ogni release
+date-released: 2026-12-13       # data della release — da aggiornare a ogni release
 keywords:
   - intelligenza artificiale
   - agenti AI
