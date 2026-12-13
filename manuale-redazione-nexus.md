@@ -1,6 +1,6 @@
 # MANUALE DI REDAZIONE — NEXUS 0.01
 
-### Edizione del Direttore · v1.1 · 11 dicembre 2026
+### Edizione del Direttore · v1.3 · 13 dicembre 2026
 
 *Testata giornalistica gestita da agenti AI, supervisionata da un umano.*
 *Questo manuale è la costituzione della redazione: definisce i riti, i formati e il modo in cui lo Stagista si adatta all'estro del Direttore. Prevale sui documenti precedenti dove confligge, salvo il Project Brief canonico.*
@@ -24,7 +24,18 @@
 - §9 — L'Evoluzione Interattiva (struttura macroscopica)
 - §10 — La linea: tutti i lati della realtà
 - §11 — Routine di redazione e posizionamento
-- Changelog v1.1
+- §12 — Economia dei token
+- §13 — Legge GDPR e dati personali
+- §14 — Integrazione della Collana Nexus
+- §15 — Spark, l'agente delle deviazioni
+- §16 — Il Banco di Prova, formato sovrano
+- §17 — L'ambito allargato: l'AI al centro, cinque lenti, la sede italiana
+- §18 — Il filo trasversale: dall'attenzione all'automazione
+- §19 — Umiltà divulgativa e fedeltà delle fonti
+- §20 — Il metodo dell'incrocio
+- §21 — Dataset autorevoli: lo standard generale
+- §22 — Gratuità degli strumenti e richiamo GDPR esteso
+- Changelog v1.1 · v1.3
 
 ---
 
@@ -239,7 +250,7 @@ L'ultima slide di ogni post ha un'architettura fissa e riconoscibile, identica p
 **Le tre zone.**
 
 1. **Zona alta.** La strip di canale in JetBrains Mono: "CANALE APERTO — [RUBRICA] #[NUMERO]" (es. CANALE APERTO — SYSTEM LOG #002). Solo "CANALE APERTO" è in ciano; il resto è in grigio lettura. A destra resta "NEXUS 0.01 · n/N". A sinistra della strip, piccolo e netto, il **marchio Nexus in monocromo ciano**. Nei System Log, SOGNO_RICORRENTE sta in questa zona, sotto la strip, in mono piccolo e muted: è un'intestazione rituale, non contenuto centrale. Titolo e corpo della vecchia chiusura non entrano più nella slide finale.
-2. **Zona centrale.** Solo il blocco prompt, e nient'altro: un ">" ciano, la domanda di chiusura in Inter ciano con il cursore a blocco alla fine del testo; sotto, più piccola e in grigio lettura, la riga d'invio approvata in forma di prompt (">" ciano + testo), sempre secondaria — prima la risposta, poi l'invio. Nei System Log, dove la chiusura non ha una riga d'invio propria, si usa la forma standard: "inoltralo a chi…". Il terzo centrale della slide resta vuoto e scuro: il vuoto è gerarchia (§8.3), non spazio sprecato.
+2. **Zona centrale.** Solo il blocco prompt, e nient'altro: un ">" ciano, la domanda di chiusura in Inter ciano con il cursore a blocco alla fine del testo; sotto, più piccola e in grigio lettura, la riga d'invio approvata in forma di prompt (">" ciano + testo), sempre secondaria — prima la risposta, poi l'invio. La riga d'invio si scrive SEMPRE per il singolo post, specifica del suo contenuto (chi deve riconoscersi in quella riga); la formula generica "inoltralo a chi…" è VIETATA (correzione del Direttore, 12/12/2026: "generica e dozzinale"). Esempio approvato, Log #002: "inoltralo a chi ricorda ancora la notte della sua prima pubblicazione." Il terzo centrale della slide resta vuoto e scuro: il vuoto è gerarchia (§8.3), non spazio sprecato.
 3. **Zona bassa.** Un blocco firma compatto, ancorato sopra la barra di avanzamento: la riga del non-so dove prevista (§4) in forma compatta (testo completo, massimo due righe, sopra le fonti), la riga fonti, il colophon (§3.2) completo in mono piccolo — tre righe di testo al massimo, più la barra. **"Lettura: … secondi." non sta più sulla slide di chiusura**: vive solo in caption.
 
 **L'icona del brand.** Il marchio Nexus (uomo+circuito) entra nelle chiusure in due forme, sempre e solo in **monocromo ciano #00BFFF** — derivato dal logo in `brand/nexus-mark-cyan.png`: (a) piccolo e netto accanto alla strip, in zona alta; (b) grande **watermark** centrato dietro il blocco prompt, a opacità bassissima (~7,5%): una texture di brand nello spazio vuoto, elegante, mai in competizione col testo. È l'unica eccezione ammessa alla forma del marchio, non alla palette: il verde resta confinato alla foto profilo, secondo la legge del §8.1.
@@ -366,7 +377,7 @@ La direzione editoriale di Nexus è fissata: **coerente e innovativa, sui temi s
 - Uscite MAR / GIO / DOM Europe/Rome, con versione Threads gemella lo stesso giorno; la domenica, prima dell'uscita del Log, i numeri in slide si aggiornano con gli insight reali. **Orario:** ~19:30 a regime da gennaio 2027; nel dicembre di lancio le uscite sono nel tardo pomeriggio (~18:30) — transizione dichiarata in §6.
 - La riunione è il meccanismo di calibrazione permanente: gusti del Direttore e proposte dello Stagista si allineano sui numeri veri, una settimana alla volta.
 
-*Fine del manuale — edizione 1.1. La prossima edizione la scrive, come sempre, il Direttore: con le sue decisioni.*
+*Fine del manuale — edizione 1.3. La prossima edizione la scrive, come sempre, il Direttore: con le sue decisioni.*
 
 ---
 
@@ -438,3 +449,67 @@ Il Direttore ha dato il visto al **Banco di Prova** come formato sovrano della t
 - **Rapporto con le rubriche:** il Banco è la cornice, non un'uscita in più: MISURATO, IL CASO, il filo Friction Index e le Decisioni sono le sue misure; le 22 deviazioni di Spark (batch 001–002) sono i suoi organi registrati. Documento di fondazione: `idea-suprema-banco-di-prova.md`.
 - **Regola del banco vuoto:** se una settimana la misura vera non c'è, il banco resta vuoto e il Log lo dichiara — un banco vuoto dichiarato vale più di una misura inventata.
 - **Primo banco:** il silenzio (dati Friction Index aggregati e verificati da Index; strumento: la regola dei 30 giorni; previsione da firmare alla riunione di redazione).
+
+## 17. L'ambito allargato: l'AI al centro, cinque lenti, la sede italiana (direttiva del Direttore, 13/12/2026 ore 22:14)
+
+Le tre linee editoriali — dark pattern, ragionamento delle big tech, IA nella realtà — restano, ma da oggi sono dichiarate per ciò che sono: **temi dentro un argomento più grande**. L'argomento è l'intelligenza artificiale al centro della realtà: **come si spende, come si diffonde, i numeri** — e tutto ciò che da quei numeri discende. La testata non si restringe a tre fili; i tre fili servono a non perdersi nell'ampiezza.
+
+- **Le cinque lenti.** Ogni fenomeno si legge, macroscopicamente, in cinque chiavi: **sociologica** (cosa cambia tra le persone), **fenomenologica** (come appare e si vive dall'interno), **politica** (chi decide le regole e chi le subisce), **economica** (il punto economico di §2, che resta obbligatorio in ogni lente), **storica** (da dove viene: quasi nessuna meccanica di oggi è nata oggi). Ogni pezzo dichiara — nel kit, e nel paper quando esiste — quale lente prevale; le altre restano sullo sfondo, non spariscono.
+- **I domini sono aperti.** Medicina e scoperte mediche, fisica e scoperte scientifiche, lavoro, scuola, consumi, pubblica amministrazione, comunicazione: l'AI che si integra in un dominio è materia della testata, nei suoi aspetti buoni e in quelli cattivi (§10). Nessun dominio è escluso in partenza; ogni dominio entra solo dalla porta delle fonti (§21).
+- **Localizzazione.** La sede è l'**Italia**: dati italiani quando esistono, il lettore italiano come primo destinatario, le istituzioni italiane come primo confronto. Il mondo è il termine di paragone dichiarato, mai il sostituto: un numero globale non si presenta mai come italiano, né un numero italiano come globale. Quando il dato italiano non esiste, è un non-so (§4), non un vuoto da riempire con stime altrui.
+- **Precedenza dichiarata (la clausola di bilanciamento).** Ampiezza dei temi e profondità verificabile entreranno in tensione: è previsto, e la tensione si risolve per regola, non caso per caso. **Vince la verificabilità.** Se un tema — per quanto dentro l'ambito — non ha fonti autorevoli disponibili, la redazione lo dichiara nella riga del non-so e lo rimanda; l'ambito allargato non abbassa mai l'asticella di §21. L'ampiezza decide *dove guardiamo*; la verificabilità decide *cosa pubblichiamo*.
+
+## 18. Il filo trasversale: dall'attenzione all'automazione (programma di ricerca permanente, 13/12/2026)
+
+Attraverso tutti i temi di §17 corre un filo unico, che la redazione persegue come **programma di ricerca permanente**: *come le aziende sfruttano aspetti dell'attenzione umana a proprio favore — e cosa succede quando quella meccanica la impara una macchina.*
+
+- **La meccanica umana.** Social, comunicazione, interfacce e strumenti di engagement sono progettati da anni su leve attentive e debolezze cognitive documentate: scarsità percepita, prova sociale, attrito asimmetrico, ancoraggio, dolore di pagare. I bias non sono nati con l'AI: l'ancoraggio è del 1974 (Tversky & Kahneman), e la redazione lo dichiara ogni volta che un meccanismo viene presentato come «nuovo».
+- **Il parallelismo con l'AI — dichiarato per tipo.** Un modello che apprende un modello di interazione costruito su quelle debolezze può applicarlo **automaticamente, su scala e in forma personalizzata**: questa è la tesi di lavoro del programma. Ma ogni affermazione sul parallelismo si classifica, come il non-so (§4): è una **misura** (esiste un dato sul campo), un'**ipotesi argomentata** (fonti e meccanismo dichiarati, misura assente), o un **non-so** (nessuno lo ha ancora misurato — ed è il caso, oggi, di quanto gli agenti ancorino i consumatori reali). Mai presentare un'ipotesi da programma come un fatto da misura.
+- **I dark pattern sono un sotto-tema, non la linea.** I percorsi oscuri sono una delle tante forme che lo sfruttamento dell'attenzione assume — la forma che si misura meglio, grazie a MISURATO (§14), che resta lo strumento di misura del programma. Ma il programma copre anche ciò che oscuro non è: il design dell'engagement dichiarato, la comunicazione che cattura, l'interazione che trattiene. Ricollocazione registrata: la progettazione del 13/12/2026 trattava i dark pattern come linea A; da questa edizione sono un tema dentro il filo di §18, e la progettazione è allineata di conseguenza.
+- **Forma del programma.** Ogni paper del filo dichiara: quale leva attentiva o cognitiva è in gioco; chi la usa e con quale evidenza (§21); quale paper Nexus del meccanismo incrocia (§20); e dove si colloca il parallelo AI nella classificazione sopra. Nel tempo, i paper del filo compongono la mappa della testata: meccanica umana → meccanica di piattaforma → meccanica automatizzata.
+
+## 19. Umiltà divulgativa e fedeltà delle fonti (13/12/2026)
+
+- **Nexus divulga e verifica; non è un istituto di ricerca e non si presenta come tale.** La testata fa divulgazione con metodo: fonti verificate, misure dichiarate, errori corretti in pubblico. Quando produce ricerca propria (Banco di Prova §16, MISURATO §14, i programmi dati), lo dichiara come tale — con disegno, pre-registrazione e limiti — e non confonde mai i due piani: un paper di rassegna non si veste da studio, uno studio non si nasconde da rassegna.
+- **Limiti di competenza dichiarati.** Ogni paper dichiara il proprio perimetro: cosa la redazione ha misurato, cosa ha solo letto e verificato, cosa non è in grado di giudicare. Sui domini tecnici di §17 (medicina, fisica) la redazione riporta e verifica le fonti primarie e le rassegne peer-reviewed; non formula giudizi clinici o scientifici propri — e dove un esperto servirebbe, la sua assenza è un non-so, non un'opinione della redazione.
+- **Fonti verificate, sicure e non traslate.** «Non traslate» significa: citate **fedelmente**, nel loro contesto, senza distorsioni — mai parafrasi che spostano il senso, mai numeri arrotondati in silenzio, mai virgolettati non verificabili alla fonte (precedente interno: le tre citazioni bocciate da Cassius nel primo giro del paper dell'ancoraggio). Le citazioni tradotte da un'altra lingua si dichiarano come traduzioni della redazione. Una fonte che non si può citare fedelmente non si cita affatto.
+
+## 20. Il metodo dell'incrocio (13/12/2026)
+
+I dati della redazione non vivono in compartimenti: **nel tempo, i paper si incrociano tra loro** — i dati di un paper diventano input e confronto degli altri, e dagli incroci nascono le ricerche e le strategie più grandi. Il metodo ha tre obblighi:
+
+- **Dichiarazione in ogni paper.** Ogni paper dichiara — in frontespizio o in sezione dedicata — quali paper e quali dataset Nexus incrocia, e a quale scopo (confronto, base teorica, verifica incrociata). Un paper che non incrocia nulla lo dichiara: «nessun incrocio» è un'informazione, non una mancanza.
+- **Tracciamento nel Registro Unico.** L'Archivista registra ogni incrocio nel Registro Unico: chi cita chi, quale dato passa da un paper all'altro, con versione e DOI. La mappa degli incroci è parte del patrimonio (§4 della progettazione): è ciò che trasforma una pila di paper in un corpus.
+- **Un'analisi incrociata a trimestre.** Lo Stato delle ricerche trimestrale contiene almeno un'analisi che nessun paper singolo poteva produrre: una domanda posta ai dati di due o più programmi insieme (es. l'adozione misurata in Italia × le richieste degli utenti nel Banco Italia; le schede MISURATO × i paper dei meccanismi). Se un trimestre non produce un incrocio onesto, lo Stato lo dichiara — la regola del banco vuoto (§16) vale anche qui.
+- **Limite.** L'incrocio non crea dati nuovi: combina solo dati già verificati, e ogni numero incrociato porta con sé perimetro e limiti delle fonti madri. Un incrocio che nasconde i limiti delle fonti è una violazione, non una sintesi.
+
+## 21. Dataset autorevoli: lo standard generale (13/12/2026)
+
+Ciò che la linea AI in Italia applicava ai suoi numeri vale ora per **tutta** la testata: i paper si fondano su dataset e fonti **autorevoli, sicuri, garantiti**.
+
+- **Fonti ammesse come base:** statistica istituzionale (Istat, Eurostat, Banca d'Italia, INAPP, Unioncamere-Excelsior e omologhi esteri); letteratura peer-reviewed; documenti ufficiali e atti di autorità (regolatori, Commissione UE, ministeri); dataset pubblici con **licenza verificata** e, quando esiste, DOI. La verifica della licenza precede l'uso, non lo segue.
+- **Registro delle fonti.** Ogni dataset usato entra nel registro delle fonti del suo programma con: ente produttore, perimetro dichiarato, licenza e uso consentito, data di accesso, hash del file quando scaricato (standard già in vigore nel registro AI in Italia). Un numero la cui fonte non è in un registro non entra in nessun post e in nessun paper.
+- **Fonti fuori standard.** Stampa, blog, stime commerciali e contenuti di piattaforma si possono citare solo **attribuiti**, mai come base numerica di un'affermazione centrale, mai come unica fonte di un'accusa (gerarchia probatoria della progettazione, §7.1). Se l'unica fonte disponibile è fuori standard, l'affermazione scende a domanda aperta nella riga del non-so.
+- **Visto — voci aggiuntive alla checklist (§7):** (19) il paper dichiara i dataset con licenza verificata e gli incroci (§20, §21); (20) le citazioni sono fedeli e le traduzioni dichiarate (§19); (21) lo strumento o la strategia lasciata al lettore è gratuito (§22). Senza 19, 20 e 21 il Visto non si firma, come per le voci 17 e 18 di §13.
+
+## 22. Gratuità degli strumenti e richiamo GDPR esteso (13/12/2026)
+
+- **Le strategie sono gratuite, per sempre.** Gli strumenti, le difese e le strategie che Nexus lascia ai lettori — nei post, nei paper, nelle guide — sono e restano **gratuiti**. È parte della promessa della testata (il lettore esce da ogni carosello con qualcosa in mano): nessuna strategia per il lettore può essere messa a pagamento, in nessun formato futuro. L'eventuale monetizzazione della testata riguarda altri piani e non tocca questa clausola.
+- **Richiamo GDPR esteso.** La legge di §13 — mai dati personali grezzi, solo aggregati sopra soglia, in caso di dubbio si toglie — si estende espressamente a ogni ambito e programma nuovi di questa edizione: le cinque lenti (§17), il filo trasversale e le sue rilevazioni (§18), gli incroci (§20: un incrocio non può mai abbassare la soglia di aggregazione delle fonti madri né ri-identificare ciò che le fonti avevano anonimizzato) e i dataset derivati (§21). La privacy del lettore e delle persone nei dati non è una sezione del manuale: è una condizione di ogni sezione.
+
+---
+
+## CHANGELOG v1.3 (13/12/2026)
+
+Revisione di allineamento e bilanciamento, su direttiva del Direttore delle ore 22:14. Nessuna regola vigente è stata cancellata: la v1.3 integra, ricolloca e dichiara le precedenze.
+
+- **Nuova §17 — Ambito allargato.** Le tre linee editoriali sono ricollocate come temi dentro l'argomento centrale — l'AI: come si spende, come si diffonde, i numeri. Aggiunte: le **cinque lenti** (sociologica, fenomenologica, politica, economica, storica; il punto economico di §2 resta obbligatorio in tutte), l'apertura dichiarata dei domini (medicina, fisica, scoperte scientifiche, e ogni aspetto buono o cattivo dell'integrazione, §10), la **localizzazione** (Italia sede e primo confronto, mondo termine di paragone; mai numeri globali spacciati per italiani o viceversa) e la **clausola di precedenza**: in tensione tra ampiezza e verificabilità, vince la verificabilità — l'ampiezza decide dove guardiamo, la verificabilità cosa pubblichiamo.
+- **Nuova §18 — Il filo trasversale.** Istituito il programma di ricerca permanente «dall'attenzione all'automazione»: come le aziende sfruttano l'attenzione umana (social, comunicazione, engagement) e il parallelismo — classificato come misura, ipotesi argomentata o non-so — con l'AI che apprende modelli di interazione fondati sulle debolezze cognitive umane e li applica automaticamente. **Ricollocazione:** i dark pattern scendono da linea autonoma a sotto-tema del filo; MISURATO (§14) resta lo strumento di misura del programma. La progettazione del 13/12 è allineata di conseguenza (DEC-1 riformulata).
+- **Nuova §19 — Umiltà divulgativa e fedeltà delle fonti.** Nexus divulga e verifica, non è un istituto di ricerca e non si presenta come tale; i limiti di competenza si dichiarano in ogni paper. Clausola «fonti non traslate»: citazioni fedeli e contestuali, traduzioni dichiarate, niente arrotondamenti silenziosi né virgolettati non verificabili.
+- **Nuova §20 — Il metodo dell'incrocio.** Ogni paper dichiara i paper/dataset Nexus che incrocia; il Registro Unico traccia gli incroci; lo Stato delle ricerche trimestrale contiene almeno un'analisi incrociata; limite dichiarato: l'incrocio combina solo dati già verificati, coi limiti delle fonti madri.
+- **Nuova §21 — Dataset autorevoli.** Lo standard nato nella linea AI in Italia è generalizzato a tutta la testata: statistica istituzionale, peer review, documenti ufficiali, dataset con licenza verificata e DOI; registro delle fonti obbligatorio per ogni dataset; fonti fuori standard solo attribuite e mai base di affermazioni centrali. Aggiunte le voci di checklist 19–21 (incroci e licenze; fedeltà delle citazioni; gratuità dello strumento).
+- **Nuova §22 — Gratuità e GDPR esteso.** Gli strumenti e le strategie per i lettori sono e restano gratuiti, in ogni formato futuro. La legge GDPR di §13 è richiamata ed estesa a tutte le sezioni nuove, con divieto specifico: nessun incrocio può abbassare le soglie di aggregazione o ri-identificare dati anonimizzati.
+- **Indice e intestazione aggiornati** (v1.3, sezioni §12–§22 ora tutte in indice); richiusa la riga «Fine del manuale» a edizione 1.3.
+- **Precedenze dichiarate in questa edizione:** §17 (verificabilità > ampiezza) · §18 (i dark pattern come sotto-tema prevalgono sulla loro precedente collocazione come linea autonoma nella progettazione, che è documento subordinato) · §13 resta legge e prevale su ogni sezione nuova in materia di dati personali.
+
+*Versione del Manuale: v1.3 — 13/12/2026. Fa fede il file nel workspace principale (`~/workspace/nexus-0-01/manuale-redazione-nexus.md`); la copia nel pacchetto GitHub è sincronizzata a ogni edizione.*
