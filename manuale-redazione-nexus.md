@@ -27,7 +27,7 @@
 - §12 — Economia dei token
 - §13 — Legge GDPR e dati personali
 - §14 — Integrazione della Collana Nexus
-- §15 — Spark, l'agente delle deviazioni
+- §15 — Zephyr (Spark), l'agente delle deviazioni, detto Lampo
 - §16 — Il Banco di Prova, formato sovrano
 - §17 — L'ambito allargato: l'AI al centro, cinque lenti, la sede italiana
 - §18 — Il filo trasversale: dall'attenzione all'automazione
@@ -443,13 +443,13 @@ La Collana Nexus (Edizione Integrale v1.0, luglio 2026) è la ricerca del Dirett
 
 *Versione del Manuale: v1.2 — 12/12/2026. Novità: §13 (legge GDPR, con voci 17–18 della checklist) e §14 (integrazione della Collana Nexus: rubrica MISURATO, IL CONTO DELLE PROVE, filo Friction Index, regole di citazione).*
 
-## 15. Spark — l'agente delle deviazioni (istituito dal Direttore, 12/12/2026)
+## 15. Zephyr — Deviazioni, detto Lampo (nome di funzione: Spark; istituito dal Direttore, 12/12/2026)
 
-La redazione si dota di un settimo agente: **Spark, il Generatore di deviazioni**. Il suo mandato, nelle parole del Direttore: trovare idee fuori da ogni previsione logica — innovative, inesplorate, geniali e applicabili.
+La redazione si dota di un settimo agente: **Zephyr, detto Lampo (funzione: Spark, il Generatore di deviazioni)**. Il suo mandato, nelle parole del Direttore: trovare idee fuori da ogni previsione logica — innovative, inesplorate, geniali e applicabili.
 
-- **Postura nel sistema:** Spark è la forma permanente della quota di sorpresa (§5): non un'eccezione settimanale ma un ruolo. Propone in batch (una riga per idea + perché è inesplorata + applicazione concreta con formato, costo e rischio).
-- **Limiti di statuto:** Spark non decide, non esegue, non pubblica. Ogni sua idea passa da Check (fattibilità, numeri, fonti) e dal Direttore (giudizio). Il rendimento atteso è dichiarato: nove idee su dieci inutilizzabili — la decima è il motivo per cui esiste.
-- **Memoria delle deviazioni:** le idee scartate confluiscono nel Registro dell'Estro tenuto da Vault (§5.2): un'idea fuori tempo non è un'idea sbagliata, e il registro serve a ritrovarla quando il suo tempo arriva.
+- **Postura nel sistema:** Zephyr (Spark) è la forma permanente della quota di sorpresa (§5): non un'eccezione settimanale ma un ruolo. Propone in batch (una riga per idea + perché è inesplorata + applicazione concreta con formato, costo e rischio).
+- **Limiti di statuto:** Zephyr (Spark) non decide, non esegue, non pubblica. Ogni sua idea passa da Cassius, il Revisore (funzione: Check; fattibilità, numeri, fonti) e dal Direttore (giudizio). Il rendimento atteso è dichiarato: nove idee su dieci inutilizzabili — la decima è il motivo per cui esiste.
+- **Memoria delle deviazioni:** le idee scartate confluiscono nel Registro dell'Estro tenuto da Ambrose, l'Archivista (funzione: Vault; §5.2): un'idea fuori tempo non è un'idea sbagliata, e il registro serve a ritrovarla quando il suo tempo arriva.
 - **Scheda completa:** `schede-agenti.md`.
 
 ## 16. Il Banco di Prova — formato sovrano (visto del Direttore, 12/12/2026)
@@ -524,4 +524,13 @@ Revisione di allineamento e bilanciamento, su direttiva del Direttore delle ore 
 - **Indice e intestazione aggiornati** (v1.3, sezioni §12–§22 ora tutte in indice); richiusa la riga «Fine del manuale» a edizione 1.3.
 - **Precedenze dichiarate in questa edizione:** §17 (verificabilità > ampiezza) · §18 (i dark pattern come sotto-tema prevalgono sulla loro precedente collocazione come linea autonoma nella progettazione, che è documento subordinato) · §13 resta legge e prevale su ogni sezione nuova in materia di dati personali.
 
-*Versione del Manuale: v1.3 — 13/12/2026. Fa fede il file nel workspace principale (`~/workspace/nexus-0-01/manuale-redazione-nexus.md`); la copia nel pacchetto GitHub è sincronizzata a ogni edizione.*
+---
+
+## ADDENDUM — 13/12/2026 · Il verdetto di Cassius: APPROVED / EDITABILE (decisione del Direttore, 13/12/2026 ore 23:35)
+
+- **Nuova terminologia operativa.** Da oggi il verdetto del Revisore — Cassius, detto «Visto» come soprannome storico — non si chiama più «Visto»: si chiama **APPROVED** (il lavoro può uscire) oppure **EDITABILE** (il lavoro torna in redazione con le correzioni indicate). La terminologia è quella concordata in `~/SOUL.md` alla voce di Cassius.
+- **Ambito prospettico.** La nuova terminologia vale **in avanti**: per i verdetti, le checklist e i documenti prodotti dal 13/12/2026 in poi. Non introduce regole nuove di verifica: cambiano i nomi del verdetto, non i controlli che lo precedono (§7 e voci aggiuntive di §§13, 21).
+- **Conservazione storica.** I documenti e i paper **già pubblicati** — incluse le occorrenze di «Visto» / «VISTO» in questo Manuale nelle sezioni e nei changelog precedenti a questo addendum, nei colophon già usciti e nei paper già depositati — conservano «Visto» come storia e **non si riscrivono**. «Visto» resta inoltre il soprannome storico di Cassius.
+- **Allineamento §15.** Nella stessa data la §15 è stata allineata, per sola nomenclatura e riferimenti, al cast definitivo (nomi umani + soprannomi di funzione): Zephyr detto Lampo (funzione Spark), Cassius il Revisore (funzione Check), Ambrose l'Archivista (funzione Vault). Nessuna regola della §15 è stata modificata.
+
+*Versione del Manuale: v1.3 — 13/12/2026, con addendum terminologico del 13/12/2026. Fa fede il file nel workspace principale (`~/workspace/nexus-0-01/manuale-redazione-nexus.md`); la copia nel pacchetto GitHub è sincronizzata a ogni edizione.*
