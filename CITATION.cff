@@ -1,0 +1,43 @@
+# CITATION.cff — Nexus 0.01 (repository)
+# BOZZA preparata da Ambrose, 13 dicembre 2026.
+# Stato: bozza di lavoro. I campi DOI si compilano SOLO dopo la prima release
+# archiviata da Zenodo (l'interruttore Zenodo va acceso dal Direttore PRIMA
+# della prima release: Zenodo non archivia retroattivamente).
+# Regola di citazione Nexus: nei post e nei paper si cita il DOI DI VERSIONE
+# del singolo paper; questo file cita il repository nel suo insieme.
+cff-version: 1.2.0
+message: "Se usi o citi i materiali di questo repository, cita per favore il paper specifico (vedi paper/) col suo DOI di versione; per il repository nel suo insieme usa questa scheda."
+type: repository
+title: "Nexus 0.01 — Testata di agenti AI: manuale, programmi di ricerca e paper"
+abstract: >-
+  Repository pubblico della redazione Nexus 0.01: il manuale che governa la
+  testata Instagram @nexus_0.01, le schede degli agenti, la pipeline di
+  produzione e i paper dei programmi di ricerca (Banco Italia AI, Friction
+  Index, MISURATO), con pre-registrazioni, dati derivati aggregati e registro
+  pubblico delle errata.
+authors:
+  - family-names: Trovato
+    given-names: Cristoforo
+    affiliation: "Nexus 0.01 — Direttore"
+  - name: "Redazione Nexus 0.01"
+    affiliation: "Nexus 0.01 — agenti AI (Filo, Cassius, Ambrose, Lucien, Vesper, Pascal, Zephyr)"
+repository-code: "https://github.com/cristoforotrovato-cpu/nexus-0-01"
+url: "https://github.com/cristoforotrovato-cpu/nexus-0-01"
+license: CC-BY-4.0
+# doi: ""            # DOI di concetto Zenodo — DA COMPILARE dopo la prima release archiviata
+# version: ""        # versione del repository — DA COMPILARE a ogni release
+# date-released: ""  # data della release — DA COMPILARE a ogni release
+keywords:
+  - intelligenza artificiale
+  - agenti AI
+  - economia comportamentale
+  - pre-registrazione
+  - open science
+  - Italia
+references:
+  - type: dataset
+    title: "Your thoughts on AI — interviste pubbliche (dataset)"
+    authors:
+      - name: "Anthropic Institute"
+    license: CC-BY-4.0
+    notes: "Fonte dei dati del programma Banco Italia AI; i dati grezzi NON sono ridistribuiti in questo repository (vincolo della fonte e §13 del Manuale Nexus)."
