@@ -13,6 +13,14 @@ Questa cartella è la **casa dei paper** della redazione: i documenti lunghi, ci
 
 «—» significa esattamente questo: **non esiste ancora**. Nessun DOI viene scritto in questa tabella prima che Zenodo lo abbia emesso; nessun deposito viene dichiarato prima che il registro lo confermi. I placeholder onesti sono parte del formato.
 
+## Paper collegati ai post
+
+I post di punta hanno il loro paper: la pagina è l'eco, qui sta il documento completo — numeri alla fonte, punto economico, riflessioni firmate di tutta la redazione, limiti dichiarati.
+
+| Post | Paper | Versione | DOI |
+|---|---|---|---|
+| Notizie #001 «Il conto» — Instagram/Threads, 15/12/2026 | [001 · Il conto — chi paga i 2.700 miliardi dell'AI, chi ci guadagna, chi decide](notizie/001-il-conto.md) | v1.0, 13/12/2026 | — (in attesa di release) |
+
 ## Release del repository
 
 | Release | Data | Contenuto | DOI | Record Zenodo |
