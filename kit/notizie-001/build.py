@@ -1,35 +1,50 @@
-"""Build delle slide di Notizie #001 «Il conto» (1080x1350 PNG).
+"""Build delle slide di Notizie #001 «Il conto» (1080x1350 PNG), formato «Muse».
 
-Legge slide.json (testi approvati da Cassius) e disegna le slide nel sistema
-visivo della testata (manuale §8): fondo #121212, testo #E6E6E6, un solo
-accento #00BFFF razionato, Inter + JetBrains Mono (font OFL in kit/fonts).
-Le scene sono disegnate a vettori: nessuna immagine generata (§12).
+Formato scelto dal Direttore il 14/12/2026 (riferimento: il post fatto con Muse):
+fondo a sfumatura blu notte -> nero, cornice sottile, intestazione mono spaziata,
+trattino ciano + titolo grande in Inter Bold, contenuto sotto; barre piene
+#00557A con bordo ciano; chiusura CANALE APERTO con l'icona Nexus nella strip e
+in filigrana al centro.
 
-La firma (slide «FIRMA» del json) entra nella zona bassa della chiusura
-IL PROMPT, che per §6.3 è l'ultima slide: il carosello esce in 7 slide.
+Testi: slide.json (approvati da Cassius, verdetto r3). Font OFL in kit/fonts.
+Icona: brand/nexus-mark-cyan.png (monocromatica, dall'icona ufficiale Instagram).
+La firma (slide «FIRMA» del json) entra nella zona bassa della chiusura (§6.3):
+il carosello esce in 7 slide.
 
-Uso:  python3 kit/notizie-001/build.py [--marchio percorso/nexus-mark-cyan.png]
-Esce: kit/notizie-001/slide/slide-N.png  e  contrasti verificati a terminale.
+Uso:  python3 kit/notizie-001/build.py [--copertina sfondo.png]
+Esce: kit/notizie-001/slide/slide-N.png e i contrasti verificati a terminale.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 QUI = Path(__file__).resolve().parent
+ROOT = QUI.parent.parent
 FONTS = QUI.parent / "fonts"
+MARCHIO = ROOT / "brand" / "nexus-mark-cyan.png"
 OUT = QUI / "slide"
 
 W, H = 1080, 1350
-BG, INK, ACC, MUT = (18, 18, 18), (230, 230, 230), (0, 191, 255), (184, 194, 200)
-FRAME, DIM = (46, 46, 46), (70, 78, 84)
-M, BODY_W, HEADER_Y, PROG_Y, INSET = 90, 900, 100, 1240, 54
+TOP, BG = (11, 31, 48), (0, 0, 0)
+INK, ACC, MUT = (232, 232, 232), (0, 191, 255), (184, 194, 200)
+FRAME, TRACK = (42, 46, 50), (48, 52, 56)
+BAR, DIM = (0, 85, 122), (90, 98, 104)
+M, BODY_W, INSET, HEADER_Y, PROG_Y = 90, 900, 55, 104, 1240
+FONDO_MAX = 1195  # il contenuto finisce qui, sopra la barra di avanzamento
 
 
 def F(name, size):
     return ImageFont.truetype(str(FONTS / name), size)
+
+
+BOLD = lambda s: F("Inter-Bold.ttf", s)
+SEMI = lambda s: F("Inter-SemiBold.ttf", s)
+REG = lambda s: F("Inter-Regular.ttf", s)
+MONO = lambda s: F("JetBrainsMono-Medium.ttf", s)
 
 
 def lum(c):
@@ -45,25 +60,24 @@ def contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-def segs(text):
-    """'a *b* c' -> [(a, INK), (b, ACC), (c, INK)]"""
-    out = []
-    for i, part in enumerate(re.split(r"\*", text)):
-        if part:
-            out.append((part, ACC if i % 2 else INK))
-    return out
+def plain(t):
+    return t.replace("*", "")
 
 
-def plain(text):
-    return text.replace("*", "")
+# ---------- testo ----------
+_D = ImageDraw.Draw(Image.new("RGB", (8, 8)))
 
 
-def wrap_rich(d, segments, font, max_w):
-    words = [(w, c) for t, c in segments for w in t.split()]
-    sp = d.textlength(" ", font=font)
+def segs(text, base):
+    return [(p, ACC if i % 2 else base) for i, p in enumerate(re.split(r"\*", text)) if p]
+
+
+def wrap(text, font, max_w, base=INK):
+    words = [(w, c) for t, c in segs(text, base) for w in t.split()]
+    sp = _D.textlength(" ", font=font)
     lines, cur, cw = [], [], 0
     for w, c in words:
-        ww = d.textlength(w, font=font)
+        ww = _D.textlength(w, font=font)
         add = ww if not cur else ww + sp
         if cur and cw + add > max_w:
             lines.append(cur)
@@ -73,350 +87,330 @@ def wrap_rich(d, segments, font, max_w):
             cw += add
     if cur:
         lines.append(cur)
+    # niente parola orfana sull'ultima riga
+    if len(lines) > 1 and len(lines[-1]) == 1 and len(lines[-2]) > 2:
+        lines[-1].insert(0, lines[-2].pop())
     return lines
 
 
-def draw_rich(d, x, y, text, font, max_w, lead, base=INK):
-    sp = d.textlength(" ", font=font)
-    sg = [(t, base if c == INK else c) for t, c in segs(text)]
-    for line in wrap_rich(d, sg, font, max_w):
+def draw_lines(d, x, y, lines, font, lead):
+    sp = _D.textlength(" ", font=font)
+    for line in lines:
         cx = x
         for w, c in line:
             d.text((cx, y), w, font=font, fill=c)
-            cx += d.textlength(w, font=font) + sp
+            cx += _D.textlength(w, font=font) + sp
         y += lead
     return y
 
 
-def tracked(d, x, y, text, font, fill, tr=3):
+def tracked(d, x, y, text, font, fill, tr=4):
     for ch in text:
         d.text((x, y), ch, font=font, fill=fill)
-        x += d.textlength(ch, font=font) + tr
+        x += _D.textlength(ch, font=font) + tr
     return x
 
 
-def tracked_w(d, text, font, tr=3):
-    return d.textlength(text, font=font) + tr * (len(text) - 1)
+def tracked_w(text, font, tr=4):
+    return _D.textlength(text, font=font) + tr * (len(text) - 1)
 
 
-def base(n, tot, codice, rubrica, glow=(9, 38, 60), header=True):
-    img = Image.new("RGB", (W, H), BG)
-    g = Image.new("RGB", (W, H), (0, 0, 0))
-    ImageDraw.Draw(g).ellipse([-260, -420, 1340, 420], fill=glow)
-    g = g.filter(ImageFilter.GaussianBlur(180))
-    img = Image.blend(img, Image.fromarray(__import__("numpy").maximum(
-        __import__("numpy").asarray(img), __import__("numpy").asarray(g))), 1.0)
+# ---------- blocchi: (altezza, disegno) ----------
+def b_text(text, font, lead, base=INK, width=BODY_W, x=M):
+    lines = wrap(text, font, width, base)
+    return lead * len(lines), lambda d, y: draw_lines(d, x, y, lines, font, lead)
+
+
+def b_gap(h):
+    return h, lambda d, y: None
+
+
+def b_label(text, fill=MUT, size=25):
+    f = MONO(size)
+    return size + 18, lambda d, y: tracked(d, M, y, text.upper(), f, fill)
+
+
+def b_rule():
+    return 52, lambda d, y: d.rectangle([M, y, M + 110, y + 6], fill=ACC)
+
+
+def b_bar(label, valore, frac, prevista):
+    f, fv = MONO(25), SEMI(58)
+
+    def draw(d, y):
+        tracked(d, M, y + 18, label, f, MUT)
+        d.text((W - M, y + 34), valore, font=fv, fill=INK, anchor="rm")
+        x1 = M + int(BODY_W * frac)
+        top, bot = y + 72, y + 140
+        if prevista:  # previsione: tratteggio ciano, nessun riempimento pieno
+            for x in range(M, x1, 26):
+                d.line([(x, top), (min(x + 14, x1), top)], fill=ACC, width=3)
+                d.line([(x, bot), (min(x + 14, x1), bot)], fill=ACC, width=3)
+            d.line([(M, top), (M, bot)], fill=ACC, width=3)
+            for x in range(M + 14, x1 - 8, 30):
+                d.line([(x, bot - 8), (x + 26, top + 8)], fill=(0, 92, 128), width=3)
+        else:
+            d.rectangle([M, top, x1, bot], fill=BAR, outline=FRAME)
+        d.line([(x1, top), (x1, bot)], fill=ACC, width=4)
+    return 160, draw
+
+
+# ---------- fondo, cornice, intestazione ----------
+def fondo():
+    t = np.clip(np.arange(H) / 760.0, 0, 1)[:, None, None]
+    a = np.array(TOP) * (1 - t) + np.array(BG) * t
+    return Image.fromarray(np.repeat(a, W, axis=1).astype("uint8"))
+
+
+def cornice(img, n, tot, codice, rub, chiusura=False):
     d = ImageDraw.Draw(img)
-    if not header:
-        return img, d
     d.rectangle([INSET, INSET, W - INSET, H - INSET], outline=FRAME, width=2)
-    f = F("JetBrainsMono-Medium.ttf", 23)
-    x = tracked(d, M, HEADER_Y, rubrica, f, ACC)
-    tracked(d, x + 6, HEADER_Y, "· " + codice, f, MUT)
     r = f"NEXUS 0.01 · {n}/{tot}"
-    tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
-    d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=FRAME, width=2)
-    d.line([(M, PROG_Y), (M + (W - 2 * M) * n // tot, PROG_Y)], fill=ACC, width=2)
-    return img, d
+    sx = re.sub(r"^(IL|LO|LA) ", "", codice).replace(" ", "_")
+    sinistra = ("CANALE APERTO — " + rub) if chiusura else (rub + " · " + sx)
+    size = 27
+    while size > 20 and (62 if chiusura else 0) + tracked_w(sinistra, MONO(size)) + 60 + tracked_w(r, MONO(size)) > W - 2 * M:
+        size -= 1
+    f = MONO(size)
+    x = M
+    if chiusura:
+        mk = Image.open(MARCHIO).convert("RGBA")
+        mk.thumbnail((48, 48), Image.LANCZOS)
+        img.paste(mk, (M, HEADER_Y - 10), mk)
+        x = M + 62
+        x = tracked(d, x, HEADER_Y, "CANALE APERTO", f, ACC)
+        tracked(d, x + 18, HEADER_Y, "— " + rub, f, MUT)
+    else:
+        x = tracked(d, x, HEADER_Y, rub, f, ACC)
+        tracked(d, x + 6, HEADER_Y, "· " + sx, f, MUT)
+    tracked(d, W - M - tracked_w(r, f), HEADER_Y, r, f, MUT)
+    d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=TRACK, width=2)
+    d.line([(M, PROG_Y), (M + (W - 2 * M) * n // tot, PROG_Y)], fill=ACC, width=3)
+    return d
 
 
-def rule(d, y):
-    d.rectangle([M, y, M + 110, y + 6], fill=ACC)
-
-
-# ---------- elementi disegnati ----------
-def rack(d, x0, y0, x1, y1, leds=True, col=(34, 38, 42)):
-    d.rectangle([x0, y0, x1, y1], fill=col, outline=(52, 58, 64), width=2)
-    step = max(18, (y1 - y0) // 14)
-    for y in range(y0 + step, y1 - 6, step):
-        d.line([(x0 + 8, y), (x1 - 8, y)], fill=(44, 50, 56), width=2)
-        if leds:
-            d.ellipse([x1 - 20, y - step // 2 - 3, x1 - 14, y - step // 2 + 3], fill=(0, 70, 96))
-
-
-def receipt(d, x, y, w, h, col=(214, 214, 210)):
-    pts = [(x, y), (x + w, y), (x + w, y + h)]
-    teeth = 6
-    for i in range(teeth, -1, -1):
-        px = x + w * i / teeth
-        pts.append((px, y + h - (6 if i % 2 else 0)))
-    d.polygon(pts, fill=col)
-    for i in range(4):
-        ly = y + 10 + i * (h - 26) / 4
-        d.line([(x + 6, ly), (x + w - (14 if i % 2 else 6), ly)], fill=(150, 150, 146), width=2)
-
-
-def corridor(img):
-    """Corridoio di data center al buio con un piccolo scontrino su un rack (§6.1)."""
+def impagina(img, blocchi, top=430):
+    """Trattino + blocchi; se non ci stanno, il blocco sale (mai sopra y=230)."""
     d = ImageDraw.Draw(img)
-    vx, vy = 620, 560
-    d.polygon([(INSET, H - INSET), (W - INSET, H - INSET), (vx + 40, vy + 40), (vx - 40, vy + 40)], fill=(14, 15, 16))
+    tot_h = sum(h for h, _ in blocchi)
+    y = max(230, min(top, FONDO_MAX - tot_h))
+    for h, draw in blocchi:
+        draw(d, y)
+        y += h
+    return y
+
+
+def titolo(text):
+    return b_text(text, BOLD(74), 82)
+
+
+# ---------- copertina: corridoio di data center, scontrino sul rack ----------
+def corridoio(img):
+    d = ImageDraw.Draw(img)
+    vx, vy = 560, 640
+    d.polygon([(INSET, H), (W, H), (vx + 40, vy + 40), (vx - 40, vy + 40)], fill=(8, 10, 12))
     for side in (-1, 1):
         for k in range(7, -1, -1):
-            t = 0.28 + k * 0.1
-            xa = vx + side * (60 + 520 * t)
-            xb = vx + side * (60 + 520 * (t + 0.09))
-            ya, yb = vy - 340 * t, vy + 300 * t
-            yc, yd = vy - 340 * (t + 0.09), vy + 300 * (t + 0.09)
-            poly = [(xa, ya), (xb, yc), (xb, yd), (xa, yb)]
-            shade = 22 + k * 3
-            d.polygon(poly, fill=(shade, shade + 3, shade + 6), outline=(40, 46, 52))
-            for j in range(1, 9):
-                fy = j / 9
+            t = 0.3 + k * 0.11
+            xa, xb = vx + side * (50 + 560 * t), vx + side * (50 + 560 * (t + 0.1))
+            ya, yb = vy - 380 * t, vy + 340 * t
+            yc, yd = vy - 380 * (t + 0.1), vy + 340 * (t + 0.1)
+            shade = 16 + k * 3
+            d.polygon([(xa, ya), (xb, yc), (xb, yd), (xa, yb)], fill=(shade, shade + 4, shade + 8), outline=(34, 42, 50))
+            for j in range(1, 12):
+                fy = j / 12
                 y1, y2 = ya + (yb - ya) * fy, yc + (yd - yc) * fy
-                d.line([(xa, y1), (xb, y2)], fill=(34, 40, 46), width=1)
-                lx = xa + (xb - xa) * 0.82
-                ly = y1 + (y2 - y1) * 0.82 - 6
-                d.ellipse([lx - 2, ly - 2, lx + 2, ly + 2], fill=(0, 64 + k * 6, 92 + k * 8))
-    # scontrino piccolo sul rack più vicino a destra: il dettaglio al secondo sguardo
-    receipt(d, 905, 610, 46, 74)
+                d.line([(xa, y1), (xb, y2)], fill=(28, 36, 44), width=1)
+                for q in (0.55, 0.8):
+                    lx, ly = xa + (xb - xa) * q, y1 + (y2 - y1) * q - 7
+                    d.ellipse([lx - 2, ly - 2, lx + 2, ly + 2], fill=(0, 90 + k * 12, 130 + k * 14))
+    # striscia di luce a terra, lato sinistro
+    d.line([(INSET, 1180), (vx - 60, vy + 60)], fill=(0, 120, 170), width=5)
+    # scontrino sul rack in primo piano a destra, in luce
+    x, y, w, h = 838, 960, 70, 120
     g = Image.new("RGB", (W, H), (0, 0, 0))
-    ImageDraw.Draw(g).ellipse([860, 560, 1000, 740], fill=(26, 40, 46))
-    g = g.filter(ImageFilter.GaussianBlur(40))
-    import numpy as np
-    return Image.fromarray(np.maximum(np.asarray(img), np.asarray(g)))
-
-
-def lens(d, cx, cy, r, col):
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=5)
-    d.line([(cx + r * 0.7, cy + r * 0.7), (cx + r * 1.5, cy + r * 1.5)], fill=col, width=9)
-
-
-# ---------- slide ----------
-def s_cover(s, n, tot, rub):
-    img, _ = base(n, tot, s["codice"], rub, glow=(10, 42, 66), header=False)
-    img = corridor(img)
+    ImageDraw.Draw(g).ellipse([x - 90, y - 110, x + w + 90, y + h + 60], fill=(40, 70, 90))
+    img = Image.fromarray(np.maximum(np.asarray(img), np.asarray(g.filter(ImageFilter.GaussianBlur(50)))))
     d = ImageDraw.Draw(img)
-    # velo scuro in basso per il titolo
-    import numpy as np
+    d.rectangle([x + 20, y - 10, x + 50, y + 6], fill=(150, 156, 160))  # nastro
+    pts = [(x, y), (x + w, y)] + [(x + w * i / 7, y + h - (7 if i % 2 else 0)) for i in range(7, -1, -1)]
+    d.polygon(pts, fill=(226, 226, 220))
+    for i in range(6):
+        ly = y + 14 + i * (h - 30) / 6
+        d.line([(x + 8, ly), (x + w - (20 if i % 2 else 8), ly)], fill=(150, 150, 146), width=2)
+    return img
+
+
+def s_cover(s, n, tot, rub, sfondo):
+    img = fondo()
+    if sfondo:
+        bgimg = Image.open(sfondo).convert("RGB").resize((W, H), Image.LANCZOS)
+        img = bgimg
+    else:
+        img = corridoio(img)
+    # velo: scuro in alto a sinistra dove sta il testo
     a = np.asarray(img).astype(float)
-    ramp = np.clip((np.arange(H) - 560) / 380, 0, 0.82)[:, None, None]
-    a = a * (1 - ramp) + np.array(BG) * ramp
+    xs = np.clip((np.arange(W) - 380) / 520, 0, 1)[None, :]
+    ys = np.clip((np.arange(H) - 840) / 260, 0, 1)[:, None]
+    keep = np.maximum(xs, ys) * 0.85 + 0.15
+    a = a * keep[..., None]
     img = Image.fromarray(a.astype("uint8"))
+    cornice(img, n, tot, s["codice"], rub)
     d = ImageDraw.Draw(img)
-    d.rectangle([INSET, INSET, W - INSET, H - INSET], outline=FRAME, width=2)
-    f = F("JetBrainsMono-Medium.ttf", 23)
-    x = tracked(d, M, HEADER_Y, rub, f, ACC)
-    tracked(d, x + 6, HEADER_Y, "· " + s["codice"], f, MUT)
-    r = f"NEXUS 0.01 · {n}/{tot}"
-    tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
-    d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=FRAME, width=2)
-    d.line([(M, PROG_Y), (M + (W - 2 * M) * n // tot, PROG_Y)], fill=ACC, width=2)
-    rule(d, 745)
-    y = 780
-    for parte in re.split(r"(?<=\.) ", s["titolo"]):
-        y = draw_rich(d, M, y, parte, F("Inter-Bold.ttf", 70), BODY_W, 80)
-    draw_rich(d, M, y + 18, s["sottotitolo"], F("Inter-Regular.ttf", 36), BODY_W, 48, base=MUT)
+    num, resto = re.match(r"\*(.+?)\*\s*(.*)", s["titolo"]).groups()
+    riga1, _, riga2 = resto.partition(". ")
+    d.rectangle([M, 250, M + 110, 256], fill=ACC)
+    d.text((M - 8, 285), num, font=BOLD(220), fill=ACC)
+    y = draw_lines(d, M, 545, wrap(riga1 + ".", BOLD(50), 760), BOLD(50), 60)
+    y = draw_lines(d, M, y + 10, wrap(riga2, SEMI(44), 760), SEMI(44), 56)
+    draw_lines(d, M, y + 22, wrap(s["sottotitolo"], REG(34), 700, MUT), REG(34), 46)
     return img
 
 
 def s_fatto(s, n, tot, rub):
-    img, d = base(n, tot, s["codice"], rub)
-    # a sinistra il chatbot «0 €», a destra i rack con lo scontrino
-    d.rounded_rectangle([M, 230, 470, 470], radius=28, outline=MUT, width=3)
-    d.polygon([(150, 470), (190, 470), (150, 515)], fill=MUT)
-    d.text((280, 350), "0 €", font=F("Inter-Bold.ttf", 96), fill=INK, anchor="mm")
-    for i, x in enumerate((600, 740, 880)):
-        rack(d, x, 210 + i * 8, x + 110, 520)
-    receipt(d, 905, 300, 46, 74)
-    d.text((M, 545), "per te", font=F("JetBrainsMono-Medium.ttf", 26), fill=MUT)
-    d.text((600, 545), "per chi costruisce", font=F("JetBrainsMono-Medium.ttf", 26), fill=MUT)
-    rule(d, 610)
-    draw_rich(d, M, 660, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 62)
+    img = fondo()
+    cornice(img, n, tot, s["codice"], rub)
+    bl = [b_rule(), titolo("Il fatto."), b_gap(24), b_text(s["corpo"], REG(38), 58), b_gap(40)]
+    f = SEMI(52)
+    for lab, val in (("PER TE", "0 €"), ("PER CHI COSTRUISCE", "2.746 mld $ previsti")):
+        bl.append(b_label(lab))
+        bl.append(b_text(val, f, 66, base=ACC if lab == "PER TE" else INK))
+        bl.append(b_gap(14))
+    impagina(img, bl)
     return img
 
 
 def s_numero(s, n, tot, rub):
-    img, d = base(n, tot, s["codice"], rub)
-    d.text((M, 190), plain(s["numero"]), font=F("Inter-Bold.ttf", 230), fill=ACC)
-    draw_rich(d, M, 450, s["corpo"], F("Inter-SemiBold.ttf", 48), BODY_W, 60)
-    # barre: militare misurata (piena), AI prevista (tratteggiata, 95%)
-    fl = F("JetBrainsMono-Medium.ttf", 26)
-    y0, bw, bh = 610, BODY_W, 70
-    d.text((M, y0), "Spesa militare 2025 · misurata", font=fl, fill=MUT)
-    d.rectangle([M, y0 + 44, M + bw, y0 + 44 + bh], fill=(120, 128, 134))
-    y1 = y0 + 170
-    d.text((M, y1), "Spesa AI 2026 · prevista", font=fl, fill=MUT)
-    w95 = int(bw * 2746 / 2887)
-    d.rectangle([M, y1 + 44, M + w95, y1 + 44 + bh], outline=ACC, width=4)
-    for x in range(M + 12, M + w95 - 10, 34):
-        d.line([(x, y1 + 44 + bh - 6), (x + 22, y1 + 50)], fill=(0, 96, 130), width=3)
-    draw_rich(d, M, 1010, s["fonte"], F("Inter-Regular.ttf", 28), BODY_W, 38, base=MUT)
+    img = fondo()
+    cornice(img, n, tot, s["codice"], rub)
+    bl = [b_rule(),
+          b_text(s["numero"], BOLD(170), 180),
+          b_text(s["corpo"] + ".", BOLD(50), 60),
+          b_gap(36),
+          b_bar("SPESA AI · 2026 · PREVISTA", "2.746", 2746 / 2887, True),
+          b_bar("SPESA MILITARE · 2025 · MISURATA", "2.887", 1.0, False),
+          b_gap(6),
+          b_text(s["fonte"], MONO(22), 32, base=MUT)]
+    impagina(img, bl, top=300)
     return img
 
 
-def catena(d):
-    """Quattro anelli attraversati dal denaro; i capannoni, il più grande, in luce."""
-    nomi = ("investitori", "capannoni", "aziende", "utenti")
-    xs, cy = (190, 420, 650, 880), 300
-    d.line([(xs[0] + 36, cy), (xs[1] - 60, cy)], fill=ACC, width=5)
-    d.polygon([(xs[1] - 72, cy - 13), (xs[1] - 50, cy), (xs[1] - 72, cy + 13)], fill=ACC)
-    d.line([(xs[1] + 48, cy), (xs[2] - 36, cy)], fill=(0, 110, 150), width=4)
-    for x in range(xs[2] + 36, xs[3] - 36, 18):
-        d.line([(x, cy), (x + 9, cy)], fill=DIM, width=3)
-    d.text(((xs[2] + xs[3]) / 2, cy - 30), "forse", font=F("JetBrainsMono-Medium.ttf", 22), fill=MUT, anchor="mm")
-    fl = F("JetBrainsMono-Medium.ttf", 24)
-    for x, nome in zip(xs, nomi):
-        r = 48 if nome == "capannoni" else 36
-        if nome == "capannoni":
-            d.ellipse([x - r, cy - r, x + r, cy + r], fill=ACC)
-        else:
-            d.ellipse([x - r, cy - r, x + r, cy + r], fill=BG, outline=MUT, width=5)
-        d.text((x, cy + 80), nome, font=fl, fill=ACC if nome == "capannoni" else MUT, anchor="mm")
-
-
-def s_righe(s, n, tot, rub, title=None):
-    img, d = base(n, tot, s["codice"], rub)
-    y = 220
-    if s["codice"] == "IL PUNTO ECONOMICO":
-        catena(d)
-        y = 410
-    if s.get("corpo"):
-        y = draw_rich(d, M, y, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 60) + 40
-    rule(d, y)
-    y += 50
+def s_punto(s, n, tot, rub):
+    img = fondo()
+    cornice(img, n, tot, s["codice"], rub)
+    bl = [b_rule(), titolo("Il punto economico."), b_gap(26)]
     for r in s["righe"]:
-        if " — " in r:
-            lab, txt = r.split(" — ", 1)
-            d.rectangle([M, y + 20, M + 24, y + 24], fill=ACC)
-            tracked(d, M + 46, y + 6, plain(lab), F("JetBrainsMono-Medium.ttf", 28), MUT, tr=2)
-            y = draw_rich(d, M + 46, y + 52, txt, F("Inter-SemiBold.ttf", 42), BODY_W - 46, 54) + 34
-        else:
-            y = draw_rich(d, M, y, r, F("Inter-SemiBold.ttf", 42), BODY_W, 54) + 20
-    if s.get("fonte"):
-        draw_rich(d, M, 1185, s["fonte"], F("Inter-Regular.ttf", 26), BODY_W, 34, base=MUT)
+        lab, txt = r.split(" — ", 1)
+        bl += [b_label(plain(lab), fill=ACC), b_text(txt[0].upper() + txt[1:] + ".", REG(38), 52), b_gap(26)]
+    bl.append(b_text(s["fonte"], MONO(22), 32, base=MUT))
+    impagina(img, bl)
     return img
 
 
 def s_nonso(s, n, tot, rub):
-    img, d = base(n, tot, s["codice"], rub)
-    y = draw_rich(d, M, 210, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 60) + 50
-    tw, gap = 280, 30
-    for i, r in enumerate(s["righe"]):
-        lab, txt = r.split(" — ", 1)
-        x = M + i * (tw + gap)
-        if i < 2:
-            d.rectangle([x, y, x + tw, y + 260], fill=(40, 46, 52))
-            cx, cy = x + tw / 2, y + 130
-            if i == 0:  # misura: segno di spunta
-                d.line([(cx - 50, cy), (cx - 12, cy + 40), (cx + 55, cy - 45)], fill=INK, width=12)
-            else:       # ipotesi: condizione «se»
-                d.text((cx, cy), "se\u2026", font=F("Inter-Bold.ttf", 90), fill=INK, anchor="mm")
-        else:
-            for k in range(0, tw, 24):
-                d.line([(x + k, y), (x + min(k + 12, tw), y)], fill=ACC, width=3)
-                d.line([(x + k, y + 260), (x + min(k + 12, tw), y + 260)], fill=ACC, width=3)
-            for k in range(0, 260, 24):
-                d.line([(x, y + k), (x, y + min(k + 12, 260))], fill=ACC, width=3)
-                d.line([(x + tw, y + k), (x + tw, y + min(k + 12, 260))], fill=ACC, width=3)
-            d.text((x + tw / 2, y + 130), "?", font=F("Inter-Bold.ttf", 140), fill=ACC, anchor="mm")
-        tracked(d, x, y + 290, plain(lab), F("JetBrainsMono-Medium.ttf", 26), ACC if i == 2 else MUT, tr=2)
-        draw_rich(d, x, y + 334, plain(txt), F("Inter-Regular.ttf", 30), tw, 40)
+    img = fondo()
+    cornice(img, n, tot, s["codice"], rub)
+    tw, gap, th = 280, 30, 170
+
+    def tasselli(d, y):
+        for i, r in enumerate(s["righe"]):
+            lab, txt = r.split(" — ", 1)
+            x = M + i * (tw + gap)
+            cx, cy = x + tw / 2, y + th / 2
+            if i < 2:
+                d.rectangle([x, y, x + tw, y + th], fill=BAR, outline=FRAME)
+                d.line([(x + tw, y), (x + tw, y + th)], fill=ACC, width=4)
+                if i == 0:
+                    d.line([(cx - 40, cy), (cx - 10, cy + 32), (cx + 44, cy - 36)], fill=INK, width=10)
+                else:
+                    d.text((cx, cy), "se…", font=BOLD(72), fill=INK, anchor="mm")
+            else:
+                for k in range(0, tw, 24):
+                    d.line([(x + k, y), (x + min(k + 12, tw), y)], fill=ACC, width=3)
+                    d.line([(x + k, y + th), (x + min(k + 12, tw), y + th)], fill=ACC, width=3)
+                for k in range(0, th, 24):
+                    d.line([(x, y + k), (x, y + min(k + 12, th))], fill=ACC, width=3)
+                    d.line([(x + tw, y + k), (x + tw, y + min(k + 12, th))], fill=ACC, width=3)
+                d.text((cx, cy), "?", font=BOLD(110), fill=ACC, anchor="mm")
+            tracked(d, x, y + th + 22, plain(lab), MONO(24), ACC if i == 2 else MUT, tr=3)
+            draw_lines(d, x, y + th + 62, wrap(plain(txt), REG(28), tw), REG(28), 38)
+    bl = [b_rule(), titolo("Il non-so."), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(44), (th + 62 + 38 * 3, tasselli)]
+    impagina(img, bl)
     return img
 
 
 def s_strumento(s, n, tot, rub):
-    img, d = base(n, tot, s["codice"], rub)
-    y = draw_rich(d, M, 220, s["corpo"], F("Inter-SemiBold.ttf", 48), BODY_W, 62) + 70
-    for i, r in enumerate(s["righe"]):
-        lens(d, M + 50, y + 50, 40, ACC)
-        cx, cy = M + 50, y + 50
-        if i == 0:
-            for k in range(4):
-                a = -20 + k * 10
-                d.rectangle([cx - 18 + (k % 2) * 30, cy - 18 + (k // 2) * 30, cx - 12 + (k % 2) * 30, cy - 12 + (k // 2) * 30], fill=ACC)
-        elif i == 1:
-            d.rectangle([cx - 18, cy - 14, cx + 18, cy + 16], outline=ACC, width=3)
-            d.line([(cx - 18, cy - 5), (cx + 18, cy - 5)], fill=ACC, width=3)
-        else:
-            d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], outline=ACC, width=3)
-            d.text((cx, cy), "\u20ac", font=F("Inter-Bold.ttf", 22), fill=ACC, anchor="mm")
-        draw_rich(d, M + 170, y + 22, r, F("Inter-SemiBold.ttf", 44), BODY_W - 170, 56)
-        y += 210
+    img = fondo()
+    cornice(img, n, tot, s["codice"], rub)
+    bl = [b_rule(), titolo("Lo strumento."), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(40)]
+    for r in s["righe"]:
+        num, txt = r.split(". ", 1)
+        bl += [b_label(f"DOMANDA {int(num):02d}", fill=ACC), b_text(txt, SEMI(44), 56), b_gap(24)]
+    impagina(img, bl)
     return img
 
 
-def s_prompt(s, firma, fonti, n, tot, rub, marchio):
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
-    d.rectangle([INSET, INSET, W - INSET, H - INSET], outline=FRAME, width=2)
-    f = F("JetBrainsMono-Medium.ttf", 25)
-    x0 = M
-    if marchio:
-        mk = Image.open(marchio).convert("RGBA")
-        mk.thumbnail((40, 40))
-        img.paste(mk, (M, HEADER_Y - 6), mk)
-        x0 = M + 56
-        wm = Image.open(marchio).convert("RGBA")
-        wm.thumbnail((520, 520))
-        alpha = wm.split()[3].point(lambda v: int(v * 0.075))
-        wm.putalpha(alpha)
-        img.paste(wm, ((W - wm.width) // 2, 640 - wm.height // 2), wm)
-        d = ImageDraw.Draw(img)
-    x = tracked(d, x0, HEADER_Y, "CANALE APERTO", f, ACC)
-    tracked(d, x + 16, HEADER_Y, "— " + rub, f, MUT)
-    r = f"NEXUS 0.01 · {n}/{tot}"
-    tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
-    fq = F("Inter-SemiBold.ttf", 52)
-    d.text((M, 470), ">", font=fq, fill=ACC)
-    lines = wrap_rich(d, [(plain(s["corpo"]), ACC)], fq, BODY_W - 200)
-    y = 470
-    for i, line in enumerate(lines):
-        t = " ".join(w for w, _ in line)
-        d.text((M + 50, y), t, font=fq, fill=ACC)
-        if i == len(lines) - 1:
-            cx = M + 50 + d.textlength(t, font=fq) + 12
-            d.rectangle([cx, y + 8, cx + 26, y + 62], fill=ACC)
-        y += 68
-    fi = F("Inter-Regular.ttf", 32)
-    y += 40
+def s_prompt(s, firma, n, tot, rub):
+    img = fondo()
+    wm = Image.open(MARCHIO).convert("RGBA").resize((640, 640), Image.LANCZOS)
+    wm.putalpha(wm.split()[3].point(lambda v: int(v * 0.11)))
+    img.paste(wm, ((W - 640) // 2, 330), wm)
+    d = cornice(img, n, tot, s["codice"], rub, chiusura=True)
+    fq = SEMI(54)
+    lines = wrap(plain(s["corpo"]), fq, BODY_W - 70, base=ACC)
+    y = 560 - 33 * (len(lines) - 1)
+    d.text((M, y), ">", font=fq, fill=ACC)
+    y = draw_lines(d, M + 50, y, lines, fq, 66)
+    last = " ".join(w for w, _ in lines[-1])
+    cx = M + 50 + _D.textlength(last, font=fq) + 14
+    d.rectangle([cx, y - 58, cx + 26, y - 6], fill=ACC)
+    fi = REG(34)
+    y += 34
     d.text((M, y), ">", font=fi, fill=ACC)
-    draw_rich(d, M + 36, y, s["righe"][0], fi, BODY_W - 36, 42, base=MUT)
-    # zona bassa: firma compatta, tre righe sopra la barra
-    fm = F("JetBrainsMono-Medium.ttf", 18)
-    yb = 1040
-    for line in firma:
-        yb = draw_rich(d, M, yb, line, fm, BODY_W, 28, base=MUT) + 10
-    d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=FRAME, width=2)
-    d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=ACC, width=2)
+    share = s["righe"][0]
+    share = share[0].upper() + share[1:]
+    draw_lines(d, M + 34, y, wrap(share, fi, BODY_W - 34, base=INK), fi, 46)
+    # firma: tre righe, ancorate in basso
+    fl = REG(21)
+    righe = [wrap(r, fl, BODY_W, base=MUT) for r in firma]
+    yb = FONDO_MAX - sum(len(r) for r in righe) * 34 - (len(righe) - 1) * 4
+    for r in righe:
+        yb = draw_lines(d, M, yb, r, fl, 34) + 4
     return img
 
 
 def main():
-    marchio = None
-    if "--marchio" in sys.argv:
-        marchio = sys.argv[sys.argv.index("--marchio") + 1]
+    sfondo = sys.argv[sys.argv.index("--copertina") + 1] if "--copertina" in sys.argv else None
     data = json.loads((QUI / "slide.json").read_text(encoding="utf-8"))
     rub = data["rubrica"]
     slides = [s for s in data["slides"] if s["codice"] != "FIRMA"]
-    firma_s = next((s for s in data["slides"] if s["codice"] == "FIRMA"), None)
+    fs = next((s for s in data["slides"] if s["codice"] == "FIRMA"), None)
+    firma = ([plain(fs["corpo"])] if fs and fs["corpo"] else []) + ([plain(r) for r in fs["righe"]] if fs else [])
     tot = len(slides)
-    firma = []
-    if firma_s:
-        if firma_s["corpo"]:
-            firma.append(plain(firma_s["corpo"]))
-        firma.extend(plain(r) for r in firma_s["righe"])
     OUT.mkdir(exist_ok=True)
     for i, s in enumerate(slides, 1):
         c = s["codice"]
         if c == "COPERTINA":
-            img = s_cover(s, i, tot, rub)
+            img = s_cover(s, i, tot, rub, sfondo)
         elif c == "IL FATTO":
             img = s_fatto(s, i, tot, rub)
         elif c == "IL NUMERO":
             img = s_numero(s, i, tot, rub)
+        elif c == "IL PUNTO ECONOMICO":
+            img = s_punto(s, i, tot, rub)
         elif c == "IL NON-SO":
             img = s_nonso(s, i, tot, rub)
         elif c == "LO STRUMENTO":
             img = s_strumento(s, i, tot, rub)
         elif c == "IL PROMPT":
-            img = s_prompt(s, firma, None, i, tot, rub, marchio)
+            img = s_prompt(s, firma, i, tot, rub)
         else:
-            img = s_righe(s, i, tot, rub)
+            raise SystemExit(f"slide senza disegno: {c}")
         img.save(OUT / f"slide-{i}.png", optimize=True)
-    for nome, a, b, soglia in (("testo", INK, BG, 7), ("grigio", MUT, BG, 4.5), ("accento", ACC, BG, 3)):
-        print(f"contrasto {nome}: {contrast(a, b):.2f}:1 (soglia {soglia}) {'OK' if contrast(a, b) >= soglia else 'NO'}")
-    print(f"{tot} slide in {OUT}" + ("" if marchio else " — marchio Nexus assente: passa --marchio brand/nexus-mark-cyan.png"))
+    for nome, a, b, soglia in (("testo", INK, TOP, 7), ("grigio", MUT, TOP, 4.5), ("accento", ACC, TOP, 3)):
+        v = contrast(a, b)
+        print(f"contrasto {nome} sul fondo più chiaro: {v:.2f}:1 (soglia {soglia}) {'OK' if v >= soglia else 'NO'}")
+    print(f"{tot} slide in {OUT}")
 
 
 if __name__ == "__main__":
