@@ -1,0 +1,12 @@
+edizione;data_edizione;anno_riferimento;totale_mld_usd;natura;fonte;note
+gennaio 2026;2026-01-15;2025;1757,152;previsione (anno base del forecast);Gartner, comunicato 15/01/2026, Table 1 (milioni USD);Report: Forecast: AI Spending, Worldwide, 2024-2029, 4Q25
+gennaio 2026;2026-01-15;2026;2527,845;previsione;Gartner, comunicato 15/01/2026, Table 1 (milioni USD);+44% dichiarato sul 2025; infrastruttura 2026 = 1366,360
+gennaio 2026;2026-01-15;2027;3336,690;previsione;Gartner, comunicato 15/01/2026, Table 1 (milioni USD);
+maggio 2026;2026-05-19;2025;1764,947;previsione (anno base del forecast);Gartner, comunicato 19/05/2026, Table 1 (milioni USD);Report: Forecast: AI Spending, Worldwide, 2025-2030, 1Q26
+maggio 2026;2026-05-19;2026;2595,667;previsione;Gartner, comunicato 19/05/2026, Table 1 (milioni USD);+47% dichiarato; infrastruttura 2026 = 1431,509
+maggio 2026;2026-05-19;2027;3493,358;previsione;Gartner, comunicato 19/05/2026, Table 1 (milioni USD);
+settembre 2026;2026-09-16;2025;1786,671;previsione (anno base del forecast);Gartner, comunicato 16/09/2026, Table 1 (milioni USD);Report: Forecast: AI Spending, Worldwide, 2025-2030, 2Q26
+settembre 2026;2026-09-16;2026;2670,460;previsione;Gartner, comunicato 16/09/2026, Table 1 (milioni USD);+49,5% dichiarato; composizione granulare: infrastruttura 1484,397; servizi 576,481; software 461,637; modelli GenAI 28,266; agenti e assistenti 29,219
+settembre 2026;2026-09-16;2027;3637,292;previsione;Gartner, comunicato 16/09/2026, Table 1 (milioni USD);
+novembre 2026;2026-11-12;2026;2746;previsione;Gartner, comunicato 12/11/2026, Table 1 (miliardi USD arrotondati);Valori arrotondati al miliardo: NON citare come esatti al milione; infrastruttura 2026 = 1563 (57% circa); servizi 576; software 458; agenti 30; modelli GenAI 28
+novembre 2026;2026-11-12;2027;4050;previsione;Gartner, comunicato 12/11/2026, Table 1 (miliardi USD arrotondati);+47,5% dichiarato sul 2026; infrastruttura 2027 = 2397 (59% del totale, dal titolo del comunicato)
