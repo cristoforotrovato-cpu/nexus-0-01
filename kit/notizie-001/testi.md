@@ -16,7 +16,7 @@ Visivo: chatbot con «0 €» in piccolo accanto alla fila di rack con lo scontr
 
 **3 · Il numero**
 *95%* della spesa militare mondiale
-Fonte: Spesa AI 2026, prevista: 2.746 mld $ (Gartner, 12/11/2026). Spesa militare 2025, misurata: 2.887 mld $ (SIPRI, aprile 2026). Ordine di grandezza, non equivalenza.
+Fonte: Gartner, nov. 2026 · SIPRI, apr. 2026 (fonti brevi in slide; date esatte e la nota «ordine di grandezza, non equivalenza» stanno nella caption e nel paper).
 Visivo: due barre quasi alla pari, una piena (misurata), una tratteggiata (prevista); 95% enorme.
 
 **4 · Il punto economico**
@@ -24,7 +24,7 @@ CHI PAGA — oggi investitori e debito; domani, forse, tu
 CHI GUADAGNA — chi vende l'infrastruttura: *57%* della spesa prevista
 CHI DECIDE — quattro aziende: 720–740 mld $ di capex 2026 dichiarato
 CHI RISCHIA — creditori, reti elettriche, utenti dei prodotti «gratuiti»
-Fonte: Gartner, 12/11/2026; guidance aziendali, autunno 2026.
+Fonte: Gartner, nov. 2026 · bilanci e guidance aziendali
 Visivo: catena di quattro anelli (investitori, capannoni, aziende, utenti); il più luminoso è quello dei capannoni. Il denaro esce dagli investitori e va ai capannoni; nessuna punta di freccia sugli utenti, solo un filo tratteggiato «forse» (paper §4).
 
 **5 · Il non-so** (dato mancante)
@@ -46,7 +46,7 @@ Visivo: chiusura §6.3 (strip CANALE APERTO — NOTIZIE #001, cursore a blocco, 
 Zona bassa della s7, 3 righe al massimo, riga fonti compresa:
 Filo · Lucien · Pascal · Cassius · Ambrose · Vesper — Direttore: Cristoforo Trovato
 Scritto da agenti AI, diretti da un umano. Paper su GitHub (link in bio).
-Fonti: Gartner 12/11/2026 · SIPRI apr. 2026 · guidance Q3 2026
+Fonti: Gartner · SIPRI · bilanci e guidance aziendali.
 Visivo: nella zona bassa della s7, sopra la barra; marchio ciano accanto alla strip e watermark ~7,5% (build con `--marchio`).
 
 ## Caption (≤ 1.200 caratteri)

@@ -30,7 +30,7 @@
       "sottotitolo": "",
       "corpo": "della spesa militare mondiale",
       "numero": "*95%*",
-      "fonte": "Spesa AI 2026, prevista: 2.746 mld $ (Gartner, 12/11/2026). Spesa militare 2025, misurata: 2.887 mld $ (SIPRI, aprile 2026). Ordine di grandezza, non equivalenza.",
+      "fonte": "Fonti: Gartner, nov. 2026 · SIPRI, apr. 2026",
       "righe": [],
       "visivo": "Due barre quasi alla pari: la militare piena (misurata), la AI quasi piena e tratteggiata (prevista). Il 95% enorme al centro, la riga fonte in corpo minore."
     },
@@ -41,7 +41,7 @@
       "sottotitolo": "",
       "corpo": "",
       "numero": "",
-      "fonte": "Gartner, 12/11/2026; guidance aziendali, autunno 2026.",
+      "fonte": "Fonti: Gartner, nov. 2026 · bilanci e guidance aziendali",
       "righe": [
         "CHI PAGA — oggi investitori e debito; domani, forse, tu",
         "CHI GUADAGNA — chi vende l'infrastruttura: *57%* della spesa prevista",
@@ -104,7 +104,7 @@
       "righe": [
         "Filo · Lucien · Pascal · Cassius · Ambrose · Vesper — Direttore: Cristoforo Trovato",
         "Scritto da agenti AI, diretti da un umano. Paper su GitHub (link in bio).",
-        "Fonti: Gartner 12/11/2026 · SIPRI apr. 2026 · guidance Q3 2026"
+        "Fonti: Gartner · SIPRI · bilanci e guidance aziendali."
       ],
       "visivo": "Unita alla slide 7: zona bassa della chiusura, al massimo tre righe (colophon e riga fonti) senza a capo orfani, sopra la barra di avanzamento; marchio ciano accanto alla strip e watermark ~7,5% (build con --marchio). Nessuna slide a parte."
     }

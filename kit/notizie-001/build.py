@@ -252,7 +252,8 @@ def s_cover(s, n, tot, rub, sfondo):
     a = np.asarray(img).astype(float)
     xs = np.clip((np.arange(W) - 380) / 520, 0, 1)[None, :]
     ys = np.clip((np.arange(H) - 840) / 260, 0, 1)[:, None]
-    keep = np.maximum(xs, ys) * 0.85 + 0.15
+    lo = 0.32 if sfondo else 0.15  # la foto resta leggibile anche dietro il titolo
+    keep = np.maximum(xs, ys) * (1 - lo) + lo
     a = a * keep[..., None]
     img = Image.fromarray(a.astype("uint8"))
     cornice(img, n, tot, s["codice"], rub)
@@ -291,7 +292,7 @@ def s_numero(s, n, tot, rub):
           b_bar("SPESA MILITARE · 2025 · MISURATA", "2.887", 1.0, False),
           b_gap(6),
           b_text(s["fonte"], MONO(22), 32, base=MUT)]
-    impagina(img, bl, top=300)
+    impagina(img, bl)
     return img
 
 
@@ -381,6 +382,8 @@ def s_prompt(s, firma, n, tot, rub):
 
 def main():
     sfondo = sys.argv[sys.argv.index("--copertina") + 1] if "--copertina" in sys.argv else None
+    if sfondo is None and (QUI / "copertina-sfondo.png").exists():
+        sfondo = QUI / "copertina-sfondo.png"
     data = json.loads((QUI / "slide.json").read_text(encoding="utf-8"))
     rub = data["rubrica"]
     slides = [s for s in data["slides"] if s["codice"] != "FIRMA"]
