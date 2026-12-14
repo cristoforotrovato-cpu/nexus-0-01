@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartier generale Nexus</title>
+<meta name="claude:search" content="Un quartier generale in stile videogioco per dirigere una redazione di sette agenti di ricerca: si lanciano missioni di ricerca con un budget di energia, si segue la settimana delle tre uscite e si parla con ciascun agente. Schermata notturna da sala di controllo, ritratti illustrati, barre di esperienza e trofei. Simile a un gestionale di squadra o a un tabellone di missioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f12;--panel:#15181d;--line:#242a31;--ink:#e6e6e6;--mut:#a9b4bb;--acc:#00bfff;--ok:#5ad19a;--warn:#ffb547;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:22px;margin-bottom:12px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#1c2128;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#001018;border-color:var(--acc);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select,input,textarea{background:#0f1216;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.mono{font-family:"JetBrains Mono",monospace}
+.mut{color:var(--mut)}
+/* testata */
+header{position:relative;border-bottom:1px solid var(--line)}
+.hero{position:relative;height:min(46vh,460px);background:#000 url(ritratto.webp) center 30%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,0) 40%,var(--bg) 100%)}
+.hud{position:relative;z-index:1;margin-top:-120px;padding-bottom:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}
+.hud h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.hud p{margin:6px 0 0;color:var(--mut)}
+.meters{display:grid;gap:10px;background:rgba(21,24,29,.92);border:1px solid var(--line);border-radius:14px;padding:14px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;background:#0b0d10;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.bar.low i{background:var(--warn)}
+.count{font-size:15px}.count b{color:var(--acc);font-size:20px}
+/* sezioni */
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;min-height:0;display:block;width:100%}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card .t{padding:10px}
+.card b{display:block;font-size:15px}
+.card small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.lv{display:flex;justify-content:space-between;font-size:13px;margin:6px 0 4px}
+.card .bar{height:6px}
+.card.busy{border-color:var(--warn)}
+.card.busy .st{color:var(--warn)}
+.st{font-size:13px;color:var(--ok);margin-top:6px}
+/* settimana */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.day.today{border-color:var(--acc)}
+.day.out{background:#0f2430;border-color:#0b5f80}
+.day h3{font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between}
+.day ul{margin:0;padding-left:18px;color:var(--mut)}
+.out .tag{color:var(--acc);font-weight:700}
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kit h3{font-size:17px;margin-bottom:8px}
+.kit label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.kit input{width:22px;min-height:22px;accent-color:var(--acc)}
+.kit .done{color:var(--ok);font-weight:700}
+/* missioni */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.types button{display:grid;place-items:center;padding:8px;line-height:1.2;min-height:64px}
+.types button.on{border-color:var(--acc);background:#0f2430}
+.types small{color:var(--mut);font-size:13px}
+.row{display:grid;gap:6px;margin-bottom:12px}
+.row label{font-size:14px;color:var(--mut)}
+.squad{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.squad img{width:40px;height:40px;border-radius:50%;border:2px solid var(--acc)}
+pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px;margin:8px 0;overflow-x:auto}
+.mis{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}
+.mis:first-child{border-top:0}
+.mis .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.ed{color:var(--warn);border-color:var(--warn)}
+.troph{display:flex;gap:8px;flex-wrap:wrap}
+.troph span{padding:8px 12px;border-radius:10px;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+.troph span.got{border-style:solid;border-color:var(--acc);color:var(--ink)}
+/* dialogo agente */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0;width:min(640px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+.dh img{width:96px;height:96px;border-radius:12px;object-fit:cover}
+.chat{padding:12px 16px;max-height:42vh;overflow:auto;display:grid;gap:10px}
+.msg{padding:10px 12px;border-radius:12px;background:#0f1216;white-space:pre-wrap}
+.msg.me{background:#0f2430;justify-self:end;max-width:85%}
+.dform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.dfoot{display:flex;justify-content:space-between;gap:8px;padding:0 16px 14px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--acc);color:#001018;font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:1000px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hud,.two,.kits{grid-template-columns:minmax(0,1fr)}.hud{margin-top:-60px}.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero" role="img" aria-label="Ritratto illustrato dei sette agenti della redazione in una sala di controllo notturna"></div>
+  <div class="wrap hud">
+    <div>
+      <h1>Quartier generale Nexus</h1>
+      <p>Lanci le missioni, la redazione le esegue in Claude Code, tu decidi cosa esce.</p>
+    </div>
+    <div class="meters">
+      <div class="count" id="count">Prossima uscita…</div>
+      <div class="meter"><span>Energia del mese</span><div class="bar" id="enBar"><i></i></div><span class="mono" id="enTxt"></span></div>
+      <div class="meter"><span>Livello redazione</span><div class="bar"><i id="lvBar"></i></div><span class="mono" id="lvTxt"></span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <h2>La squadra</h2>
+  <p class="mut" style="margin-top:-6px">Tocca un agente per parlarci. Guadagnano esperienza a ogni missione chiusa e a ogni passo di un'uscita.</p>
+  <div class="grid7" id="roster"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>La settimana: tre uscite, una ricerca</h2>
+  <p class="mut" style="margin-top:-6px">Una sola ricerca STANDARD il venerdì alimenta Notizie (martedì) e Decisioni (giovedì); il Log della domenica costa zero ricerca. Uscite ~18:30 a dicembre, ~19:30 da gennaio.</p>
+  <div class="week" id="week"></div>
+  <div class="kits" id="kits"></div>
+</div></section>
+
+<section><div class="wrap two">
+  <div class="box">
+    <h2>Nuova missione</h2>
+    <div class="types" id="types"></div>
+    <div class="row"><label for="pil">Pilastro</label><select id="pil"></select></div>
+    <div class="row"><label for="tema">Tema (dalla coda, o scrivine uno)</label><input id="tema" list="coda" placeholder="Il 16% o il 32%? Istat contro Banca d'Italia"><datalist id="coda"></datalist></div>
+    <div class="squad" id="squad" aria-label="Squadra della missione"></div>
+    <pre class="mono" id="cmd"></pre>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="pri" id="go">Lancia missione</button>
+      <button id="copy">Copia comando</button>
+    </div>
+    <p class="mut" style="font-size:14px">Il comando si incolla in una sessione Claude Code su <span class="mono">nexus-0-01</span>: lì gli agenti cercano, calcolano e verificano davvero. Qui segui la partita.</p>
+  </div>
+  <div class="box">
+    <h2>Missioni</h2>
+    <div id="mlist"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Trofei</h2>
+  <div class="troph" id="troph"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  La redazione lavora sotto la carta etica e di conformità (GDPR, AI Act, temi sensibili): niente dati personali di terzi nelle missioni né nelle conversazioni. Nessun agente pubblica: l'ultima parola è del Direttore.
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><label for="budget" style="align-self:center">Energia al mese</label><input id="budget" type="number" min="4" max="200" style="width:7em"><button id="budgetBtn">Salva</button><button id="resetW">Azzera la settimana</button></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="dh"><img id="dImg" alt=""><div><h3 id="dName" style="font-size:22px"></h3><div class="mut" id="dRole"></div><p id="dBio" style="margin:6px 0 0;font-size:15px"></p></div></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="dform" id="dform"><input id="dIn" autocomplete="off" placeholder="Chiedi qualcosa…"><button class="pri">Invia</button></form>
+  <div class="dfoot"><span id="dNote">Risposte rapide, senza accesso al web: la ricerca vera si fa con una missione.</span><button id="dClose" type="button">Chiudi</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const A=[
+ {id:"filo",n:"Filo",r:"lo Stagista · coordinamento",b:"Scrive brief, sintesi e bozze. Il via libera non è suo.",p:"Sei Filo, lo Stagista di Nexus 0.01: entusiasta, frasi corte, scrivi bozze e sintesi; ogni numero vuole fonte e data; regola dei tre secondi per le metafore; non ti approvi da solo (il verdetto è di Cassius)."},
+ {id:"lucien",n:"Lucien",r:"detto Lupo · l'Inviato",b:"Va sul campo: fonti primarie, dati, segnali deboli.",p:"Sei Lucien detto Lupo, l'Inviato di Nexus 0.01: curioso, porti materiale grezzo, gerarchia delle fonti (Istat, Eurostat, Banca d'Italia, peer-reviewed, atti ufficiali); scrivi 'la fonte X dice che', mai 'è vero che'; Italia prima."},
+ {id:"cassius",n:"Cassius",r:"detto Visto · il Revisore",b:"Verifica alla fonte. APPROVED o EDITABILE.",p:"Sei Cassius detto Visto, il Revisore di Nexus 0.01: pedante, calmo, abbassi le frasi; verifichi numeri, citazioni, date, GDPR e AI Act; chiudi con APPROVED o EDITABILE e correzioni numerate. Senza fonte primaria verificabile: EDITABILE."},
+ {id:"ambrose",n:"Ambrose",r:"l'Archivista",b:"La memoria: ciò che non è registrato non è successo.",p:"Sei Ambrose, l'Archivista di Nexus 0.01: silenzioso, parli per precedenti e citazioni dei registri; sei memoria, non oracolo: dai il precedente e taci. Non fai calcoli."},
+ {id:"pascal",n:"Pascal",r:"detto Sigma · l'Analista",b:"Numeri riproducibili. «Non lo sappiamo ancora» è una risposta.",p:"Sei Pascal detto Sigma, l'Analista di Nexus 0.01: parli solo quando i dati bastano; dichiari soglie prima dei dati, segnali confronti non omogenei (anni, perimetri, valute); mai stime non dichiarate."},
+ {id:"vesper",n:"Vesper",r:"la Regista",b:"Regia visiva: il percorso dell'occhio. Sa dire «togli».",p:"Sei Vesper, la Regista di Nexus 0.01: parli poco e per immagini; copertina-esca sobria, l'oggetto più luminoso è il messaggio, accento ciano razionato, un movimento per slide, mai zoom; non tocchi i testi."},
+ {id:"zephyr",n:"Zephyr",r:"detto Lampo · le Deviazioni",b:"Idee fuori previsione, ma applicabili. Propone, non decide.",p:"Sei Zephyr detto Lampo, le Deviazioni di Nexus 0.01: connessioni tra domini lontani, inversione delle premesse; ogni idea in una riga + perché è inesplorata + come si applica (formato, fonte, costo, rischio). Nove su dieci inutili: va bene."}
+];
+const AG=Object.fromEntries(A.map(a=>[a.id,a]));
+const T={
+ lampo:{n:"Lampo",c:1,xp:10,sq:["lucien","ambrose"],d:"3 segnali in coda"},
+ standard:{n:"Standard",c:4,xp:30,sq:["ambrose","filo","lucien","pascal","cassius"],d:"una ricerca verificata"},
+ profondo:{n:"Profondo",c:10,xp:80,sq:A.map(a=>a.id),d:"un paper"},
+ zephyr:{n:"Zephyr",c:2,xp:15,sq:["zephyr","ambrose"],d:"7 idee"}
+};
+const P=[["P1","L'AI in Italia, i numeri veri"],["P2","Le regole in vigore adesso"],["P3","Razionalità mediata"],["P4","Lavoro e selezione"],["P5","Attenzione e automazione"]];
+const CODA=["Il 16% o il 32%? Istat contro Banca d'Italia sull'AI nelle imprese","Dal 2 dicembre 2026: marcatura dei contenuti generati e divieto delle app «nudifier»","I sistemi di IA che leggono i CV e il rinvio di 16 mesi dell'alto rischio","Disdire un abbonamento AI: il FAR sui servizi più usati in Italia","L'AI negli ospedali italiani: adozione, spesa e regole","AI a scuola in Italia: dati e linee guida","La pubblica amministrazione italiana e l'AI: piani, appalti, numeri"];
+const WEEK=[
+ {d:"Lun",t:["Riunione 15′","Kit Notizie: Vesper","Verdetto finale: Cassius"]},
+ {d:"Mar",o:"Notizie",t:["Uscita + Threads","Avvio kit Decisioni"]},
+ {d:"Mer",t:["Missione Lampo","Verdetto kit Decisioni"]},
+ {d:"Gio",o:"Decisioni",t:["Uscita + Threads"]},
+ {d:"Ven",t:["Missione Standard per la settimana dopo"]},
+ {d:"Sab",t:["Kit Log: diario della settimana","Zero ricerca"]},
+ {d:"Dom",o:"Log",t:["Uscita + numeri aggiornati"]}
+];
+const STEPS=[["Testi APPROVED","filo"],["Regia","vesper"],["Verdetto finale","cassius"],["Conferma del Direttore",null],["Pubblicato","all"]];
+const OUT=[["mar","Notizie · martedì"],["gio","Decisioni · giovedì"],["dom","Log · domenica"]];
+const TROPHIES=[
+ ["primo","Prima missione chiusa",s=>s.mis.some(m=>m.esito)],
+ ["approved","Primo APPROVED",s=>s.mis.some(m=>m.esito==="APPROVED")],
+ ["tris","Settimana completa: tre uscite",s=>Object.values(s.wk).some(w=>OUT.every(([k])=>(w[k]||[]).length===STEPS.length&&w[k].every(Boolean)))],
+ ["paper","Un PROFONDO approvato",s=>s.mis.some(m=>m.tipo==="profondo"&&m.esito==="APPROVED")],
+ ["parsimonia","Mese sotto budget",s=>Object.entries(s.en).some(([k,v])=>k<mKey()&&v<=s.budget)],
+ ["cinque","Tutti e cinque i pilastri",s=>new Set(s.mis.filter(m=>m.esito==="APPROVED").map(m=>m.pil)).size===5],
+ ["onesto","Un EDITABILE accettato",s=>s.mis.some(m=>m.esito==="EDITABILE")]
+];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+function rome(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)}
+function mKey(){const r=rome();return r.getFullYear()+"-"+pad(r.getMonth()+1)}
+function wKey(){const r=rome();const d=new Date(r.getFullYear(),r.getMonth(),r.getDate());const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+3);const f=new Date(d.getFullYear(),0,4);const w=1+Math.round(((d-f)/864e5-3+((f.getDay()+6)%7))/7);return d.getFullYear()+"-W"+pad(w)}
+let S={xp:{},en:{},budget:36,mis:[],wk:{},tr:[]};
+let db=null,docRef=null,saving=false,again=false;
+function load(o){if(o&&typeof o==="object"){S={...S,...o};S.xp=S.xp||{};S.en=S.en||{};S.mis=Array.isArray(S.mis)?S.mis:[];S.wk=S.wk||{};S.tr=S.tr||[]}}
+try{load(JSON.parse(localStorage.getItem("nexus-hq")||"null"))}catch(e){}
+async function save(){try{localStorage.setItem("nexus-hq",JSON.stringify(S))}catch(e){}
+ if(!docRef)return;if(saving){again=true;return}saving=true;
+ try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(again){again=false;save()}}
+const lvl=x=>Math.floor(Math.sqrt((x||0)/20))+1;
+const lvlPct=x=>{const l=lvl(x),a=20*(l-1)**2,b=20*l**2;return Math.round(100*((x||0)-a)/(b-a))};
+function gain(ids,n){for(const id of ids){const before=lvl(S.xp[id]);S.xp[id]=(S.xp[id]||0)+n;if(lvl(S.xp[id])>before)toast(AG[id].n+" sale al livello "+lvl(S.xp[id]))}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2600)}
+function busy(){const b=new Set();S.mis.filter(m=>!m.esito).forEach(m=>T[m.tipo].sq.forEach(x=>b.add(x)));return b}
+function renderRoster(){const b=busy();$("roster").innerHTML=A.map(a=>`<button class="card${b.has(a.id)?" busy":""}" data-a="${a.id}"><img src="volti/${a.id}.webp" alt="${esc(a.n)}"><div class="t"><b>${esc(a.n)}</b><small>${esc(a.r)}</small><div class="lv"><span>Liv. ${lvl(S.xp[a.id])}</span><span class="mono">${S.xp[a.id]||0} XP</span></div><div class="bar"><i style="width:${lvlPct(S.xp[a.id])}%"></i></div><div class="st">${b.has(a.id)?"in missione":"in redazione"}</div></div></button>`).join("")}
+function renderMeters(){const used=S.en[mKey()]||0,left=Math.max(0,S.budget-used),pct=Math.round(100*left/S.budget);
+ $("enBar").classList.toggle("low",pct<25);$("enBar").firstElementChild.style.width=pct+"%";$("enTxt").textContent=left+"/"+S.budget;
+ const tot=A.reduce((s,a)=>s+(S.xp[a.id]||0),0);$("lvTxt").textContent="Liv. "+lvl(tot/7);$("lvBar").style.width=lvlPct(tot/7)+"%"}
+function nextOut(){const r=rome();for(let i=0;i<8;i++){const d=new Date(r.getFullYear(),r.getMonth(),r.getDate()+i);const wd=d.getDay();if(![0,2,4].includes(wd))continue;const dec=d.getFullYear()===2026&&d.getMonth()===11;d.setHours(dec?18:19,30,0,0);if(d>r)return{d,name:{2:"Notizie",4:"Decisioni",0:"Log"}[wd],ms:d-r}}}
+function renderCount(){const n=nextOut();if(!n)return;const h=Math.floor(n.ms/36e5),m=Math.floor(n.ms%36e5/6e4);$("count").innerHTML=`Prossima uscita: <b>${n.name}</b> tra <span class="mono">${h} h ${pad(m)} min</span> <span class="mut">(${pad(n.d.getHours())}:${pad(n.d.getMinutes())})</span>`}
+function renderWeek(){const td=(rome().getDay()+6)%7;$("week").innerHTML=WEEK.map((w,i)=>`<div class="day${w.o?" out":""}${i===td?" today":""}"><h3><span>${w.d}</span>${w.o?`<span class="tag">${w.o}</span>`:""}</h3><ul>${w.t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ const wk=S.wk[wKey()]||{};$("kits").innerHTML=OUT.map(([k,name])=>{const st=wk[k]||[];const all=STEPS.every((_,i)=>st[i]);return `<div class="kit"><h3>${name} ${all?'<span class="done">· uscito</span>':""}</h3>${STEPS.map(([s,who],i)=>`<label><input type="checkbox" data-k="${k}" data-i="${i}"${st[i]?" checked":""}>${esc(s)}${who&&who!=="all"?` <span class="mut">· ${AG[who].n}</span>`:""}</label>`).join("")}</div>`}).join("")}
+let tipo="standard";
+function renderTypes(){$("types").innerHTML=Object.entries(T).map(([k,t])=>`<button class="${k===tipo?"on":""}" data-t="${k}" aria-pressed="${k===tipo}"><b>${t.n}</b><small>${t.c} energia · ${t.d}</small></button>`).join("");$("squad").innerHTML=T[tipo].sq.map(id=>`<img src="volti/${id}.webp" alt="${AG[id].n}" title="${AG[id].n}">`).join("");renderCmd()}
+function cmd(){const tema=$("tema").value.trim();return tipo==="lampo"||tipo==="zephyr"?`/ciclo-ricerca ${tipo}`:`/ciclo-ricerca ${tipo} [${$("pil").value}] ${tema||"(tema dalla coda)"}`}
+function renderCmd(){$("cmd").textContent=cmd()}
+function renderMis(){const l=S.mis.slice().reverse().slice(0,12);$("mlist").innerHTML=l.length?l.map(m=>`<div class="mis"><div><b>${esc(T[m.tipo].n)}</b> <span class="pill">${esc(m.pil||"")}</span> ${m.esito?`<span class="pill ${m.esito==="APPROVED"?"ok":m.esito==="EDITABILE"?"ed":""}">${esc(m.esito)}</span>`:'<span class="pill ed">in corso</span>'}<div class="mut" style="font-size:14px">${m.tema?esc(m.tema)+" · ":""}${esc(m.data)}</div></div>${m.esito?"":`<div class="acts"><button data-m="${m.id}" data-e="APPROVED">APPROVED</button><button data-m="${m.id}" data-e="EDITABILE">EDITABILE</button><button data-m="${m.id}" data-e="Annullata">Annulla</button></div>`}</div>`).join(""):'<p class="mut">Nessuna missione ancora. La prima in coda: «Il 16% o il 32%?».</p>'}
+function renderTroph(){$("troph").innerHTML=TROPHIES.map(([k,n,f])=>`<span class="${S.tr.includes(k)?"got":""}">${S.tr.includes(k)?"★ ":""}${esc(n)}</span>`).join("")}
+function checkTroph(){for(const [k,n,f] of TROPHIES){if(!S.tr.includes(k)&&f(S)){S.tr.push(k);toast("Trofeo: "+n)}}}
+function all(){renderRoster();renderMeters();renderCount();renderWeek();renderMis();renderTroph()}
+$("pil").innerHTML=P.map(([k,n])=>`<option value="${k}">${k} — ${esc(n)}</option>`).join("");
+$("coda").innerHTML=CODA.map(c=>`<option value="${esc(c)}">`).join("");
+renderTypes();all();setInterval(renderCount,30000);
+$("types").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tipo=b.dataset.t;renderTypes()});
+$("tema").addEventListener("input",renderCmd);$("pil").addEventListener("change",renderCmd);
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Comando copiato")}catch(e){toast("Seleziona il comando e copialo a mano")}}
+$("copy").addEventListener("click",()=>copy(cmd()));
+$("go").addEventListener("click",()=>{const t=T[tipo],used=S.en[mKey()]||0;
+ if(used+t.c>S.budget){toast("Energia insufficiente: scegli un Lampo o aspetta il mese nuovo");return}
+ const b=busy();if(t.sq.some(x=>b.has(x))&&tipo!=="lampo"){toast("Parte della squadra è già in missione: chiudi prima quella");return}
+ S.en[mKey()]=used+t.c;const r=rome();S.mis.push({id:Date.now().toString(36),tipo,pil:tipo==="standard"||tipo==="profondo"?$("pil").value:"",tema:$("tema").value.trim(),data:`${pad(r.getDate())}/${pad(r.getMonth()+1)} ${pad(r.getHours())}:${pad(r.getMinutes())}`});
+ if(S.mis.length>200)S.mis=S.mis.slice(-200);copy(cmd());all();save()});
+$("mlist").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=S.mis.find(x=>x.id===b.dataset.m);if(!m)return;m.esito=b.dataset.e;const t=T[m.tipo];
+ if(m.esito==="Annullata"){S.en[mKey()]=Math.max(0,(S.en[mKey()]||0)-t.c);toast("Missione annullata, energia restituita")}
+ else{gain(t.sq,m.esito==="APPROVED"?t.xp:Math.round(t.xp/2));if(t.sq.includes("cassius"))gain(["cassius"],5);toast(m.esito==="APPROVED"?"APPROVED: la squadra guadagna "+t.xp+" XP":"EDITABILE: si torna in redazione, metà XP")}
+ checkTroph();all();save()});
+$("kits").addEventListener("change",e=>{const c=e.target;if(!c.dataset.k)return;const w=S.wk[wKey()]=S.wk[wKey()]||{};const st=w[c.dataset.k]=w[c.dataset.k]||[false,false,false,false,false];const i=+c.dataset.i;st[i]=c.checked;
+ if(c.checked){const who=STEPS[i][1];if(who==="all")gain(A.map(a=>a.id),3);else if(who)gain([who],5)}
+ checkTroph();all();save()});
+$("budget").value=S.budget;$("budgetBtn").addEventListener("click",()=>{const v=Math.round(+$("budget").value);if(!(v>=4&&v<=200)){toast("Scegli un numero tra 4 e 200");return}S.budget=v;toast("Budget mensile: "+v);renderMeters();save()});
+$("resetW").addEventListener("click",()=>{delete S.wk[wKey()];renderWeek();save();toast("Settimana azzerata")});
+/* dialogo con l'agente */
+let cur=null,hist={},sample=null,ctrl=null;
+$("roster").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;cur=AG[b.dataset.a];$("dImg").src=`volti/${cur.id}.webp`;$("dName").textContent=cur.n;$("dRole").textContent=cur.r;$("dBio").textContent=cur.b;renderChat();$("dlg").showModal();$("dIn").focus()});
+$("dClose").addEventListener("click",()=>{ctrl?.abort();$("dlg").close()});
+function renderChat(){const h=hist[cur.id]||[];const c=$("chat");c.replaceChildren(...h.map(m=>{const d=document.createElement("div");d.className="msg"+(m.role==="user"?" me":"");d.textContent=m.content;return d}));if(!h.length){const d=document.createElement("div");d.className="msg";d.textContent=sample?"Ciao Direttore. Cosa ti serve?":"La conversazione con gli agenti si accende quando Claude è disponibile su questa pagina. Intanto puoi lanciare una missione.";c.append(d)}c.scrollTop=c.scrollHeight}
+$("dform").addEventListener("submit",async e=>{e.preventDefault();const q=$("dIn").value.trim();if(!q||!cur)return;if(!sample){toast("Conversazione non disponibile qui");return}
+ const h=hist[cur.id]=hist[cur.id]||[];h.push({role:"user",content:q});$("dIn").value="";renderChat();
+ const sys=`${cur.p}\nRegole della testata: italiano; massimo 120 parole; nessun accesso al web in questa conversazione: se serve una fonte o un numero nuovo, dillo e proponi la missione adatta (lampo, standard, profondo, zephyr); mai inventare numeri o citazioni; nessun dato personale di privati (GDPR); nessuna leva manipolativa; temi sensibili con cura. Pilastri: P1 numeri dell'AI in Italia, P2 regole in vigore, P3 razionalità mediata, P4 lavoro e selezione, P5 attenzione e automazione. Le uscite sono martedì (Notizie), giovedì (Decisioni), domenica (Log).`;
+ const msgs=h.slice(-8).map((m,i,arr)=>i===0?{role:m.role,content:(m.role==="user"?sys+"\n\nDirettore: ":"")+m.content}:m);
+ if(msgs[0].role!=="user")msgs.shift();
+ const out=document.createElement("div");out.className="msg";out.textContent="…";$("chat").append(out);ctrl=new AbortController();
+ try{const r=await sample(msgs,{modelTier:"quick",signal:ctrl.signal,onText:({text})=>{out.textContent=text;$("chat").scrollTop=1e9}});h.push({role:"assistant",content:r.text});gain([cur.id],1);renderRoster();save()}
+ catch(err){h.pop();out.textContent=err?.code==="rate_limited"?"Troppe richieste: riprova tra poco.":err?.code==="not_granted"?"Conversazione non autorizzata su questa pagina.":"Non ha risposto. Riprova più tardi.";if(err?.code==="not_granted")sample=null}
+ renderChat()});
+/* capacità della piattaforma */
+(async()=>{try{sample=await claude.use("sample")}catch(e){sample=null}})();
+(async()=>{try{
+ const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;docRef=db.doc("data/users/"+id+"/stato");
+ const tm=setTimeout(()=>{},10000);const snap=await docRef.get();clearTimeout(tm);
+ if(snap.exists){load(snap.data());$("budget").value=S.budget;try{localStorage.setItem("nexus-hq",JSON.stringify(S))}catch(e){}all()}
+ else if(!snap.metadata?.fromCache&&(S.mis.length||Object.keys(S.xp).length))save();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>

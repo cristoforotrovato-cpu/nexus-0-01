@@ -52,8 +52,10 @@ Ogni ciclo lascia una cartella in `ricerche/cicli/`. La coda si rialimenta a ogn
 
 | Quando | Cosa succede | Il tuo tempo |
 |---|---|---|
-| **Mercoledì e venerdì** | giro LAMPO: Lucien porta 3 segnali, Ambrose li mette in coda | 2 minuti di lettura |
-| **Lunedì** | ciclo STANDARD sul pilastro della settimana; il primo lunedì del mese anche il batch di Zephyr | 15 minuti: scegli, correggi, decidi |
+| **Mercoledì** | giro LAMPO: Lucien porta 3 segnali, Ambrose li mette in coda | 2 minuti di lettura |
+| **Venerdì** | ciclo STANDARD per la settimana dopo (alimenta Notizie e Decisioni); il primo venerdì del mese anche il batch di Zephyr | 15 minuti: scegli, correggi, decidi |
+| **Lunedì** | riunione di 15 minuti, kit Notizie | 15 minuti |
+| **Sabato** | kit Log, zero ricerca | 5 minuti |
 | **Mar / Gio / Dom** | uscite: Vesper e Filo preparano il kit dal materiale APPROVED; Cassius dà il verdetto finale | conferma esplicita prima di pubblicare |
 | **Una settimana al mese** | ciclo PROFONDO per il paper | 20 minuti |
 | **Sempre** | nulla viene pubblicato senza di te | — |
@@ -73,3 +75,7 @@ Ogni ciclo lascia una cartella in `ricerche/cicli/`. La coda si rialimenta a ogn
 1. Assicurati che il Claude GitHub App abbia accesso a `nexus-0-01`, così i cicli possono salvare il loro lavoro.
 2. Fai il merge del branch con gli agenti su `main` (o chiedi di aprire una pull request).
 3. Decidi se vuoi i cicli automatici e a che ora.
+
+## 7. Il quartier generale (l'app)
+
+«Quartier generale Nexus» è la plancia di gioco della redazione: ritratti, livelli ed esperienza degli agenti, energia del mese (il budget dei token), le tre uscite della settimana con i loro passi, le missioni con il comando `/ciclo-ricerca` pronto da copiare, i trofei e una conversazione rapida con ciascun agente. Sorgente in `app/`. L'app non fa ricerca da sola: la ricerca vera avviene in Claude Code, l'app tiene il punteggio e il ritmo.

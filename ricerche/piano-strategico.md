@@ -10,12 +10,12 @@ Si spende dove il lavoro diventa patrimonio: un paper citabile, un dataset, una 
 
 | Formato | Quando | Chi lavora | Tetto | Esce |
 |---|---|---|---|---|
-| **LAMPO** | mer e ven, ~10 min | Lucien (5 ricerche web al massimo, 3 segnali) → Ambrose (in coda) | nessun verdetto: nulla esce | 3 righe in `coda-temi.md` |
-| **STANDARD** | lunedì | Ambrose (novità) → Filo (brief) → Lucien (8 fonti al massimo) → Pascal (solo se ci sono numeri derivati) → Filo (sintesi) → Cassius (1 giro + 1 di correzione) → Ambrose | niente Zephyr, niente Vesper | sintesi APPROVED per i post della settimana |
+| **LAMPO** | mercoledì, ~10 min | Lucien (5 ricerche web al massimo, 3 segnali) → Ambrose (in coda) | nessun verdetto: nulla esce | 3 righe in `coda-temi.md` |
+| **STANDARD** | venerdì (per la settimana dopo) | Ambrose (novità) → Filo (brief) → Lucien (8 fonti al massimo) → Pascal (solo se ci sono numeri derivati) → Filo (sintesi) → Cassius (1 giro + 1 di correzione) → Ambrose | niente Zephyr, niente Vesper | sintesi APPROVED per i post della settimana |
 | **PROFONDO** | 1 al mese (la settimana del paper) | tutti e sette, Zephyr sul tema, Vesper per il kit | 2 giri di Cassius | paper o verifica citabile |
 | **BATCH DI ZEPHYR** | 1 al mese (primo lunedì) | Zephyr (7 idee) → Ambrose (in coda / Registro dell'Estro) | una chiamata | temi per il mese |
 
-**Costo relativo stimato** (da tarare con il registro dei token di Pascal, §12): lampo ≈ 1, standard ≈ 4, profondo ≈ 10 unità. Settimana tipo: 2 lampo + 1 standard ≈ 6 unità; mese: ≈ 24 + 1 profondo + 1 batch ≈ 36 unità. Se il piano si consuma oltre la riserva di §12, si toglie prima il secondo lampo, poi il batch di Zephyr. Mai la verifica.
+**Costo relativo stimato** (da tarare con il registro dei token di Pascal, §12): lampo ≈ 1, standard ≈ 4, profondo ≈ 10 unità. Settimana tipo: 1 lampo + 1 standard ≈ 5 unità; mese: ≈ 20 + 1 profondo (10) + 1 batch di Zephyr (2) ≈ 32 unità, con un margine di 4 sul budget di 36. Se il piano si consuma oltre la riserva di §12, si toglie prima il lampo, poi il batch di Zephyr. Mai la verifica.
 
 ## 3. Le leve di risparmio (già attive)
 
@@ -56,18 +56,27 @@ Il filo trasversale di §18, con MISURATO come strumento.
 - Abbonamenti ai servizi di IA: quanto costa disdire rispetto a iscriversi (FAR, protocollo MISURATO, account sintetici).
 - Compagni virtuali e chatbot che trattengono: cosa misura la letteratura, cosa no.
 
-## 5. Calendario tipo
+## 5. Calendario tipo (analisi delle uscite MAR / GIO / DOM, 14/12/2026)
+
+**Il vincolo.** Le uscite cadono martedì (Notizie), giovedì (Decisioni) e domenica (Log), ~18:30 a dicembre e ~19:30 da gennaio. Gli intervalli sono 2 giorni (dom→mar), 2 giorni (mar→gio) e 3 giorni (gio→dom). Una ricerca fatta il lunedì per il martedì lascia a Cassius meno di un giorno, e la sua scheda dice che va chiamato presto, non alla fine.
+
+**La soluzione.** La ricerca della settimana si fa **il venerdì prima**. Il fine settimana e il lunedì fanno da cuscinetto per correzioni e regia. Una sola ricerca STANDARD alimenta due uscite: Notizie racconta il dato, Decisioni il meccanismo o il bias dietro il dato. Il Log della domenica è il diario della settimana e non chiede ricerca nuova.
 
 | Giorno | Lavoro | Formato |
 |---|---|---|
-| Lunedì | ciclo sul tema della settimana (pilastro a rotazione P1→P2→P3→P4→P5) | STANDARD |
-| Martedì | Notizie, dal materiale APPROVED del lunedì | — (solo Vesper + verdetto finale sul kit) |
-| Mercoledì | giro segnali | LAMPO |
-| Giovedì | Decisioni, dallo stesso materiale | — |
-| Venerdì | giro segnali | LAMPO |
-| Domenica | Log | — |
-| Primo lunedì del mese | batch di Zephyr + scelta del PROFONDO del mese | BATCH |
-| Settimana del paper | il PROFONDO sostituisce lo STANDARD | PROFONDO |
+| Lunedì | riunione di 15 minuti; kit Notizie (Vesper) e verdetto finale di Cassius | — |
+| **Martedì** | **uscita Notizie** + Threads; si avvia il kit Decisioni dallo stesso materiale | — |
+| Mercoledì | giro segnali; verdetto del kit Decisioni | LAMPO |
+| **Giovedì** | **uscita Decisioni** + Threads | — |
+| Venerdì | ricerca per la settimana dopo (pilastro a rotazione P1→P5) | STANDARD |
+| Sabato | kit Log: diario della settimana, zero ricerca | — |
+| **Domenica** | **uscita Log**, numeri in slide aggiornati con gli insight | — |
+| Primo venerdì del mese | batch di Zephyr prima dello STANDARD | BATCH |
+| Settimana del paper | il PROFONDO sostituisce lo STANDARD del venerdì | PROFONDO |
+
+**L'orario.** Le classifiche commerciali dei «migliori orari» sono fonti fuori standard (§21) e non decidono nulla. Da febbraio 2027 Pascal confronta i salvataggi e gli invii per uscita, a parità di rubrica, prima e dopo il passaggio 18:30 → 19:30 di gennaio: è un confronto già scritto nel calendario, basta dichiarare la soglia prima di guardare i dati.
+
+**Il quartier generale.** L'app «Quartier generale Nexus» (sorgente in `app/`) segue questo calendario: missioni con il loro costo di energia, i tre kit della settimana con i loro passi, i comandi `/ciclo-ricerca` pronti da copiare.
 
 ## 6. Come si misura che funziona
 
