@@ -49,7 +49,7 @@ Scegli **un** tema con questa precedenza: (a) tema del Direttore; (b) segnale di
 - **vesper** → `08-regia.md`: brief visivo del possibile carosello. Niente immagini generate.
 
 ## 7. Chiusura e memoria
-- **ambrose** → aggiorna `registro-ricerche.md` (riga del ciclo + bilanciamento), `domande-aperte.md` (i non-so), `registro-estro.md` (le deviazioni non usate con il loro perché), `coda-temi.md` (stato del tema scelto + segnali deboli di Lucien e le 1–2 migliori idee di Zephyr come nuovi candidati). Scrive `09-chiusura.md`: tre righe per il Direttore.
+- **ambrose** → aggiorna `registro-ricerche.md` (riga del ciclo + bilanciamento), `domande-aperte.md` (i non-so), `registro-estro.md` (le deviazioni non usate con il loro perché), `coda-temi.md` (stato del tema scelto + segnali deboli di Lucien e le 1–2 migliori idee di Zephyr come nuovi candidati). Scrive `09-chiusura.md`: tre righe per il Direttore. Se il ciclo è APPROVED, aggiunge una riga a `portfolio/README.md` (competenza → file del ciclo → ruoli).
 
 ## 8. Consegna
 - Commit sul branch di lavoro con messaggio `Ciclo di ricerca AAAA-MM-GG — <tema> (<verdetto>)`. Non pubblicare nulla fuori dal repository: post e paper li decide il Direttore.
