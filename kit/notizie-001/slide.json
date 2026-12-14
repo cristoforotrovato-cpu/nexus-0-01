@@ -5,7 +5,7 @@
       "n": 1,
       "codice": "COPERTINA",
       "titolo": "*2.746* miliardi di dollari previsti. Il conto è a nome di qualcuno.",
-      "sottotitolo": "L'AI sembra gratis. Il conto, intanto, è arrivato a qualcuno.",
+      "sottotitolo": "L'AI sembra gratis. Il conto, intanto, è già arrivato.",
       "corpo": "",
       "numero": "",
       "fonte": "",
@@ -55,11 +55,11 @@
       "codice": "IL NON-SO",
       "titolo": "",
       "sottotitolo": "",
-      "corpo": "Non so quanto incassa l'AI nel mondo. Un totale verificato non esiste: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.",
+      "corpo": "Non so quanto incassa l'AI nel mondo. Nessun totale verificato: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.",
       "numero": "",
       "fonte": "",
       "righe": [
-        "MISURA — quanto si è già speso (bilanci)",
+        "MISURA — spesa già fatta (bilanci)",
         "IPOTESI — il conto torna solo se i ricavi corrono più del fabbisogno",
         "*NON-SO* — i ricavi totali dell'AI"
       ],

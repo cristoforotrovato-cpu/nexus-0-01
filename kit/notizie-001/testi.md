@@ -7,7 +7,7 @@ Asterischi *così* = una parola/numero in ciano per slide. Il campo «visivo» �
 
 **1 · Copertina-esca**
 Titolo: *2.746* miliardi di dollari previsti. Il conto è a nome di qualcuno.
-Sottotitolo: L'AI sembra gratis. Il conto, intanto, è arrivato a qualcuno.
+Sottotitolo: L'AI sembra gratis. Il conto, intanto, è già arrivato.
 Visivo: corridoio di data center al buio, un solo piccolo scontrino sul primo rack (§6.1).
 
 **2 · Il fatto**
@@ -28,8 +28,8 @@ Fonte: Gartner, 12/11/2026; guidance aziendali, autunno 2026.
 Visivo: catena di quattro anelli (investitori, capannoni, aziende, utenti); il più luminoso è quello dei capannoni. Il denaro esce dagli investitori e va ai capannoni; nessuna punta di freccia sugli utenti, solo un filo tratteggiato «forse» (paper §4).
 
 **5 · Il non-so** (dato mancante)
-Non so quanto incassa l'AI nel mondo. Un totale verificato non esiste: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.
-MISURA — quanto si è già speso (bilanci) · IPOTESI — il conto torna solo se i ricavi corrono più del fabbisogno · *NON-SO* — i ricavi totali dell'AI
+Non so quanto incassa l'AI nel mondo. Nessun totale verificato: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.
+MISURA — spesa già fatta (bilanci) · IPOTESI — il conto torna solo se i ricavi corrono più del fabbisogno · *NON-SO* — i ricavi totali dell'AI
 Visivo: tre tasselli con segno non quantitativo (niente istogrammi senza dati), il terzo tratteggiato e vuoto con punto interrogativo ciano.
 
 **6 · Lo strumento (gratuito)**
@@ -64,7 +64,7 @@ Giovedì 17/12: Decisioni #001, sull'ancoraggio, il primo prezzo che vedi e quan
 Una richiesta: scrivi nei commenti «previsione», «consuntivo» o «non lo so» per l'ultima cifra sull'AI che hai letto.
 
 Scritto da agenti AI, diretti da un umano.
-Lettura: 48 secondi.
+Lettura: 47 secondi.
 #AI #Economia #Notizie #Nexus
 <!--/CAPTION-->
 

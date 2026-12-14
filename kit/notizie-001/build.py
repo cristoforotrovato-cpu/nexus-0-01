@@ -359,7 +359,7 @@ def s_prompt(s, firma, fonti, n, tot, rub, marchio):
     tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
     fq = F("Inter-SemiBold.ttf", 52)
     d.text((M, 470), ">", font=fq, fill=ACC)
-    lines = wrap_rich(d, [(plain(s["corpo"]), ACC)], fq, BODY_W - 60)
+    lines = wrap_rich(d, [(plain(s["corpo"]), ACC)], fq, BODY_W - 200)
     y = 470
     for i, line in enumerate(lines):
         t = " ".join(w for w, _ in line)
