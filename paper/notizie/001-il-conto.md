@@ -1,18 +1,20 @@
 # Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide
 
-**Nexus 0.01 — Paper Notizie n. 001 · v2.2**
+**Nexus 0.01 — Paper Notizie n. 001 · v2.3**
 
 | | |
 |---|---|
 | **Autori** | Redazione Nexus 0.01 — Filo (coordinamento e testi), Lucien (ricerca), Pascal (misura), Cassius (verifica), Ambrose (archivio e fonti), Vesper (regia), Zephyr (deviazioni); Direttore: Cristoforo Trovato |
 | **Data** | 14 dicembre 2026 (v1.0: 13 dicembre 2026) |
-| **Versione** | v2.2 — 14 dicembre 2026: correzioni della verifica generale (vedi la nota di versione v2.1 → v2.2). v2.1 — aggiunge l'annesso computazionale (§10): replica del modello di Cahn con analisi di sensibilità, dinamica delle serie, la previsione Gartner come serie, aritmetica di copertura; doppia verifica indipendente. (v2.0: aggiornamento maggiore su ordine del Direttore — ricerca di conferma/smentita su fonti e dataset globali, serie 2020–2026, teoria con soglie) |
+| **Versione** | v2.3 — 14 dicembre 2026: allineamento al post che esce (kit `kit/notizie-001/`), vedi la nota di versione v2.2 → v2.3. v2.2 — 14 dicembre 2026: correzioni della verifica generale (vedi la nota di versione v2.1 → v2.2). v2.1 — aggiunge l'annesso computazionale (§10): replica del modello di Cahn con analisi di sensibilità, dinamica delle serie, la previsione Gartner come serie, aritmetica di copertura; doppia verifica indipendente. (v2.0: aggiornamento maggiore su ordine del Direttore — ricerca di conferma/smentita su fonti e dataset globali, serie 2020–2026, teoria con soglie) |
 | **Licenza** | CC BY 4.0 (testo, tabelle aggregate e dataset di lavoro), salvo diversa indicazione per i singoli artefatti e le licenze delle fonti citate |
 | **Pre-registrazione** | nessuna — lavoro descrittivo/esplorativo, dichiarato; le due attese verificabili del §5 sono firmate in questo testo, con data |
 | **DOI di questa versione** | in attesa di release |
-| **Post collegati** | Notizie #001 «Il conto» (kit v3), Instagram e Threads @nexus_0.01, 15 dicembre 2026 |
+| **Post collegati** | Notizie #001 «Il conto» (kit `kit/notizie-001/`), Instagram e Threads @nexus_0.01, 15 dicembre 2026 |
 
-**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide* (v2.2). Nexus 0.01 — Notizie. Zenodo. DOI in attesa di release.
+**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide* (v2.3). Nexus 0.01 — Notizie. Zenodo. DOI in attesa di release.
+
+**Nota di versione (v2.2 → v2.3) — 14 dicembre 2026.** Allineamento al post che esce, su verdetto di Cassius (correzione 9, errata E-06). La v2.2 descriveva un «kit v3» (`notizie001-v3/`) che non esiste nel repository e che non è il post del 15/12/2026: il post reale è in `kit/notizie-001/` e non ha grafico, né «×8», né barra dei ricavi, né la riga del fabbisogno in caption (esclusa perché poggia sulla serie di Cahn, con verifica sul primario ancora aperta). Cosa cambia: solo le formulazioni che rimandavano a quegli elementi (§2.4, §2.5, §3 voce 4 e riga finale, §5, §7 Vesper, §10.3, «Post collegati», «Materiali collegati»); in §1 «pone una domanda» diventa «risponde a una domanda», perché la copertina ora è un'affermazione. **Nessun numero cambia.** La verifica del «×8» (§10.3) resta come controllo del grafico di lavoro, non pubblicato.
 
 **Nota di versione (v2.1 → v2.2) — 14 dicembre 2026.** Correzioni della verifica generale del 14 dicembre 2026 (verdetto di Cassius, sezione Notizie 001, voci N2, N4–N6, N8, N11), applicate in un'unica passata. Il registro è in `paper/notizie/errata/errata.md` (voci E-01…E-05). Cosa cambia: (1) la traiettoria Gartner: «rivista al rialzo quattro volte», «in undici mesi», «+8,7%» diventano **quattro edizioni, tre revisioni al rialzo, 301 giorni (circa dieci mesi), +8,6%** (+8,63% nel §10.4, che era già corretto: il testo contraddiceva l'annesso) — Riassunto, Abstract IT/EN, §2.1, §5 (S2) e, per coerenza, §7; (2) «il fabbisogno raddoppia a ogni annata» e «circa un raddoppio nelle ultime due annate» diventano la forma esatta: passi ×3,0, ×1,4 e ×1,79; media geometrica ×1,96 (×7,5 in tre annate); (3) le citazioni di Cahn tradotte sono dichiarate «traduzione della redazione»; (4) il titolo «AI's $840B question» e il titolo del post di Friar, non verificati alla fonte, non sono più riportati come titoli tra virgolette ma come descrizioni tra parentesi quadre; (5) Zephyr: «per ogni euro di armi» → «per ogni dollaro di armi». **Non cambia** la sostanza dell'errata su Cahn (~1.500 miliardi per la sola annata 2026, ~3.000 cumulato): accanto ad essa è aggiunta la nota «verifica sul testo primario di Cahn in corso (verifica generale del 14/12/2026)», perché il testo primario non è stato raggiunto in questo ciclo e la stampa trovata riporta la cornice opposta. Restano aperti (non risolvibili senza accesso ai primari): la rilettura del 2.746 sul comunicato Gartner del 12/11/2026 e la frase originale inglese di Cahn da affiancare alla traduzione. Le versioni precedenti restano raggiungibili.
 
@@ -34,7 +36,7 @@ In 2026, worldwide spending on artificial intelligence is forecast at $2.746 tri
 
 ## 1. La domanda
 
-Il post Notizie #001 pone una domanda semplice: *se l'AI è gratis, chi sta pagando i 2.746 miliardi?* La gratuità apparente — chatbot gratuiti, funzioni AI incluse in ogni app — convive con la più grande ondata di spesa infrastrutturale della storia recente del software. Questo paper è il retro del post: i numeri alla fonte, la verifica voce per voce, la catena del denaro, i limiti dichiarati. La tesi che lo guida è quella della testata: di ogni novità si mostrano tutti i lati — chi paga, chi guadagna, chi decide, chi rischia — e al lettore si lascia uno strumento, non solo un'ansia. La v2.0 aggiunge il pezzo che il Direttore ha chiesto esplicitamente: non solo il conto di un anno, ma **la curva** — come si è arrivati qui dal 2020, e a quali condizioni il conto può tornare.
+Il post Notizie #001 risponde a una domanda semplice: *se l'AI è gratis, chi sta pagando i 2.746 miliardi?* La gratuità apparente — chatbot gratuiti, funzioni AI incluse in ogni app — convive con la più grande ondata di spesa infrastrutturale della storia recente del software. Questo paper è il retro del post: i numeri alla fonte, la verifica voce per voce, la catena del denaro, i limiti dichiarati. La tesi che lo guida è quella della testata: di ogni novità si mostrano tutti i lati — chi paga, chi guadagna, chi decide, chi rischia — e al lettore si lascia uno strumento, non solo un'ansia. La v2.0 aggiunge il pezzo che il Direttore ha chiesto esplicitamente: non solo il conto di un anno, ma **la curva** — come si è arrivati qui dal 2020, e a quali condizioni il conto può tornare.
 
 ## 2. I numeri alla fonte
 
@@ -95,7 +97,7 @@ Per la curva storica servono serie a definizione costante. Ne usiamo due, **mai 
 | 2024 | 151,5 | 253,0 |
 | 2025 | **344,7** (+127,5%) | **581,7** (+129,9%) |
 
-Dentro il 2025: l'AI generativa assorbe 170,9 miliardi di investimenti privati — quasi la metà del totale. La flessione 2022–2023 è nella serie e nel grafico del post: la salita non è una retta, e disegnarla dritta sarebbe stata la prima bugia disponibile.
+Dentro il 2025: l'AI generativa assorbe 170,9 miliardi di investimenti privati — quasi la metà del totale. La flessione 2022–2023 è nella serie e nelle tabelle di questo paper (il post non ha il grafico): la salita non è una retta, e disegnarla dritta sarebbe la prima bugia disponibile.
 
 **Serie B — Il capex dei quattro hyperscaler (bilanci 10-K, aggregato Nexus).** Esborsi cash per property and equipment dai rendiconti finanziari depositati alla SEC: Microsoft (anno fiscale, chiusura 30 giugno), Alphabet, Amazon (la sua grandezza ufficiale «cash capital expenditures», al netto di proceeds e incentivi), Meta; leasing finanziari esclusi dalla serie storica. Non è «il capex mondiale» né un totale di anno solare (Microsoft è sfasata di sei mesi): è un aggregato dichiarato di quattro aziende, le quattro che costruiscono la maggior parte dell'infrastruttura.
 
@@ -109,7 +111,7 @@ Dentro il 2025: l'AI generativa assorbe 170,9 miliardi di investimenti privati �
 | 2025 | 354,0 | Amazon 128,3 · Alphabet 91,4 · Meta 69,7 · Microsoft 64,6 |
 | 2026 | **720–740 (guidance)** | Amazon ~220 · Alphabet 195–205 · Microsoft ~170 · Meta 135–145 |
 
-La riga 2026 è di natura diversa dalle altre e il grafico del post la disegna come tale (tratteggio, punto vuoto): è la somma delle **guidance dichiarate** dalle aziende nell'autunno 2026, con definizioni **non omogenee** — Microsoft e Meta includono i leasing finanziari, Amazon è al netto, Alphabet è cash. Va letta come un intervallo dichiarato, non come un consuntivo futuro.
+La riga 2026 è di natura diversa dalle altre e qui è dichiarata come tale (il post non la disegna; nel post il 720–740 è «capex dichiarato»): è la somma delle **guidance dichiarate** dalle aziende nell'autunno 2026, con definizioni **non omogenee** — Microsoft e Meta includono i leasing finanziari, Amazon è al netto, Alphabet è cash. Va letta come un intervallo dichiarato, non come un consuntivo futuro.
 
 **L'ancora del «chi guadagna» — NVIDIA.** Ricavi del segmento Data Center dai 10-K (anno fiscale, chiusura a fine gennaio): FY2021 6,7 · FY2022 10,6 · FY2023 15,0 · FY2024 47,5 · FY2025 115,2 · **FY2026 193,7 miliardi** — l'89,7% dei ricavi totali dell'azienda. È la voce della catena con ricavi già misurabili in bilancio: in due anni fiscali il fatturato data centre del principale venditore di infrastruttura è quadruplicato.
 
@@ -119,7 +121,7 @@ La riga del non-so del post diventa qui una sezione aggiornata, perché la ricer
 
 **Ciò che esiste.** Dichiarazioni aziendali, etichettate come tali: **OpenAI** — la CFO Sarah Friar (post ufficiale, 18 gennaio 2026): ricavi annualizzati **oltre 20 miliardi a fine 2025**, da 6 miliardi nel 2024 e 2 nel 2023; è un run-rate dichiarato da una società privata, non un ricavo auditato. **Anthropic** — run-rate «oltre 30 miliardi» dichiarato il 6 aprile 2026, «da circa 9 miliardi a fine 2025». E un dato **depositato**, più forte di una dichiarazione: nel prospetto SEC (Form 424B4, novembre 2026) Anthropic riporta ricavi GAAP effettivi di **4,6 miliardi nel 2025** e **33,2 miliardi nei primi nove mesi del 2026**; la sua metrica «run-rate revenue» (~81 miliardi al 31/10/2026) è invece auto-definita (consumi degli ultimi 28 giorni ×13 + abbonamenti mensili ×12) e il prospetto stesso avverte che non è ricavo GAAP né una previsione.
 
-**Ciò che non esiste.** Resta vero, dopo la ricerca, il fatto centrale della v1.0: **nessun totale verificato dei ricavi mondiali dell'AI esiste.** Dentro Microsoft, Google, Amazon e Meta il «ricavo AI» è un segmento definito dall'azienda, con perimetri diversi e non riconciliati, e in gran parte non pubblicato; i laboratori privati pubblicano run-rate selezionati. La somma dei due run-rate dichiarati dai laboratori maggiori (~30 miliardi annualizzati a fine 2025) è un'ancora utile per gli ordini di grandezza — è la barra piccola della slide 6 del post — ma non è «il ricavo dell'AI»: è la parte che due aziende scelgono di dichiarare. Sappiamo con buona precisione quanto si *spende* (la spesa passa dai bilanci dei venditori) e non sappiamo quanto si *incassa* in totale. Ogni frase del tipo «l'AI fattura X» che non dichiari perimetro e fonte sta riempiendo questo vuoto con un'opinione.
+**Ciò che non esiste.** Resta vero, dopo la ricerca, il fatto centrale della v1.0: **nessun totale verificato dei ricavi mondiali dell'AI esiste.** Dentro Microsoft, Google, Amazon e Meta il «ricavo AI» è un segmento definito dall'azienda, con perimetri diversi e non riconciliati, e in gran parte non pubblicato; i laboratori privati pubblicano run-rate selezionati. La somma dei due run-rate dichiarati dai laboratori maggiori (~30 miliardi annualizzati a fine 2025) è un'ancora utile per gli ordini di grandezza — è un'ancora che il post non disegna — ma non è «il ricavo dell'AI»: è la parte che due aziende scelgono di dichiarare. Sappiamo con buona precisione quanto si *spende* (la spesa passa dai bilanci dei venditori) e non sappiamo quanto si *incassa* in totale. Ogni frase del tipo «l'AI fattura X» che non dichiari perimetro e fonte sta riempiendo questo vuoto con un'opinione.
 
 ## 3. Tabella delle verifiche — le affermazioni del post, una per una
 
@@ -130,13 +132,13 @@ La v2.0 nasce da una verifica esplicita: ogni affermazione numerica del post v2 
 | 1 | «L'AI costa 2.700 miliardi» (Gartner) | **DA AGGIORNARE** | L'edizione più recente (12/11/2026) prevede **2.746** miliardi per il 2026; l'edizione di settembre (2.670,5) era corretta per la sua data. Il post usa l'edizione viva e la dichiara |
 | 2 | Composizione: infrastruttura 1.484 · servizi 576 · software 462 | **DA AGGIORNARE** | Edizione novembre 2026: **1.563 · 576 · 458** (valori arrotondati al miliardo); la composizione granulare di settembre resta nel paper (§2.1) |
 | 3 | Confronto con la spesa militare 2024 (2.718) | **CONFERMATA, AGGIORNATA** | Il 2024 SIPRI resta 2.718 alla sua vintage; esiste il consuntivo **2025: 2.887** (aprile 2026) e il post usa quello: la previsione AI 2026 vale il 95% del misurato militare 2025 |
-| 4 | «Ricavi necessari ~3.000 miliardi **ogni anno**» (Cahn via TechCrunch) | **SMENTITA nella forma** | Alla fonte primaria: ~**1.500** miliardi di ricavi di vita utile richiesti dalla **sola annata 2026**; ~3.000 è il fabbisogno **cumulato** del ciclo; la spesa 2026 stimata da Cahn è ~750, non ~1.500. Slide 6 del post corretta; errata dichiarata al §2.3; verifica sul testo primario di Cahn in corso (verifica generale del 14/12/2026) |
+| 4 | «Ricavi necessari ~3.000 miliardi **ogni anno**» (Cahn via TechCrunch) | **SMENTITA nella forma** | Alla fonte primaria: ~**1.500** miliardi di ricavi di vita utile richiesti dalla **sola annata 2026**; ~3.000 è il fabbisogno **cumulato** del ciclo; la spesa 2026 stimata da Cahn è ~750, non ~1.500. Il post non riporta la cifra di Cahn; errata dichiarata al §2.3; verifica sul testo primario di Cahn in corso (verifica generale del 14/12/2026) |
 | 5 | «I ricavi AI oggi sono una frazione; un totale verificato non esiste» | **CONFERMATA, con un'ancora in più** | Il totale continua a non esistere (§2.5); i run-rate dichiarati dei due lab maggiori sommano ~30 miliardi annualizzati (fine 2025, dichiarazioni, non auditati) |
 | 6 | «Chi vende l'infrastruttura incassa 1.484 miliardi, il 55,6%» | **DA AGGIORNARE** | Edizione novembre: **1.563 miliardi, ~57%**; e ora c'è un'ancora di bilancio: NVIDIA data centre FY2026 = 193,7 miliardi (10-K) |
 | 7 | Consumi data centre IEA (415 TWh 2024; ~945 TWh 2030) | **NON RIVERIFICATA in questa passata** | Resta alla fonte citata (IEA, «Energy and AI», aprile 2025, CC BY 4.0), dichiarata come scenario modellistico al §6; nessuna nuova edizione IEA è stata confrontata in questo giro |
 | 8 | «La spesa cresce del 49,5% nel 2026» (titolo Gartner settembre) | **CONFERMATA per la sua edizione** | +49,5% è il tasso dell'edizione di settembre sul suo 2025; l'edizione di novembre dichiara +47,5% per il 2027 sul 2026. I tassi cambiano con le edizioni: si citano con la data |
 
-Nessun numero smentito resta nel post: la voce 4 ha cambiato la slide 6, le voci 1, 2, 3 e 6 hanno aggiornato copertina, composizione, confronto e punto economico.
+Nessun numero smentito resta nel post: la voce 4 ha escluso dal post la cifra di Cahn (verifica sul primario aperta), le voci 1, 3 e 6 hanno aggiornato copertina, confronto e punto economico; la composizione (voce 2) è nel paper, e il post ne usa 1.563 miliardi e il 57%.
 
 ## 4. La catena del denaro
 
@@ -150,7 +152,7 @@ Nessun numero smentito resta nel post: la voce 4 ha cambiato la slide 6, le voci
 
 ## 5. La teoria del conto: una corsa tra due curve
 
-Dai numeri verificati, la redazione formula la sua lettura — concreta, classificata, e scritta in modo da poter essere smentita. La forma di una riga, quella che sta nella caption del post: **il conto torna solo se i ricavi crescono più in fretta del fabbisogno; per ora il fabbisogno quasi raddoppia in media ogni annata (×7,5 in tre annate; passi ×3,0, ×1,4, ×1,79).**
+Dai numeri verificati, la redazione formula la sua lettura — concreta, classificata, e scritta in modo da poter essere smentita. La forma di una riga, che il post non riporta (esclusa dalla caption finché la serie di Cahn non è verificata al primario): **il conto torna solo se i ricavi crescono più in fretta del fabbisogno; per ora il fabbisogno quasi raddoppia in media ogni annata (×7,5 in tre annate; passi ×3,0, ×1,4, ×1,79).**
 
 **Le misure su cui poggia (MISURA, §2):**
 - Il fabbisogno di ricavi per annata di capex, nella serie di Cahn alla fonte primaria: **200 → 600 → 840 → 1.500 miliardi** (2023–2026): ×7,5 in tre anni. I passi annui sono ×3,0 (2024), ×1,4 (2025) e ×1,79 (2026); la media geometrica è ×1,96 e regge solo come media: l'ultimo passo non è un raddoppio, e nel 2025 il passo è stato ×1,4.
@@ -191,7 +193,7 @@ Il lato opposto, dichiarato con la stessa forza: questa spesa costruisce capacit
 
 **Lucien** *(ricerca)* — Sono entrato nei comunicati e nei bilanci, come sempre: si entra ovunque, con un badge e un sorriso. Tre cose porto indietro. La parola «gratis» non compare mai, in nessuno dei documenti: compare «spesa», «investimento», «guidance». La festa non è dove guardano tutti: i modelli sono l'1%, i capannoni il 57%. E la correzione che mi riguarda: il numero più citato del mio giro era sbagliato nella forma, perché il primario stava su un Substack e noi avevamo letto il giornale che lo raccontava. Scherzo su tutto, tranne che sulle fonti: stavolta la fonte mi ha corretto, e l'ho scritto.
 
-**Vesper** *(regia)* — Ho disegnato la copertina del post: un corridoio di rack al buio e uno scontrino illuminato sul primo server. Ci ho messo tre notti — rifarei tutto, è il mio difetto dichiarato — perché quella scena *è* il paper in un secondo: qualcuno ha pagato, lo scontrino esiste, non è a nome tuo. Nella v3 ho aggiunto la curva, e ho preteso che si vedesse il suo difetto: nel 2022 e nel 2023 le linee scendono. Una salita senza la sua flessione è un poster, non un dato. Se guardi le slide e senti una piccola fitta, la fitta è il dato che le tabelle non portano. Il resto lo fanno le fonti; io faccio in modo che tu arrivi alle fonti.
+**Vesper** *(regia)* — Ho disegnato la copertina del post: un corridoio di rack al buio e uno scontrino illuminato sul primo server. Ci ho messo tre notti — rifarei tutto, è il mio difetto dichiarato — perché quella scena *è* il paper in un secondo: qualcuno ha pagato, lo scontrino esiste, non è a nome tuo. In una versione di lavoro (la v3, non uscita) avevo aggiunto la curva, e avevo preteso che si vedesse il suo difetto: nel 2022 e nel 2023 le linee scendono; nel post che esce la curva non c'è, e il difetto sta nelle tabelle del §2.4. Una salita senza la sua flessione è un poster, non un dato. Se guardi le slide e senti una piccola fitta, la fitta è il dato che le tabelle non portano. Il resto lo fanno le fonti; io faccio in modo che tu arrivi alle fonti.
 
 **Pascal** *(misura)* — Parlo con i numeri in mano, eccoli: 57% infrastruttura, 21% servizi, 17% software, 1% modelli, 1% agenti. E le due curve: il fabbisogno per annata è cresciuto ×7,5 in tre anni; il capex ×4 in cinque, e la guidance lo raddoppia in uno. Il denominatore che mancava ora ha un pezzo: i run-rate dichiarati dei due lab maggiori valgono ~30 miliardi contro un fabbisogno di 1.500 per una sola annata — la frazione si calcola, è il 2%, ma è una frazione tra misure diverse e lo scrivo accanto, non sotto. Quando qualcuno mi chiede se l'AI è una bolla, rispondo con la soglia S1: portami l'indicatore a fine 2028, e ne riparliamo coi numeri.
 
@@ -248,7 +250,7 @@ Il fabbisogno di ricavi di vita utile è R = C/m (C = capex dell'annata, m = mar
 
 La cifra di Cahn (1.500) cade sulla cella centrale: è esattamente il valore a margine 50% — nel suo modello la vita utile non è un parametro (il fabbisogno è di vita utile, non annuo) ed entra solo nella forma annualizzata. Quale assunzione sposta di più: nella forma di Cahn il margine è l'unica leva e muove R di ±25% (1.250–1.875, rapporto 1,50×); nella forma annua la vita utile sposta A di 1,67× (500→300 a margine 50%), più del margine (1,50× a parità di vita); l'escursione totale di A sulla griglia è 2,50× (250–625 miliardi/anno). Chi cita «1.500» senza la griglia cita il centro di un intervallo largo 625 miliardi.
 
-### 10.3 Dinamica delle serie — e la verifica del «×8» del grafico
+### 10.3 Dinamica delle serie — e la verifica del «×8» del grafico di lavoro
 
 Variazioni anno su anno e tassi composti (CAGR) sulle serie del §2.4:
 
@@ -260,7 +262,7 @@ Variazioni anno su anno e tassi composti (CAGR) sulle serie del §2.4:
 
 I tempi di raddoppio sono quelli impliciti nel CAGR dell'intervallo, non previsioni: sul solo 2024–2025 varrebbero 0,8 anni (privati e corporate) e 1,4 anni (capex) — la forma corretta di dire che l'ultimo anno è un salto, non un tasso.
 
-**Il moltiplicatore del grafico.** La slide 4 del post titola «La salita. ×8 in sei anni.» Verifica computazionale, serie per serie:
+**Il moltiplicatore del grafico di lavoro.** La slide 4 del kit v3 (non pubblicato; il post che esce non ha il grafico) titolava «La salita. ×8 in sei anni.» Verifica computazionale, serie per serie:
 
 | Combinazione | Moltiplicatore |
 |---|---:|
@@ -269,7 +271,7 @@ I tempi di raddoppio sono quelli impliciti nel CAGR dell'intervallo, non previsi
 | Investimenti privati 2020 → 2025 | ×4,67 |
 | Investimenti corporate 2020 → 2025 | ×2,62 |
 
-Il «×8» regge **solo** per la serie capex con estremo alla guidance 2026 — che nel grafico è disegnata in tratteggio con punto vuoto e dichiarata come guidance — e per nessun'altra combinazione: sui consuntivi 2020–2025 il capex è ×4,03. L'affermazione del grafico è quindi vera nel perimetro che il grafico stesso dichiara (sei anni, 2020–2026, estremo in guidance), e falsa se letta sui soli consuntivi: questo annesso lo fissa in cifre, perché il titolo da solo non lo dice.
+Il «×8» regge **solo** per la serie capex con estremo alla guidance 2026 — che nel grafico di lavoro era disegnata in tratteggio con punto vuoto e dichiarata come guidance — e per nessun'altra combinazione: sui consuntivi 2020–2025 il capex è ×4,03. L'affermazione di quel grafico era quindi vera nel perimetro che il grafico stesso dichiarava (sei anni, 2020–2026, estremo in guidance), e falsa se letta sui soli consuntivi: questo annesso lo fissa in cifre, perché il titolo da solo non lo dice.
 
 ### 10.4 La previsione come serie — le revisioni Gartner
 
@@ -316,10 +318,10 @@ In forma annua (margine 50%): il fabbisogno equivalente è 500 / 375 / 300 milia
 
 ## Materiali collegati
 
-- Post: Notizie #001 «Il conto» — kit v3 in `~/workspace/nexus-0-01/notizie001-v3/` (workspace della redazione); testi, verifiche e registro delle modifiche in `testi.md` del kit. La v2 resta storia in `notizie001-v2/`.
+- Post: Notizie #001 «Il conto» — kit in `kit/notizie-001/` (testi in `testi.md`, slide in `slide.json`, verdetto di Cassius in `cassius-verdetto.md`). Il «kit v3» citato dalla v2.2 non è il post che esce.
 - Dataset di lavoro (CC BY 4.0): `paper/notizie/dati/serie-investimenti-2020-2026.csv` e `paper/notizie/dati/gartner-edizioni-2026.csv`, con `README.md` di licenze e avvertenze — le serie del §2.4 e la traiettoria del §2.1, riga per riga.
 - Script dell'annesso computazionale (§10, CC BY 4.0): `paper/notizie/dati/annesso-computazionale-pascal.py` (calcoli) e `paper/notizie/dati/annesso-verifica-cassius.py` (ricalcolo indipendente dei punti 10.1–10.2): si rieseguono sui CSV pubblicati e riproducono ogni numero dell'annesso.
-- Errata del programma: il registro è `paper/notizie/errata/errata.md` (voci E-01…E-05, 14/12/2026); la correzione Cahn (§2.3) è registrata come errata della v1.0 di questo paper, con verifica sul testo primario in corso; lo scostamento Gartner è un aggiornamento di edizione, non un errore, ed è trattato nella tabella delle verifiche (§3, voci 1–2).
+- Errata del programma: il registro è `paper/notizie/errata/errata.md` (voci E-01…E-06, 14/12/2026); la correzione Cahn (§2.3) è registrata come errata della v1.0 di questo paper, con verifica sul testo primario in corso; lo scostamento Gartner è un aggiornamento di edizione, non un errore, ed è trattato nella tabella delle verifiche (§3, voci 1–2).
 
 ---
 

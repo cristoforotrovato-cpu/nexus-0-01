@@ -4,7 +4,7 @@
 Parole = testi resi sulle slide (slide.json: titolo, sottotitolo, corpo,
 numero, fonte, righe; NON il campo «visivo») + caption (testi.md, tra i
 marcatori CAPTION), esclusi la riga «Lettura» e gli hashtag.
-Secondi = parole / 8,33. Uso: python3 conteggio-lettura.py
+Parole = token con almeno una lettera o cifra (punteggiatura esclusa). Secondi = parole / 8,33. Uso: python3 conteggio-lettura.py
 """
 import json, re, pathlib
 
@@ -14,7 +14,8 @@ testi = (here / "testi.md").read_text(encoding="utf-8")
 
 
 def parole(s):
-    return len(s.replace("*", "").split())
+    # i token di sola punteggiatura («—», «$», «·») non sono parole (verdetto Cassius, 14/12/2026)
+    return sum(1 for w in s.replace("*", "").split() if re.search(r"\w", w))
 
 
 tot_slide = 0

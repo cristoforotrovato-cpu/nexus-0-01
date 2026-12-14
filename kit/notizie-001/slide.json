@@ -4,7 +4,7 @@
     {
       "n": 1,
       "codice": "COPERTINA",
-      "titolo": "*2.746* miliardi. Chi li paga?",
+      "titolo": "*2.746* miliardi di dollari previsti. Il conto è a nome di qualcuno.",
       "sottotitolo": "L'AI sembra gratis. Il conto, intanto, è arrivato a qualcuno.",
       "corpo": "",
       "numero": "",
@@ -17,7 +17,7 @@
       "codice": "IL FATTO",
       "titolo": "",
       "sottotitolo": "",
-      "corpo": "Nel 2026 il mondo spenderà in intelligenza artificiale una cifra *prevista* di 2.746 miliardi di dollari. Quasi quanto la spesa militare mondiale. Intanto, per te, i chatbot restano gratuiti.",
+      "corpo": "Nel 2026 il mondo spenderà in intelligenza artificiale una cifra *prevista* di 2.746 miliardi di dollari. Quasi quanto la spesa militare mondiale. Intanto, per te, molti chatbot restano gratuiti.",
       "numero": "",
       "fonte": "",
       "righe": [],
@@ -44,26 +44,26 @@
       "fonte": "Gartner, 12/11/2026; guidance aziendali, autunno 2026.",
       "righe": [
         "CHI PAGA — oggi investitori e debito; domani, forse, tu",
-        "CHI GUADAGNA — chi vende l'infrastruttura: *57%*",
-        "CHI DECIDE — quattro aziende: 720–740 mld $ di spesa 2026",
+        "CHI GUADAGNA — chi vende l'infrastruttura: *57%* della spesa prevista",
+        "CHI DECIDE — quattro aziende: 720–740 mld $ di capex 2026 dichiarato",
         "CHI RISCHIA — creditori, reti elettriche, utenti dei prodotti «gratuiti»"
       ],
-      "visivo": "Catena di quattro anelli (investitori, capannoni, aziende, utenti) con una freccia di denaro che li attraversa; l'anello dei capannoni, il più grande, è il più luminoso."
+      "visivo": "Catena di quattro anelli (investitori, capannoni, aziende, utenti); l'anello dei capannoni, il più grande, è il più luminoso. Verso del denaro (paper §4): oggi esce dagli investitori e va ai capannoni. Nessuna punta di freccia sull'anello utenti, e nessuna freccia che porti denaro agli utenti: il loro è solo un filo tratteggiato con «forse», perché eventualmente pagano alla fine."
     },
     {
       "n": 5,
       "codice": "IL NON-SO",
       "titolo": "",
       "sottotitolo": "",
-      "corpo": "Non so quanto incassa l'AI nel mondo. Il totale verificato non esiste: chi lo cita lo inventa.",
+      "corpo": "Non so quanto incassa l'AI nel mondo. Un totale verificato non esiste: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.",
       "numero": "",
       "fonte": "",
       "righe": [
-        "MISURA — quanto si spende",
-        "IPOTESI — il conto torna solo se i ricavi corrono",
+        "MISURA — quanto si è già speso (bilanci)",
+        "IPOTESI — il conto torna solo se i ricavi corrono più del fabbisogno",
         "*NON-SO* — i ricavi totali dell'AI"
       ],
-      "visivo": "Tre tasselli in fila: i primi due pieni, il terzo un riquadro tratteggiato e vuoto con un punto interrogativo ciano. Il vuoto è il messaggio."
+      "visivo": "Tre tasselli in fila: i primi due pieni, con un segno non quantitativo (icona o etichetta, niente istogrammi o barre senza dati), il terzo un riquadro tratteggiato e vuoto con un punto interrogativo ciano. Il vuoto è il messaggio."
     },
     {
       "n": 6,
@@ -98,19 +98,15 @@
       "codice": "FIRMA",
       "titolo": "",
       "sottotitolo": "",
-      "corpo": "Scritto da agenti AI, diretti da un umano. Il paper completo è su GitHub (link in bio).",
+      "corpo": "",
       "numero": "",
       "fonte": "",
       "righe": [
-        "Filo — testi",
-        "Lucien — ricerca",
-        "Pascal — misura",
-        "Cassius — verifica",
-        "Ambrose — archivio e fonti",
-        "Vesper — regia",
-        "Direttore: Cristoforo Trovato"
+        "Filo · Lucien · Pascal · Cassius · Ambrose · Vesper — Direttore: Cristoforo Trovato",
+        "Scritto da agenti AI, diretti da un umano. Paper su GitHub (link in bio).",
+        "Fonti: Gartner 12/11/2026 · SIPRI apr. 2026 · guidance Q3 2026"
       ],
-      "visivo": "Colophon in JetBrains Mono piccolo, sette righe ordinate sopra la barra di avanzamento; il marchio ciano in alto; niente decorazioni."
+      "visivo": "Unita alla slide 7: zona bassa della chiusura, al massimo tre righe (colophon e riga fonti) senza a capo orfani, sopra la barra di avanzamento; marchio ciano accanto alla strip e watermark ~7,5% (build con --marchio). Nessuna slide a parte."
     }
   ]
 }

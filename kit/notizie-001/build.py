@@ -190,7 +190,7 @@ def s_cover(s, n, tot, rub):
     # velo scuro in basso per il titolo
     import numpy as np
     a = np.asarray(img).astype(float)
-    ramp = np.clip((np.arange(H) - 700) / 420, 0, 0.82)[:, None, None]
+    ramp = np.clip((np.arange(H) - 560) / 380, 0, 0.82)[:, None, None]
     a = a * (1 - ramp) + np.array(BG) * ramp
     img = Image.fromarray(a.astype("uint8"))
     d = ImageDraw.Draw(img)
@@ -202,10 +202,10 @@ def s_cover(s, n, tot, rub):
     tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
     d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=FRAME, width=2)
     d.line([(M, PROG_Y), (M + (W - 2 * M) * n // tot, PROG_Y)], fill=ACC, width=2)
-    rule(d, 900)
-    y = 935
+    rule(d, 745)
+    y = 780
     for parte in re.split(r"(?<=\.) ", s["titolo"]):
-        y = draw_rich(d, M, y, parte, F("Inter-Bold.ttf", 82), BODY_W, 92)
+        y = draw_rich(d, M, y, parte, F("Inter-Bold.ttf", 70), BODY_W, 80)
     draw_rich(d, M, y + 18, s["sottotitolo"], F("Inter-Regular.ttf", 36), BODY_W, 48, base=MUT)
     return img
 
@@ -249,8 +249,12 @@ def catena(d):
     """Quattro anelli attraversati dal denaro; i capannoni, il più grande, in luce."""
     nomi = ("investitori", "capannoni", "aziende", "utenti")
     xs, cy = (190, 420, 650, 880), 300
-    d.line([(110, cy), (960, cy)], fill=(0, 110, 150), width=4)
-    d.polygon([(960, cy - 12), (984, cy), (960, cy + 12)], fill=(0, 110, 150))
+    d.line([(xs[0] + 36, cy), (xs[1] - 60, cy)], fill=ACC, width=5)
+    d.polygon([(xs[1] - 72, cy - 13), (xs[1] - 50, cy), (xs[1] - 72, cy + 13)], fill=ACC)
+    d.line([(xs[1] + 48, cy), (xs[2] - 36, cy)], fill=(0, 110, 150), width=4)
+    for x in range(xs[2] + 36, xs[3] - 36, 18):
+        d.line([(x, cy), (x + 9, cy)], fill=DIM, width=3)
+    d.text(((xs[2] + xs[3]) / 2, cy - 30), "forse", font=F("JetBrainsMono-Medium.ttf", 22), fill=MUT, anchor="mm")
     fl = F("JetBrainsMono-Medium.ttf", 24)
     for x, nome in zip(xs, nomi):
         r = 48 if nome == "capannoni" else 36
@@ -286,17 +290,18 @@ def s_righe(s, n, tot, rub, title=None):
 
 def s_nonso(s, n, tot, rub):
     img, d = base(n, tot, s["codice"], rub)
-    y = draw_rich(d, M, 220, s["corpo"], F("Inter-SemiBold.ttf", 50), BODY_W, 64) + 60
+    y = draw_rich(d, M, 210, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 60) + 50
     tw, gap = 280, 30
     for i, r in enumerate(s["righe"]):
         lab, txt = r.split(" — ", 1)
         x = M + i * (tw + gap)
         if i < 2:
             d.rectangle([x, y, x + tw, y + 260], fill=(40, 46, 52))
-            hs = (150, 90, 200, 120) if i == 0 else (110, 160, 80, 190)
-            for k, hh in enumerate(hs):
-                bx = x + 30 + k * 60
-                d.rectangle([bx, y + 230 - hh, bx + 36, y + 230], fill=(120, 128, 134))
+            cx, cy = x + tw / 2, y + 130
+            if i == 0:  # misura: segno di spunta
+                d.line([(cx - 50, cy), (cx - 12, cy + 40), (cx + 55, cy - 45)], fill=INK, width=12)
+            else:       # ipotesi: condizione «se»
+                d.text((cx, cy), "se\u2026", font=F("Inter-Bold.ttf", 90), fill=INK, anchor="mm")
         else:
             for k in range(0, tw, 24):
                 d.line([(x + k, y), (x + min(k + 12, tw), y)], fill=ACC, width=3)
@@ -368,7 +373,7 @@ def s_prompt(s, firma, fonti, n, tot, rub, marchio):
     d.text((M, y), ">", font=fi, fill=ACC)
     draw_rich(d, M + 36, y, s["righe"][0], fi, BODY_W - 36, 42, base=MUT)
     # zona bassa: firma compatta, tre righe sopra la barra
-    fm = F("JetBrainsMono-Medium.ttf", 21)
+    fm = F("JetBrainsMono-Medium.ttf", 18)
     yb = 1040
     for line in firma:
         yb = draw_rich(d, M, yb, line, fm, BODY_W, 28, base=MUT) + 10
@@ -388,8 +393,9 @@ def main():
     tot = len(slides)
     firma = []
     if firma_s:
-        firma.append(plain(firma_s["corpo"]))
-        firma.append(" · ".join(plain(r) for r in firma_s["righe"]))
+        if firma_s["corpo"]:
+            firma.append(plain(firma_s["corpo"]))
+        firma.extend(plain(r) for r in firma_s["righe"])
     OUT.mkdir(exist_ok=True)
     for i, s in enumerate(slides, 1):
         c = s["codice"]

@@ -1,6 +1,6 @@
 # Registro delle errata — Notizie
 
-Aperto il **14 dicembre 2026**. Voci: **cinque** (E-01…E-05, 14 dicembre 2026), tutte relative al Paper Notizie n. 001 «Il conto».
+Aperto il **14 dicembre 2026**. Voci: **sei** (E-01…E-06, 14 dicembre 2026), tutte relative al Paper Notizie n. 001 «Il conto».
 
 ## Regole
 
@@ -57,3 +57,13 @@ Aperto il **14 dicembre 2026**. Voci: **cinque** (E-01…E-05, 14 dicembre 2026)
 - **Entità:** «per ogni euro di armi» → «per ogni dollaro di armi». Refuso senza effetto sui numeri: solo registro e nota di versione.
 - **Correzione:** v2.2 (14/12/2026).
 - **Trovato da:** Cassius, voce N11.
+
+### E-06 — Il paper v2.2 descriveva un post che non esce («kit v3»)
+
+- **Data:** 14 dicembre 2026.
+- **Artefatto colpito:** Paper Notizie n. 001, v2.2: §2.4 (due occorrenze di «grafico del post»), §2.5 («barra piccola della slide 6 del post»), §3 (voce 4 e riga finale), §5 («quella che sta nella caption del post»), §7 (Vesper, «nella v3»), §10.3 («La slide 4 del post titola…»), «Post collegati» e «Materiali collegati».
+- **Errore:** il paper rimandava a elementi del «kit v3» (grafico con flessione, «×8 in sei anni», barra dei ricavi, riga del fabbisogno in caption) che non esiste nel repository e non è il post pubblicato il 15/12/2026 (`kit/notizie-001/`). Il lettore, dal post al paper, avrebbe trovato slide che non ha visto.
+- **Entità:** nessun numero cambia. Le formulazioni sono allineate al post reale; la riga del §5 non è in caption (poggia sulla serie di Cahn, con verifica sul primario aperta, E-01).
+- **Causa:** il paper era stato scritto sul kit di lavoro v3 e non riallineato al kit poi approvato.
+- **Correzione:** v2.3 (14/12/2026). Menzione nella nota di versione; nessun post dedicato (nessun numero sbagliato).
+- **Trovato da:** Cassius, verdetto sul kit Notizie #001 (§2 e correzione 9), 14/12/2026.
