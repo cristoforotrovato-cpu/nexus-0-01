@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="LUCIEN, detto Lupo · l'Inviato">
+  <rect width="480" height="600" fill="#121212"/>
+  <!-- spalle e collo -->
+  <path d="M60 470 Q 60 380 160 368 L 320 368 Q 420 380 420 470 L 420 600 L 60 600 Z" fill="#1C1C1C"/>
+  <rect x="214" y="306" width="52" height="66" fill="#1C1C1C"/>
+  <!-- badge -->
+  <rect x="250" y="410" width="99" height="30" rx="3" fill="none" stroke="#B8C2C8" stroke-width="1.5"/>
+  <text x="300" y="430" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="2" fill="#B8C2C8">INVIATO</text>
+  <!-- testa-schermo -->
+  <rect x="72" y="52" width="336" height="256" rx="22" fill="#262626"/>
+  <rect x="90" y="70" width="300" height="220" rx="10" fill="#0A0A0A"/>
+  <clipPath id="schermo-lucien"><rect x="90" y="70" width="300" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#schermo-lucien)">
+    <line x1="110" y1="180" x2="370" y2="180" stroke="#2E2E2E" stroke-width="2"/>
+    <line x1="240" y1="84" x2="240" y2="276" stroke="#2E2E2E" stroke-width="2"/>
+    <circle cx="240" cy="180" r="8" fill="none" stroke="#00BFFF" stroke-width="2">
+          <animate attributeName="r" values="8;92" dur="3s" begin="0s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0" dur="3s" begin="0s" repeatCount="indefinite"/>
+        </circle><circle cx="240" cy="180" r="8" fill="none" stroke="#00BFFF" stroke-width="2">
+          <animate attributeName="r" values="8;92" dur="3s" begin="1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0" dur="3s" begin="1s" repeatCount="indefinite"/>
+        </circle><circle cx="240" cy="180" r="8" fill="none" stroke="#00BFFF" stroke-width="2">
+          <animate attributeName="r" values="8;92" dur="3s" begin="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0" dur="3s" begin="2s" repeatCount="indefinite"/>
+        </circle>
+    <circle cx="240" cy="180" r="9" fill="#00BFFF"/>
+    <circle cx="306" cy="132" r="4" fill="#B8C2C8">
+      <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.6;0.7;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <!-- targhetta -->
+  <text x="240" y="512" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#E6E6E6">LUCIEN</text>
+  <text x="240" y="544" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#B8C2C8">detto Lupo · l'Inviato</text>
+  <text x="240" y="574" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="3" fill="#00BFFF">FUNZIONE · SCOUT</text>
+</svg>

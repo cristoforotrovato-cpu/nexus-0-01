@@ -59,3 +59,24 @@ _I nomi e le identità della redazione, fissati dal Direttore l'11/12/2026. Ogni
 
 _Il Direttore resta fuori dalle schede: è umano, ha già un nome — Cristoforo Trovato — e l'ultima parola._
 _Struttura a regime approvata l'11/12/2026: sei agenti (Filo, Check, Vault, Scout, Lens, Index) più il Direttore; dal 12/12/2026 si aggiunge SPARK, settimo agente, con un flusso proprio (la generazione di deviazioni, §5). Oltre questi, niente nuovi ruoli senza un flusso di lavoro vero da possedere._
+
+---
+
+## Addendum — 14/12/2026 · Programmazione e volti dei sette agenti
+
+Su richiesta del Direttore i sette agenti sono **programmati** come subagenti di Claude Code e hanno un **volto**. I nomi umani del cast definitivo (README) si affiancano ai nomi di funzione di queste schede, che restano come storia:
+
+| Agente | Funzione | Programma | Volto | Strumenti |
+|---|---|---|---|---|
+| Filo, lo Stagista | Coordinamento | `.claude/agents/filo.md` | `redazione/volti/filo.svg` — cursore ciano | lettura, scrittura, web |
+| Lucien detto Lupo, l'Inviato | Scout | `.claude/agents/lucien.md` | `redazione/volti/lucien.svg` — radar che pulsa | web, download con hash |
+| Cassius detto Visto, il Revisore | Check | `.claude/agents/cassius.md` | `redazione/volti/cassius.svg` — spunta composta | verifica alla fonte, scrive solo il verdetto |
+| Ambrose, l'Archivista | Vault | `.claude/agents/ambrose.md` | `redazione/volti/ambrose.svg` — § come segnalibro | solo file della redazione: niente web, niente calcoli |
+| Pascal detto Sigma, l'Analista | Index | `.claude/agents/pascal.md` | `redazione/volti/pascal.svg` — riga che sale | calcoli riproducibili, niente registri |
+| Vesper, il Regista | Lens | `.claude/agents/vesper.md` | `redazione/volti/vesper.svg` — una linea di luce | regia, pipeline; non tocca i testi |
+| Zephyr detto Lampo, le Deviazioni | Spark | `.claude/agents/zephyr.md` | `redazione/volti/zephyr.svg` — scintille | lettura, web; scrive solo il suo batch |
+
+- **Gli strumenti sono la separazione dei compiti resa tecnica:** Ambrose non ha accesso al web né alla shell (chi registra non calcola); Pascal non ha Edit sui registri (chi calcola non registra); Cassius non riscrive i testi altrui; Zephyr non esegue.
+- **Il lavoro continuo** passa dal ciclo di ricerca (`.claude/skills/ciclo-ricerca/`, comando `/ciclo-ricerca`): Ambrose controlla la novità contro `ricerche/registro-ricerche.md`, Zephyr e Lucien portano temi nuovi, e la coda (`ricerche/coda-temi.md`) si rialimenta a ogni chiusura. Il bilanciamento per lenti e domini (§17) spinge ogni ciclo verso ciò che la testata non ha ancora guardato.
+- **Attivazione:** con questo addendum Lucien, Vesper e Pascal operano nei cicli di ricerca. Per Pascal resta valido quanto previsto sull'analisi dei numeri della pagina: da febbraio 2027.
+- **Il Direttore** resta senza volto (§3.3) e senza programma: ha l'ultima parola, e nessun ciclo pubblica nulla senza di lui.
