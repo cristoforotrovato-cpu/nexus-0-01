@@ -1,13 +1,24 @@
 ---
 name: ciclo-ricerca
-description: Fa lavorare i sette agenti di Nexus 0.01 (Filo, Lucien, Cassius, Ambrose, Pascal, Vesper, Zephyr) in un ciclo di ricerca completo che produce una ricerca NUOVA, verificata e registrata. Usalo quando si chiede di avviare la redazione, fare una nuova ricerca, «far lavorare gli agenti», o con /ciclo-ricerca [tema opzionale].
+description: Fa lavorare i sette agenti di Nexus 0.01 (Filo, Lucien, Cassius, Ambrose, Pascal, Vesper, Zephyr) in un ciclo di ricerca nei formati LAMPO, STANDARD (predefinito) o PROFONDO, a costo controllato dal piano strategico, che produce una ricerca NUOVA, verificata e registrata. Usalo quando si chiede di avviare la redazione, fare una nuova ricerca, «far lavorare gli agenti», o con /ciclo-ricerca [lampo|standard|profondo|zephyr] [tema opzionale].
 ---
 
 # Ciclo di ricerca — Nexus 0.01
 
 Tu sei il **caporedattore di turno**: non scrivi i contenuti, passi il lavoro agli agenti (strumento Agent, `subagent_type` = nome dell'agente) e controlli che ognuno consegni il suo file. Ogni agente riceve nel prompt: il percorso della cartella del ciclo, i file da leggere, il file da scrivere. Gli agenti non vedono questa conversazione: dai loro tutto ciò che serve.
 
-Argomento opzionale: un tema del Direttore. Se manca, il tema lo sceglie la redazione.
+Argomenti: il **formato** (`lampo`, `standard`, `profondo`, `zephyr`; predefinito `standard`) e un tema opzionale del Direttore.
+
+## Prima di tutto: il piano
+Leggi `ricerche/piano-strategico.md`. Ogni tema deve stare in uno dei cinque pilastri (P1–P5), salvo tema del Direttore. Rispetta i tetti del formato e le leve di risparmio (§3 del piano): agli agenti passa **percorsi di file, non testo incollato**, e scrivi nel prompt di ognuno il tetto di fonti/ricerche.
+
+## Formati
+- **lampo:** solo Lucien (max 5 ricerche web, 3 segnali con fonte, pilastri P1–P5) → Ambrose li aggiunge a `coda-temi.md`. Fine: niente cartella di ciclo, niente verdetto, commit `Giro segnali AAAA-MM-GG`.
+- **zephyr:** solo Zephyr (7 idee dentro i pilastri) → Ambrose (coda + Registro dell'Estro). Fine.
+- **standard:** passi 0, 1 (solo Ambrose: **niente Zephyr, niente giro di Lucien**: il tema è il primo della coda per il pilastro della settimana), 2, 3 (Lucien max 8 fonti), 4 (Pascal solo se ci sono numeri derivati), 5 (Cassius: un giro + al massimo un giro di correzione), 7, 8. **Niente passo 6** (Vesper lavora solo sul kit del giorno di uscita).
+- **profondo:** tutti i passi qui sotto, come scritti.
+
+Alla fine di ogni formato, chiedi a Pascal una riga per `registro-token.md`: data, formato, ricerche web, giri di Cassius (i checkpoint del piano li inserisce il Direttore).
 
 ## 0. Apertura
 - Data di oggi `AAAA-MM-GG`. Cartella: `ricerche/cicli/AAAA-MM-GG-<slug-breve>/` (lo slug si fissa dopo il passo 1; se il tema è già dato, subito).

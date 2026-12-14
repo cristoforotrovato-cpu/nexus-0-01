@@ -41,7 +41,7 @@ La testata **usa** sistemi di IA per produrre contenuti (per l'AI Act è un *dep
 | **Supervisione umana:** nessun agente pubblica. Il ciclo si ferma al materiale APPROVED; post e paper escono solo dopo la conferma esplicita del Direttore. | Principio AI Act (art. 14 come buona pratica, anche se la testata non è un sistema ad alto rischio) |
 | **Alfabetizzazione:** le schede degli agenti, i loro limiti dichiarati e questa carta sono pubblici nel repository: chi lavora con gli agenti sa cosa sanno e cosa non sanno fare. | AI Act art. 4 |
 | **Legge italiana sull'IA** (L. 23 settembre 2025, n. 132): Cassius ne verifica le disposizioni pertinenti (in particolare informazione, diritto d'autore, minori) prima di citarle. | Testo in Gazzetta Ufficiale |
-| **Stato delle norme:** l'AI Act è soggetto a modifiche e rinvii in discussione a livello UE (pacchetto «Digital Omnibus»). Le date sopra si verificano alla fonte prima di ogni citazione pubblica. | EUR-Lex |
+| **Stato delle norme:** il pacchetto «Digital Omnibus on AI» (adottato nell'estate 2026, secondo fonti secondarie da verificare sulla GUUE) ha rinviato di 16 mesi gli obblighi per i sistemi ad alto rischio dell'allegato III, ha portato al 2 dicembre 2026 la marcatura dei contenuti dell'art. 50(2) per i sistemi già sul mercato e ha aggiunto il divieto delle app «nudifier» dal 2 dicembre 2026; i paragrafi 1, 3 e 4 dell'art. 50 restano al 2 agosto 2026. Le date si verificano alla fonte prima di ogni citazione pubblica. | EUR-Lex / Gazzetta ufficiale UE |
 
 ---
 

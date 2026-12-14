@@ -52,13 +52,13 @@ Ogni ciclo lascia una cartella in `ricerche/cicli/`. La coda si rialimenta a ogn
 
 | Quando | Cosa succede | Il tuo tempo |
 |---|---|---|
-| **Ogni mattina** | Lucien fa il giro dei segnali, Ambrose li confronta coi registri: 3–5 righe | 2 minuti di lettura |
-| **Lunedì** | ciclo di ricerca completo + Zephyr porta il batch settimanale; Pascal tiene la contabilità dei token | 15 minuti: scegli, correggi, decidi |
+| **Mercoledì e venerdì** | giro LAMPO: Lucien porta 3 segnali, Ambrose li mette in coda | 2 minuti di lettura |
+| **Lunedì** | ciclo STANDARD sul pilastro della settimana; il primo lunedì del mese anche il batch di Zephyr | 15 minuti: scegli, correggi, decidi |
 | **Mar / Gio / Dom** | uscite: Vesper e Filo preparano il kit dal materiale APPROVED; Cassius dà il verdetto finale | conferma esplicita prima di pubblicare |
-| **Giovedì** | secondo ciclo di ricerca (tema dalla coda) | 5 minuti |
+| **Una settimana al mese** | ciclo PROFONDO per il paper | 20 minuti |
 | **Sempre** | nulla viene pubblicato senza di te | — |
 
-**Budget (§12):** un ciclo completo usa molti token (sette agenti, ricerche web, verifica). Il ritmo consigliato è **due cicli a settimana** più il giro mattutino leggero. Se il budget stringe, si riduce la novità, mai la verifica.
+**Budget (§12):** un ciclo completo usa molti token (sette agenti, ricerche web, verifica). Formati, tetti e calendario sono in `ricerche/piano-strategico.md`: `/ciclo-ricerca lampo`, `/ciclo-ricerca` (standard), `/ciclo-ricerca profondo <tema>`, `/ciclo-ricerca zephyr`. Se il budget stringe, si riduce la novità, mai la verifica.
 
 ## 5. Le garanzie (dettaglio in `carta-etica-e-conformita.md`)
 
