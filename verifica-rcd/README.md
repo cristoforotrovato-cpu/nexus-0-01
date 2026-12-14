@@ -114,7 +114,8 @@ scostamento invece di nasconderlo: è il suo lavoro.
 - `dati_flussi.csv` — la tabella dei 14 flussi (Nexus 6.00 §2).
 - `verifica_rcd.py` — il ricalcolo completo, commentato in italiano.
 - `risultati_verifica.json` — l'output integrale dell'esecuzione.
-- `requirements.txt` — dipendenze con versione fissata (scipy 1.11.4).
+- `requirements.txt` — dipendenze con versione fissata (scipy 1.11.4), la versione della release con DOI.
+- `requirements-recenti.txt` — per Python ≥ 3.12, dove scipy 1.11.4 non si installa: con scipy 1.18.1 i risultati coincidono, salvo l'ultima cifra di `welch_p_due_code` (verifica generale, 14/12/2026). Nota: lo script riscrive `risultati_verifica.json`; per un confronto, eseguilo su una copia della cartella.
 
 ## Stato
 

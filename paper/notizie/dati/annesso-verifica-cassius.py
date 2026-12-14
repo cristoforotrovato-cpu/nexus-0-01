@@ -72,5 +72,8 @@ for g in [720,730,740]:
 p(f"Privati 2025/2020: {priv[2025]/priv[2020]:.2f}x")
 p(f"Corporate 2025/2020: {corp[2025]/corp[2020]:.2f}x")
 
-with open("/tmp/cassius-annesso/output.txt","w") as f:
+import os, tempfile
+_dir = os.path.join(tempfile.gettempdir(), "cassius-annesso")
+os.makedirs(_dir, exist_ok=True)
+with open(os.path.join(_dir, "output.txt"), "w") as f:
     f.write("\n".join(out)+"\n")

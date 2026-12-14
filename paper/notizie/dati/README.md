@@ -44,3 +44,10 @@ restano dei rispettivi titolari/fonte, citati riga per riga.
    omogenee (Microsoft e Meta includono i leasing finanziari, Amazon è al
    netto di proceeds/incentives): nel grafico è un punto a 730 marcato
    «guidance».
+
+## Formato dei file (nota tecnica, 14/12/2026)
+
+- Separatore `;`, decimali con la virgola, codifica UTF-8. I campi che contengono a loro volta un `;` (per lo più le note) sono tra virgolette doppie, secondo lo standard CSV: la correzione del 14/12/2026 ha aggiunto le virgolette mancanti in 17 righe, **senza cambiare nessun valore** (verifica generale, rapporto di Pascal).
+- Lettura consigliata: `pandas.read_csv(file, sep=";", decimal=",")` oppure `csv.reader(f, delimiter=";")`.
+- La riga della guidance capex 2026 riporta in `valore_mld_usd` il testo «720-740 (range)»: è un intervallo dichiarato, non un numero, e va escluso dalle somme (vedi il punto 3 dei limiti qui sopra).
+- Gli script `annesso-computazionale-pascal.py` e `annesso-verifica-cassius.py` hanno gli input scritti nel codice, ricopiati da questi CSV: i valori coincidono (verifica generale del 14/12/2026). Lo script di Pascal scrive `annesso-risultati-pascal.json` nella cartella in cui viene eseguito; quello di Cassius scrive nella cartella temporanea del sistema (`cassius-annesso/output.txt`).

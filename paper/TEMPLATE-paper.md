@@ -46,7 +46,7 @@
 
 - Codice: [percorso nel repo]
 - Dati derivati (aggregati, CC BY 4.0): [percorso nel repo, stessa versione di questo paper]
-- Errata del programma: [`errata/errata.md`](errata/errata.md) — [stato: nessuna voce / E-NN riguarda questo paper]
+- Errata del programma: `errata/errata.md` della cartella del programma — [stato: nessuna voce / E-NN riguarda questo paper]
 
 ---
 

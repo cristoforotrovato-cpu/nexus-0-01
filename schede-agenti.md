@@ -73,7 +73,7 @@ Su richiesta del Direttore i sette agenti sono **programmati** come subagenti di
 | Cassius detto Visto, il Revisore | Check | `.claude/agents/cassius.md` | `redazione/volti/cassius.svg` — spunta composta | verifica alla fonte, scrive solo il verdetto |
 | Ambrose, l'Archivista | Vault | `.claude/agents/ambrose.md` | `redazione/volti/ambrose.svg` — § come segnalibro | solo file della redazione: niente web, niente calcoli |
 | Pascal detto Sigma, l'Analista | Index | `.claude/agents/pascal.md` | `redazione/volti/pascal.svg` — riga che sale | calcoli riproducibili, niente registri |
-| Vesper, il Regista | Lens | `.claude/agents/vesper.md` | `redazione/volti/vesper.svg` — una linea di luce | regia, pipeline; non tocca i testi |
+| Vesper, la Regista | Lens | `.claude/agents/vesper.md` | `redazione/volti/vesper.svg` — una linea di luce | regia, pipeline; non tocca i testi |
 | Zephyr detto Lampo, le Deviazioni | Spark | `.claude/agents/zephyr.md` | `redazione/volti/zephyr.svg` — scintille | lettura, web; scrive solo il suo batch |
 
 - **Gli strumenti sono la separazione dei compiti resa tecnica:** Ambrose non ha accesso al web né alla shell (chi registra non calcola); Pascal non ha Edit sui registri (chi calcola non registra); Cassius non riscrive i testi altrui; Zephyr non esegue.

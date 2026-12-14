@@ -19,8 +19,8 @@ I post di punta hanno il loro paper: la pagina è l'eco, qui sta il documento co
 
 | Post | Paper | Versione | DOI |
 |---|---|---|---|
-| Notizie #001 «Il conto» — Instagram/Threads, 15/12/2026 | [001 · Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide](notizie/001-il-conto.md) + [dataset 2020–2026](notizie/dati/) | v2.0, 14/12/2026 | — (in attesa di release) |
-| Decisioni #001 «L'ancoraggio» — Instagram/Threads, 17/12/2026 | [001 · Il primo prezzo decide gli altri — l'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo](decisioni/001-ancoraggio.md) | v1.0, 13/12/2026 | — (in attesa di release) |
+| Notizie #001 «Il conto» — Instagram/Threads, 15/12/2026 | [001 · Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide](notizie/001-il-conto.md) + [dataset 2020–2026](notizie/dati/) | v2.1, 14/12/2026 | — (in attesa di release) |
+| Decisioni #001 «L'ancoraggio» — Instagram/Threads, 17/12/2026 | [001 · Il primo prezzo decide gli altri — l'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo](decisioni/001-ancoraggio.md) | v1.1, 14/12/2026 | — (in attesa di release) |
 
 ## Release del repository
 
