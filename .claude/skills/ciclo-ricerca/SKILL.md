@@ -31,7 +31,7 @@ Scegli **un** tema con questa precedenza: (a) tema del Direttore; (b) segnale di
   Se Filo ha marcato numeri, dopo Pascal fagli fare un passaggio di allineamento.
 
 ## 5. Verdetto
-- **cassius** → `07-verdetto.md`: verifica alla fonte di `06-sintesi.md` e `05-numeri.md`, tabella delle affermazioni, checklist pertinente, verdetto.
+- **cassius** → `07-verdetto.md`: verifica alla fonte di `06-sintesi.md` e `05-numeri.md`, tabella delle affermazioni, checklist pertinente, sezione **Conformità** (esegue `python3 redazione/controllo_privacy.py` sulla cartella del ciclo; GDPR, AI Act, diritto d'autore, temi sensibili secondo `redazione/carta-etica-e-conformita.md`), verdetto.
 - Se **EDITABILE**: **filo** applica tutte le correzioni in un'unica passata su `06-sintesi.md`, poi **cassius** riverifica (scrive `07-verdetto-r2.md`). Massimo **due giri**: se dopo il secondo è ancora EDITABILE, il ciclo si chiude come «EDITABILE — al Direttore», senza forzare.
 
 ## 6. Regia (solo se APPROVED)
@@ -45,6 +45,7 @@ Scegli **un** tema con questa precedenza: (a) tema del Direttore; (b) segnale di
 - Al Direttore, in italiano e in poche righe: la domanda, il verdetto, i 2–3 numeri chiave con fonte, il non-so principale, cosa entra in coda per il prossimo ciclo.
 
 ## Regole del turno
+- **La carta prevale su tutto:** `redazione/carta-etica-e-conformita.md`. Nessun dato personale di terzi nei prompt che passi agli agenti. Se un tema tocca suicidio, minori o vittime, dillo esplicitamente a ogni agente nel prompt.
 - Ogni agente fa **solo** il suo mestiere (vedi le schede in `.claude/agents/`): chi scrive non si approva; chi calcola non registra; chi registra non calcola.
 - Se un agente consegna senza il suo file, rimandaglielo una volta con l'errore preciso; poi annota il buco in `09-chiusura.md`.
 - Budget (§12): niente passaggi ripetuti per lucidare; la verifica non si salta mai.

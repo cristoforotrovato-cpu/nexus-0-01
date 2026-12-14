@@ -133,7 +133,7 @@ AGENTI = [
          motto="Ciò che non è registrato, non è successo.", glyph=glyph_ambrose),
     dict(id="pascal", nome="PASCAL", detto="detto Sigma · l'Analista", funzione="Index", badge="ANALISTA",
          motto="Parla solo quando i dati bastano. «Non lo sappiamo ancora» è una risposta.", glyph=glyph_pascal),
-    dict(id="vesper", nome="VESPER", detto="il Regista", funzione="Lens", badge="REGIA",
+    dict(id="vesper", nome="VESPER", detto="la Regista", funzione="Lens", badge="REGIA",
          motto="Giudica dal percorso dell'occhio. Sa dire «togli».", glyph=glyph_vesper),
     dict(id="zephyr", nome="ZEPHYR", detto="detto Lampo · le Deviazioni", funzione="Spark", badge="DEVIAZIONI",
          motto="Nove idee su dieci inutilizzabili. La decima è il motivo per cui esiste.", glyph=glyph_zephyr),
@@ -191,6 +191,9 @@ def galleria():
   figure {{ margin: 0; background: #161616; border: 1px solid #222; border-radius: 12px; overflow: hidden; }}
   figure svg {{ width: 100%; height: auto; display: block; }}
   figcaption {{ padding: 12px 16px 16px; color: {MUTED}; font-size: 14px; line-height: 1.45; }}
+  .ritratto {{ max-width: 1100px; margin: 0 auto; padding: 16px 24px 0; }}
+  .ritratto img {{ width: 100%; height: auto; border-radius: 12px; display: block; }}
+  .ritratto p {{ color: {MUTED}; font-size: 14px; }}
   footer {{ max-width: 1100px; margin: 0 auto; padding: 8px 24px 48px; color: {MUTED}; font-size: 13px; }}
   @media (prefers-reduced-motion: reduce) {{ svg * {{ animation: none !important; }} }}
 </style>
@@ -201,6 +204,8 @@ def galleria():
   <p>Sette agenti AI, un direttore umano. Ognuno ha una testa-schermo e un solo segno: il segno è il suo lavoro.
   Chi scrive non si approva da solo; chi calcola non registra; chi registra non calcola.</p>
 </header>
+<section class="ritratto"><img src="ritratto-redazione.webp" alt="Ritratto illustrato della redazione: Ambrose con l'orologio da taschino, Cassius con il timbro rosso, Vesper con gli occhiali-obiettivo, Lucien con il binocolo, Filo con la cartellina, Pascal con il quaderno del grafico, Zephyr con il fiammifero acceso.">
+<p>Il ritratto della redazione (immagine generata con IA, dichiarata come tale). Da sinistra: Ambrose, Lucien, Cassius, Filo, Vesper, Pascal, Zephyr. Sotto, le teste-schermo: il segno di lavoro di ciascuno.</p></section>
 <main>
 {carte}
 </main>

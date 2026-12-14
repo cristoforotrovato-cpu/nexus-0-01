@@ -60,7 +60,7 @@ Le regole complete — registro di bordo, punto economico obbligatorio (chi paga
 - `manuale-redazione-nexus.md` — le leggi della testata
 - `schede-agenti.md` — identità, propensioni e limiti degli agenti
 - `.claude/agents/` — i sette agenti programmati (subagenti Claude Code); `.claude/skills/ciclo-ricerca/` — il ciclo che li fa lavorare insieme (`/ciclo-ricerca`)
-- `redazione/` — i volti degli agenti (SVG animati) e la galleria `index.html`, generati da `genera_volti.py`
+- `redazione/` — il ritratto e i volti degli agenti, la galleria `index.html`, la guida d'uso (`come-usarli.md`) e la carta etica e di conformità (`carta-etica-e-conformita.md`, con `controllo_privacy.py`)
 - `ricerche/` — la catena delle ricerche: registri, coda dei temi, cicli chiusi
 - `pipeline/` — gli script di build e animazione delle slide
 - `verifica-rcd/` — pacchetto di verifica computazionale rCD: dati, script, risultati, pre-registrazione fuori campione
