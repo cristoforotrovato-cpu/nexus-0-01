@@ -16,7 +16,7 @@ ESTENSIONI = {".md", ".txt", ".csv", ".json", ".py", ".html", ".yml", ".yaml"}
 
 CONTROLLI = {
     "email": re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"),
-    "telefono": re.compile(r"(?<![\w.])(?:\+39[\s.-]?)?3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}(?![\w.])"),
+    "telefono": re.compile(r"(?<![\w.])(?:\+39[\s.-]?)?(?:3\d{2}[\s.-]?\d{3}[\s.-]?\d{4}|3\d{2}[\s.-]?\d{6,7}|0\d{1,3}[\s.-]?\d{6,8})(?![\w.])"),
     "codice fiscale": re.compile(r"\b[A-Z]{6}\d{2}[A-EHLMPR-T]\d{2}[A-Z]\d{3}[A-Z]\b", re.I),
     "IBAN": re.compile(r"\bIT\d{2}[A-Z]\d{10}[0-9A-Z]{12}\b", re.I),
     "handle social": re.compile(r"(?<![\w.@/])@[A-Za-z0-9_.]{3,30}\b"),
@@ -53,7 +53,8 @@ def main(argv):
                     valore = m.group(0)
                     if valore.lower() in AMMESSI:
                         continue
-                    if tipo == "handle social" and valore[1:].lower() in {"param", "dataclass", "property", "staticmethod"}:
+                    if tipo == "handle social" and valore[1:].lower() in {"param", "dataclass", "property", "staticmethod",
+                                                                          "media", "import", "keyframes", "font-face", "supports", "page"}:
                         continue
                     riscontri += 1
                     print(f"{f}:{n}: [{tipo}] {valore}")
