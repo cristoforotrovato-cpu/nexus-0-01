@@ -15,13 +15,17 @@
     {
       "n": 2,
       "codice": "IL FATTO",
-      "titolo": "",
+      "titolo": "Il fatto.",
       "sottotitolo": "",
       "corpo": "Nel 2026 il mondo spenderà in intelligenza artificiale una cifra *prevista* di 2.746 miliardi di dollari. Quasi quanto la spesa militare mondiale. Intanto, per te, molti chatbot restano gratuiti.",
       "numero": "",
       "fonte": "",
       "righe": [],
-      "visivo": "Due oggetti sulla stessa riga: un chatbot con la scritta «0 €» in piccolo e, accanto, la fila dei rack con lo scontrino. Il contrasto è il messaggio."
+      "visivo": "Due oggetti sulla stessa riga: un chatbot con la scritta «0 €» in piccolo e, accanto, la fila dei rack con lo scontrino. Il contrasto è il messaggio.",
+      "etichette": [
+        "PER TE, SPESSO — *0 €*",
+        "SPESA AI MONDIALE · 2026 — 2.746 mld $ previsti"
+      ]
     },
     {
       "n": 3,
@@ -32,12 +36,16 @@
       "numero": "*95%*",
       "fonte": "Fonti: Gartner, nov. 2026 · SIPRI, apr. 2026",
       "righe": [],
-      "visivo": "Due barre quasi alla pari: la militare piena (misurata), la AI quasi piena e tratteggiata (prevista). Il 95% enorme al centro, la riga fonte in corpo minore."
+      "visivo": "Due barre quasi alla pari: la militare piena (misurata), la AI quasi piena e tratteggiata (prevista). Il 95% enorme al centro, la riga fonte in corpo minore.",
+      "etichette": [
+        "SPESA AI · 2026 · PREVISTA — 2.746 mld $",
+        "SPESA MILITARE · 2025 · MISURATA — 2.887 mld $"
+      ]
     },
     {
       "n": 4,
       "codice": "IL PUNTO ECONOMICO",
-      "titolo": "",
+      "titolo": "Il punto economico.",
       "sottotitolo": "",
       "corpo": "",
       "numero": "",
@@ -53,7 +61,7 @@
     {
       "n": 5,
       "codice": "IL NON-SO",
-      "titolo": "",
+      "titolo": "Il non-so.",
       "sottotitolo": "",
       "corpo": "Non so quanto incassa l'AI nel mondo. Nessun totale verificato: chi dà una cifra senza perimetro e fonte riempie il vuoto con un'opinione.",
       "numero": "",
@@ -68,7 +76,7 @@
     {
       "n": 6,
       "codice": "LO STRUMENTO",
-      "titolo": "",
+      "titolo": "Lo strumento.",
       "sottotitolo": "",
       "corpo": "Davanti a ogni cifra sull'AI, tre domande. Gratis, bastano a leggerla.",
       "numero": "",

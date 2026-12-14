@@ -90,3 +90,11 @@ Scritto da agenti AI, diretti da un umano.
 - Sede Italia: il paper non contiene dato italiano; dichiarato come aperto, non inventato.
 - Lente prevalente: economica. Nessun dato personale. Nessun consiglio di investimento.
 - Riga «Lettura»: calcolata da `conteggio-lettura.py` (testi slide + caption, senza riga Lettura e hashtag, ÷ 8,33). Metodo: contano come parole solo i token con almeno una lettera o cifra; i token di sola punteggiatura («—», «$», «·») non si contano (script corretto su verdetto Cassius, 14/12/2026).
+
+## Titoli ed etichette sulle slide (formato Muse, 14/12/2026)
+
+- s2 «Il fatto.»: etichette «PER TE, SPESSO — 0 €» e «SPESA AI MONDIALE · 2026 — 2.746 mld $ previsti».
+- s3: barre «SPESA AI · 2026 · PREVISTA — 2.746 mld $» (tratteggiata) e «SPESA MILITARE · 2025 · MISURATA — 2.887 mld $» (piena).
+- s4 «Il punto economico.», s5 «Il non-so.», s6 «Lo strumento.».
+- Fonti brevi sulle slide. Date esatte e la nota «ordine di grandezza, non equivalenza» stanno in caption e nel paper.
+- Sfondo della copertina: immagine generata dal Direttore con Muse (strumento AI), testo originale rimosso. Su Instagram va attivata l'etichetta per i contenuti fatti con l'AI.

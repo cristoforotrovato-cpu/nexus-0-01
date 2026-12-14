@@ -135,7 +135,7 @@ def b_rule():
 
 
 def b_bar(label, valore, frac, prevista):
-    f, fv = MONO(25), SEMI(58)
+    f, fv = MONO(24), SEMI(44)
 
     def draw(d, y):
         tracked(d, M, y + 18, label, f, MUT)
@@ -271,11 +271,12 @@ def s_cover(s, n, tot, rub, sfondo):
 def s_fatto(s, n, tot, rub):
     img = fondo()
     cornice(img, n, tot, s["codice"], rub)
-    bl = [b_rule(), titolo("Il fatto."), b_gap(24), b_text(s["corpo"], REG(38), 58), b_gap(40)]
+    bl = [b_rule(), titolo(s["titolo"]), b_gap(24), b_text(s["corpo"], REG(38), 58), b_gap(40)]
     f = SEMI(52)
-    for lab, val in (("PER TE", "0 €"), ("PER CHI COSTRUISCE", "2.746 mld $ previsti")):
+    for e in s["etichette"]:
+        lab, val = e.split(" — ", 1)
         bl.append(b_label(lab))
-        bl.append(b_text(val, f, 66, base=ACC if lab == "PER TE" else INK))
+        bl.append(b_text(val, f, 66))
         bl.append(b_gap(14))
     impagina(img, bl)
     return img
@@ -288,8 +289,8 @@ def s_numero(s, n, tot, rub):
           b_text(s["numero"], BOLD(170), 180),
           b_text(s["corpo"] + ".", BOLD(50), 60),
           b_gap(36),
-          b_bar("SPESA AI · 2026 · PREVISTA", "2.746", 2746 / 2887, True),
-          b_bar("SPESA MILITARE · 2025 · MISURATA", "2.887", 1.0, False),
+          *[b_bar(*e.split(" — ", 1), frac, prev) for e, frac, prev in
+            zip(s["etichette"], (2746 / 2887, 1.0), (True, False))],
           b_gap(6),
           b_text(s["fonte"], MONO(22), 32, base=MUT)]
     impagina(img, bl)
@@ -299,7 +300,7 @@ def s_numero(s, n, tot, rub):
 def s_punto(s, n, tot, rub):
     img = fondo()
     cornice(img, n, tot, s["codice"], rub)
-    bl = [b_rule(), titolo("Il punto economico."), b_gap(26)]
+    bl = [b_rule(), titolo(s["titolo"]), b_gap(26)]
     for r in s["righe"]:
         lab, txt = r.split(" — ", 1)
         bl += [b_label(plain(lab), fill=ACC), b_text(txt[0].upper() + txt[1:] + ".", REG(38), 52), b_gap(26)]
@@ -335,7 +336,7 @@ def s_nonso(s, n, tot, rub):
                 d.text((cx, cy), "?", font=BOLD(110), fill=ACC, anchor="mm")
             tracked(d, x, y + th + 22, plain(lab), MONO(24), ACC if i == 2 else MUT, tr=3)
             draw_lines(d, x, y + th + 62, wrap(plain(txt), REG(28), tw), REG(28), 38)
-    bl = [b_rule(), titolo("Il non-so."), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(44), (th + 62 + 38 * 3, tasselli)]
+    bl = [b_rule(), titolo(s["titolo"]), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(44), (th + 62 + 38 * 3, tasselli)]
     impagina(img, bl)
     return img
 
@@ -343,7 +344,7 @@ def s_nonso(s, n, tot, rub):
 def s_strumento(s, n, tot, rub):
     img = fondo()
     cornice(img, n, tot, s["codice"], rub)
-    bl = [b_rule(), titolo("Lo strumento."), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(40)]
+    bl = [b_rule(), titolo(s["titolo"]), b_gap(24), b_text(s["corpo"], REG(38), 56), b_gap(40)]
     for r in s["righe"]:
         num, txt = r.split(". ", 1)
         bl += [b_label(f"DOMANDA {int(num):02d}", fill=ACC), b_text(txt, SEMI(44), 56), b_gap(24)]
