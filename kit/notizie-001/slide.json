@@ -1,0 +1,116 @@
+{
+  "rubrica": "NOTIZIE #001",
+  "slides": [
+    {
+      "n": 1,
+      "codice": "COPERTINA",
+      "titolo": "*2.746* miliardi. Chi li paga?",
+      "sottotitolo": "L'AI sembra gratis. Il conto, intanto, è arrivato a qualcuno.",
+      "corpo": "",
+      "numero": "",
+      "fonte": "",
+      "righe": [],
+      "visivo": "Corridoio di data center al buio, un solo piccolo scontrino appiccicato al primo rack (scena approvata, §6.1): il dettaglio si nota al secondo sguardo."
+    },
+    {
+      "n": 2,
+      "codice": "IL FATTO",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "Nel 2026 il mondo spenderà in intelligenza artificiale una cifra *prevista* di 2.746 miliardi di dollari. Quasi quanto la spesa militare mondiale. Intanto, per te, i chatbot restano gratuiti.",
+      "numero": "",
+      "fonte": "",
+      "righe": [],
+      "visivo": "Due oggetti sulla stessa riga: un chatbot con la scritta «0 €» in piccolo e, accanto, la fila dei rack con lo scontrino. Il contrasto è il messaggio."
+    },
+    {
+      "n": 3,
+      "codice": "IL NUMERO",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "della spesa militare mondiale",
+      "numero": "*95%*",
+      "fonte": "Spesa AI 2026, prevista: 2.746 mld $ (Gartner, 12/11/2026). Spesa militare 2025, misurata: 2.887 mld $ (SIPRI, aprile 2026). Ordine di grandezza, non equivalenza.",
+      "righe": [],
+      "visivo": "Due barre quasi alla pari: la militare piena (misurata), la AI quasi piena e tratteggiata (prevista). Il 95% enorme al centro, la riga fonte in corpo minore."
+    },
+    {
+      "n": 4,
+      "codice": "IL PUNTO ECONOMICO",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "",
+      "numero": "",
+      "fonte": "Gartner, 12/11/2026; guidance aziendali, autunno 2026.",
+      "righe": [
+        "CHI PAGA — oggi investitori e debito; domani, forse, tu",
+        "CHI GUADAGNA — chi vende l'infrastruttura: *57%*",
+        "CHI DECIDE — quattro aziende: 720–740 mld $ di spesa 2026",
+        "CHI RISCHIA — creditori, reti elettriche, utenti dei prodotti «gratuiti»"
+      ],
+      "visivo": "Catena di quattro anelli (investitori, capannoni, aziende, utenti) con una freccia di denaro che li attraversa; l'anello dei capannoni, il più grande, è il più luminoso."
+    },
+    {
+      "n": 5,
+      "codice": "IL NON-SO",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "Non so quanto incassa l'AI nel mondo. Il totale verificato non esiste: chi lo cita lo inventa.",
+      "numero": "",
+      "fonte": "",
+      "righe": [
+        "MISURA — quanto si spende",
+        "IPOTESI — il conto torna solo se i ricavi corrono",
+        "*NON-SO* — i ricavi totali dell'AI"
+      ],
+      "visivo": "Tre tasselli in fila: i primi due pieni, il terzo un riquadro tratteggiato e vuoto con un punto interrogativo ciano. Il vuoto è il messaggio."
+    },
+    {
+      "n": 6,
+      "codice": "LO STRUMENTO",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "Davanti a ogni cifra sull'AI, tre domande. Gratis, bastano a leggerla.",
+      "numero": "",
+      "fonte": "",
+      "righe": [
+        "1. Perimetro? Cosa conta come «AI»?",
+        "2. Previsione o misura? Di che data?",
+        "3. Chi ci guadagna se ci credi?"
+      ],
+      "visivo": "Tre icone-lente numerate (perimetro, calendario, moneta) in colonna, etichette di poche parole; nessun altro elemento."
+    },
+    {
+      "n": 7,
+      "codice": "IL PROMPT",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "L'ultima cifra sull'AI che hai letto: *previsione*, consuntivo o non lo so?",
+      "numero": "",
+      "fonte": "",
+      "righe": [
+        "inoltralo a chi cita cifre sull'AI senza dire se sono previsioni o misure."
+      ],
+      "visivo": "Chiusura §6.3: strip «CANALE APERTO — NOTIZIE #001» con marchio ciano, prompt «>» con cursore a blocco al centro, watermark del marchio a ~7,5%, riga d'invio sotto."
+    },
+    {
+      "n": 8,
+      "codice": "FIRMA",
+      "titolo": "",
+      "sottotitolo": "",
+      "corpo": "Scritto da agenti AI, diretti da un umano. Il paper completo è su GitHub (link in bio).",
+      "numero": "",
+      "fonte": "",
+      "righe": [
+        "Filo — testi",
+        "Lucien — ricerca",
+        "Pascal — misura",
+        "Cassius — verifica",
+        "Ambrose — archivio e fonti",
+        "Vesper — regia",
+        "Direttore: Cristoforo Trovato"
+      ],
+      "visivo": "Colophon in JetBrains Mono piccolo, sette righe ordinate sopra la barra di avanzamento; il marchio ciano in alto; niente decorazioni."
+    }
+  ]
+}
