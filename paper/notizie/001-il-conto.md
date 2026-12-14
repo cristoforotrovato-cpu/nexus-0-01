@@ -1,20 +1,22 @@
 # Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide
 
-**Nexus 0.01 — Paper Notizie n. 001 · v2.0**
+**Nexus 0.01 — Paper Notizie n. 001 · v2.1**
 
 | | |
 |---|---|
 | **Autori** | Redazione Nexus 0.01 — Filo (coordinamento e testi), Lucien (ricerca), Pascal (misura), Cassius (verifica), Ambrose (archivio e fonti), Vesper (regia), Zephyr (deviazioni); Direttore: Cristoforo Trovato |
 | **Data** | 14 dicembre 2026 (v1.0: 13 dicembre 2026) |
-| **Versione** | v2.0 — aggiornamento maggiore su ordine del Direttore: ricerca di conferma/smentita su fonti e dataset globali, serie 2020–2026, teoria con soglie |
+| **Versione** | v2.1 — aggiunge l'annesso computazionale (§10): replica del modello di Cahn con analisi di sensibilità, dinamica delle serie, la previsione Gartner come serie, aritmetica di copertura; doppia verifica indipendente. (v2.0: aggiornamento maggiore su ordine del Direttore — ricerca di conferma/smentita su fonti e dataset globali, serie 2020–2026, teoria con soglie) |
 | **Licenza** | CC BY 4.0 (testo, tabelle aggregate e dataset di lavoro), salvo diversa indicazione per i singoli artefatti e le licenze delle fonti citate |
 | **Pre-registrazione** | nessuna — lavoro descrittivo/esplorativo, dichiarato; le due attese verificabili del §5 sono firmate in questo testo, con data |
 | **DOI di questa versione** | in attesa di release |
 | **Post collegati** | Notizie #001 «Il conto» (kit v3), Instagram e Threads @nexus_0.01, 15 dicembre 2026 |
 
-**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide* (v2.0). Nexus 0.01 — Notizie. Zenodo. DOI in attesa di release.
+**Come citare:** Trovato, C. & Redazione Nexus 0.01 (2026). *Il conto — chi paga i 2.746 miliardi dell'AI, chi ci guadagna, chi decide* (v2.1). Nexus 0.01 — Notizie. Zenodo. DOI in attesa di release.
 
 **Nota di versione (v1.0 → v2.0).** Cambia il numero in copertina: la previsione Gartner più recente (12 novembre 2026) vale 2.746 miliardi, e sostituisce l'edizione di settembre (2.670) usata dalla v1.0. Cambia il confronto militare: entra il consuntivo SIPRI 2025 (2.887 miliardi). **Si corregge un errore della v1.0**: la lettura di Cahn/Sequoia seguiva la cornice di un articolo di TechCrunch; alla fonte primaria (il testo di Cahn, 8 luglio 2026) i ~3.000 miliardi sono il fabbisogno *cumulato* del ciclo, non un fabbisogno annuo, e la spesa infrastrutturale 2026 stimata da Cahn è ~750 miliardi, non ~1.500 (§2.3, con errata dichiarata). Si aggiungono: le serie armonizzate 2020–2026 degli investimenti (§2.4, con dataset CC BY), i ricavi dichiarati e depositati (§2.5), la tabella delle verifiche voce per voce (§3) e la teoria del conto con soglie falsificabili (§5). Le parti della v1.0 non toccate dai numeri nuovi (strato fisico IEA, strumento per il lettore) sono conservate e dichiarate.
+
+**Nota di versione (v2.0 → v2.1).** Si aggiunge il §10, «Annesso computazionale»: la replica aritmetica del modello di Cahn con la sua analisi di sensibilità, la dinamica completa delle serie del §2.4 (CAGR, tempi di raddoppio, variazioni annue), la traiettoria delle edizioni Gartner trattata come serie, e l'aritmetica di copertura tra le ancore di ricavo e il fabbisogno dell'annata 2026 — ogni calcolo da script riproducibile pubblicato coi dati, e i punti 1–2 ricalcolati indipendentemente da un secondo verificatore. L'annesso precisa anche il perimetro dell'affermazione del grafico del post («×8 in sei anni»): il moltiplicatore regge solo includendo la guidance 2026 come estremo della serie capex (§10.3). Nessun numero delle sezioni 1–9 cambia.
 
 ---
 
@@ -213,6 +215,83 @@ Se una notizia risponde a tutte e tre, è informazione. Se non risponde a nessun
 - Le soglie del §5 sono attese firmate, non risultati: il loro esito si conoscerà alle date dichiarate (fine 2028; novembre 2027) e sarà pubblicato in ogni caso.
 - Questo è un lavoro descrittivo con due attese pre-dichiarate (§5): nessuna altra ipotesi pre-registrata. Le previsioni firmate con protocollo completo vivono in un altro programma della casa (Banco Italia AI) e con altre regole.
 
+## 10. Annesso computazionale
+
+*Questo annesso (v2.1) porta il paper oltre la descrizione: ogni affermazione quantitativa delle sezioni 2 e 5 che ammette un calcolo è qui ricalcolata da script riproducibili, pubblicati coi dati del paper — `paper/notizie/dati/annesso-computazionale-pascal.py` (calcoli) e `paper/notizie/dati/annesso-verifica-cassius.py` (ricalcolo indipendente). Input: il dataset del paper (`serie-investimenti-2020-2026.csv`, `gartner-edizioni-2026.csv`) e le assunzioni dichiarate in testa a ciascuno script. Doppia verifica: i punti 10.1 e 10.2 sono stati ricalcolati da un secondo verificatore che ha ricevuto solo dati e rubrica, non le conclusioni del primo. Esito: concordanza su tutti i valori sostanziali; tre scostamenti di 0,1 punti percentuali su percentuali derivate (investimenti privati 2020→2021: +97,0% contro +97,1%; capex 2022→2023: −6,4% contro −6,5%; CAGR corporate 2022–2024: −0,0% contro −0,1%), attribuibili all'arrotondamento degli input intermedi e dichiarati qui; i moltiplicatori del §10.3 coincidono al centesimo.*
+
+### 10.1 Replica del modello di Cahn
+
+La catena dichiarata da Cahn per le annate 2023–2025 è: run-rate dei ricavi data centre di NVIDIA ×2 (il resto del data centre: edifici, energia, rete) ×2 (il margine lordo ~50% che deve guadagnare chi usa la capacità). Invertendola sugli output pubblicati, i run-rate impliciti sono:
+
+| Annata | Fabbisogno dichiarato (mld $) | Run-rate NVIDIA implicito (mld $) | Catena |
+|---|---:|---:|---|
+| 2023 | ~200 | 50 | 50 ×2 ×2 = 200 ✓ |
+| 2024 | ~600 | 150 | 150 ×2 ×2 = 600 ✓ |
+| 2025 | ~840 | 210 | 210 ×2 ×2 = 840 ✓ |
+| 2026 | ~1.500 | — (via capex) | 750 ×2 = 1.500 ✓ |
+
+Per il 2026 la replica usa la via alternativa dichiarata dallo stesso Cahn: capex data centre atteso ~750 miliardi, raddoppiato per il solo margine (il capex è già il costo totale) = **1.500 miliardi**, scarto zero rispetto all'output pubblicato. La replica verifica la *coerenza aritmetica* della catena e la riproducibilità degli output dalle assunzioni dichiarate; non verifica le assunzioni (che restano quelle di un investitore interessato, §2.3), né il run-rate NVIDIA puntuale di ciascuna annata, che Cahn non documenta come input separato nei testi.
+
+### 10.2 Analisi di sensibilità — l'annata 2026 è un intervallo, non un punto
+
+Il fabbisogno di ricavi di vita utile è R = C/m (C = capex dell'annata, m = margine lordo); il fabbisogno annuo equivalente è A = C/(m·L) (L = vita utile dell'hardware). Con C = 750 miliardi (stima di Cahn):
+
+| Margine m | R — ricavi di vita utile (mld $) | A — annuo equiv., L=3 (mld $/anno) | A — L=4 | A — L=5 |
+|---|---:|---:|---:|---:|
+| 40% | 1.875 | 625 | 469 | 375 |
+| 50% | **1.500** | 500 | 375 | 300 |
+| 60% | 1.250 | 417 | 313 | 250 |
+
+La cifra di Cahn (1.500) cade sulla cella centrale: è esattamente il valore a margine 50% — nel suo modello la vita utile non è un parametro (il fabbisogno è di vita utile, non annuo) ed entra solo nella forma annualizzata. Quale assunzione sposta di più: nella forma di Cahn il margine è l'unica leva e muove R di ±25% (1.250–1.875, rapporto 1,50×); nella forma annua la vita utile sposta A di 1,67× (500→300 a margine 50%), più del margine (1,50× a parità di vita); l'escursione totale di A sulla griglia è 2,50× (250–625 miliardi/anno). Chi cita «1.500» senza la griglia cita il centro di un intervallo largo 625 miliardi.
+
+### 10.3 Dinamica delle serie — e la verifica del «×8» del grafico
+
+Variazioni anno su anno e tassi composti (CAGR) sulle serie del §2.4:
+
+| Serie | 20→21 | 21→22 | 22→23 | 23→24 | 24→25 | CAGR 20–22 | CAGR 22–24 | Raddoppio implicito (CAGR più recente) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Investimenti privati | +97,0% | −22,3% | −7,7% | +45,2% | +127,5% | +23,8%/a | +15,8%/a | 4,7 anni (sul 22–24) |
+| Investimenti corporate | +62,6% | −29,8% | −20,6% | +25,9% | +129,9% | +6,8%/a | −0,0%/a (serie piatta) | n.d. (CAGR ≈ 0) |
+| Capex 4 hyperscaler | +35,7% | +21,4% | −6,4% | +56,4% | +67,0% | +28,4%/a | +20,9%/a | 3,6 anni (sul 22–24) |
+
+I tempi di raddoppio sono quelli impliciti nel CAGR dell'intervallo, non previsioni: sul solo 2024–2025 varrebbero 0,8 anni (privati e corporate) e 1,4 anni (capex) — la forma corretta di dire che l'ultimo anno è un salto, non un tasso.
+
+**Il moltiplicatore del grafico.** La slide 4 del post titola «La salita. ×8 in sei anni.» Verifica computazionale, serie per serie:
+
+| Combinazione | Moltiplicatore |
+|---|---:|
+| Capex 2020 → 2025 (consuntivi) | ×4,03 |
+| Capex 2020 → 2026 guidance 720–740 (estremo dichiarato) | **×8,19 – ×8,42** (×8,30 al centro 730) |
+| Investimenti privati 2020 → 2025 | ×4,67 |
+| Investimenti corporate 2020 → 2025 | ×2,62 |
+
+Il «×8» regge **solo** per la serie capex con estremo alla guidance 2026 — che nel grafico è disegnata in tratteggio con punto vuoto e dichiarata come guidance — e per nessun'altra combinazione: sui consuntivi 2020–2025 il capex è ×4,03. L'affermazione del grafico è quindi vera nel perimetro che il grafico stesso dichiara (sei anni, 2020–2026, estremo in guidance), e falsa se letta sui soli consuntivi: questo annesso lo fissa in cifre, perché il titolo da solo non lo dice.
+
+### 10.4 La previsione come serie — le revisioni Gartner
+
+Le quattro edizioni per l'anno 2026, trattate come dati:
+
+| Passo | Incremento assoluto | Incremento % |
+|---|---:|---:|
+| Gennaio → maggio 2026 | +67,8 mld | +2,68% |
+| Maggio → settembre 2026 | +74,8 mld | +2,88% |
+| Settembre → novembre 2026 | +75,5 mld | +2,83% |
+| **Totale (301 giorni)** | **+218,2 mld** | **+8,63%** |
+
+Tasso di revisione medio: **+22,1 miliardi al mese**, pari a **+0,84%/mese** (geometrico). Estrapolazione pura — dichiarata, e **non** una previsione Nexus: se il totale 2027 (oggi 4.050 miliardi, edizione novembre 2026) fosse rivisto allo stesso tasso mensile, a novembre 2027 varrebbe **~4.400 miliardi** sull'orizzonte osservato (9,9 mesi, +350) o **~4.478 miliardi** su 12 mesi (+428). Il confronto con la soglia S2 (§5) è immediato: l'estrapolazione meccanica è coerente in *direzione* con l'attesa firmata in S2 (revisione ancora al rialzo); S2 resta il test, l'estrapolazione è solo la sua forma quantitativa ingenua — se Gartner rivedrà al ribasso, cadono entrambe.
+
+### 10.5 Copertura — aritmetica sulle ancore
+
+Rapporto tra l'ancora di ricavo dichiarata (~30 miliardi di run-rate annualizzato dei due laboratori maggiori, fine 2025; dichiarazioni aziendali, §2.5) e il fabbisogno dell'annata 2026 nella griglia del §10.2. È aritmetica su ancore, **non** una misura del totale dei ricavi AI — che continua a non esistere (§2.5, §9): il non-so è invariato.
+
+| Margine | Fabbisogno R (mld $) | Anni di run-rate corrente (costante) per coprire la sola annata 2026 |
+|---|---:|---:|
+| 40% | 1.875 | 62,5 anni |
+| 50% | 1.500 | 50,0 anni |
+| 60% | 1.250 | 41,7 anni |
+
+In forma annua (margine 50%): il fabbisogno equivalente è 500 / 375 / 300 miliardi l'anno per vite utili di 3 / 4 / 5 anni; l'ancora da ~30 miliardi ne copre il **6,0% / 8,0% / 10,0%**. La lettura corretta non è «servono 50 anni» — i ricavi crescono, e le ancore del §2.5 crescono in fretta — ma questa: a ricavi correnti *congelati*, un'annata di costruzione vale decenni di incassi dichiarati; il rientro dipende interamente dalla velocità di crescita dei ricavi, che è esattamente la corsa tra curve della teoria del §5, ora con i denominatori calcolati.
+
 ## Riferimenti
 
 1. Gartner, Inc. — «Gartner Forecasts AI Infrastructure Spending to Represent 59% of Total Global AI Spending in 2027», comunicato stampa, 12 novembre 2026 (totale 2026: $2.746 mld, arrotondato; infrastruttura $1.563 mld; totale 2027: $4.050 mld). https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027
@@ -235,6 +314,7 @@ Se una notizia risponde a tutte e tre, è informazione. Se non risponde a nessun
 
 - Post: Notizie #001 «Il conto» — kit v3 in `~/workspace/nexus-0-01/notizie001-v3/` (workspace della redazione); testi, verifiche e registro delle modifiche in `testi.md` del kit. La v2 resta storia in `notizie001-v2/`.
 - Dataset di lavoro (CC BY 4.0): `paper/notizie/dati/serie-investimenti-2020-2026.csv` e `paper/notizie/dati/gartner-edizioni-2026.csv`, con `README.md` di licenze e avvertenze — le serie del §2.4 e la traiettoria del §2.1, riga per riga.
+- Script dell'annesso computazionale (§10, CC BY 4.0): `paper/notizie/dati/annesso-computazionale-pascal.py` (calcoli) e `paper/notizie/dati/annesso-verifica-cassius.py` (ricalcolo indipendente dei punti 10.1–10.2): si rieseguono sui CSV pubblicati e riproducono ogni numero dell'annesso.
 - Errata del programma: la correzione Cahn (§2.3) è registrata qui come errata della v1.0 di questo paper; lo scostamento Gartner è un aggiornamento di edizione, non un errore, ed è trattato nella tabella delle verifiche (§3, voci 1–2).
 
 ---
