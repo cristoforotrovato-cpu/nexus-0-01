@@ -99,7 +99,7 @@ def tracked_w(d, text, font, tr=3):
     return d.textlength(text, font=font) + tr * (len(text) - 1)
 
 
-def base(n, tot, codice, rubrica, glow=(9, 38, 60)):
+def base(n, tot, codice, rubrica, glow=(9, 38, 60), header=True):
     img = Image.new("RGB", (W, H), BG)
     g = Image.new("RGB", (W, H), (0, 0, 0))
     ImageDraw.Draw(g).ellipse([-260, -420, 1340, 420], fill=glow)
@@ -107,6 +107,8 @@ def base(n, tot, codice, rubrica, glow=(9, 38, 60)):
     img = Image.blend(img, Image.fromarray(__import__("numpy").maximum(
         __import__("numpy").asarray(img), __import__("numpy").asarray(g))), 1.0)
     d = ImageDraw.Draw(img)
+    if not header:
+        return img, d
     d.rectangle([INSET, INSET, W - INSET, H - INSET], outline=FRAME, width=2)
     f = F("JetBrainsMono-Medium.ttf", 23)
     x = tracked(d, M, HEADER_Y, rubrica, f, ACC)
@@ -182,7 +184,7 @@ def lens(d, cx, cy, r, col):
 
 # ---------- slide ----------
 def s_cover(s, n, tot, rub):
-    img, _ = base(n, tot, s["codice"], rub, glow=(10, 42, 66))
+    img, _ = base(n, tot, s["codice"], rub, glow=(10, 42, 66), header=False)
     img = corridor(img)
     d = ImageDraw.Draw(img)
     # velo scuro in basso per il titolo
@@ -193,7 +195,7 @@ def s_cover(s, n, tot, rub):
     img = Image.fromarray(a.astype("uint8"))
     d = ImageDraw.Draw(img)
     d.rectangle([INSET, INSET, W - INSET, H - INSET], outline=FRAME, width=2)
-    f = F("JetBrainsMono-Medium.ttf", 25)
+    f = F("JetBrainsMono-Medium.ttf", 23)
     x = tracked(d, M, HEADER_Y, rub, f, ACC)
     tracked(d, x + 6, HEADER_Y, "· " + s["codice"], f, MUT)
     r = f"NEXUS 0.01 · {n}/{tot}"
@@ -201,7 +203,9 @@ def s_cover(s, n, tot, rub):
     d.line([(M, PROG_Y), (W - M, PROG_Y)], fill=FRAME, width=2)
     d.line([(M, PROG_Y), (M + (W - 2 * M) * n // tot, PROG_Y)], fill=ACC, width=2)
     rule(d, 900)
-    y = draw_rich(d, M, 935, s["titolo"], F("Inter-Bold.ttf", 82), BODY_W, 92)
+    y = 935
+    for parte in re.split(r"(?<=\.) ", s["titolo"]):
+        y = draw_rich(d, M, y, parte, F("Inter-Bold.ttf", 82), BODY_W, 92)
     draw_rich(d, M, y + 18, s["sottotitolo"], F("Inter-Regular.ttf", 36), BODY_W, 48, base=MUT)
     return img
 
@@ -217,8 +221,8 @@ def s_fatto(s, n, tot, rub):
     receipt(d, 905, 300, 46, 74)
     d.text((M, 545), "per te", font=F("JetBrainsMono-Medium.ttf", 26), fill=MUT)
     d.text((600, 545), "per chi costruisce", font=F("JetBrainsMono-Medium.ttf", 26), fill=MUT)
-    rule(d, 650)
-    draw_rich(d, M, 700, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 62)
+    rule(d, 610)
+    draw_rich(d, M, 660, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 62)
     return img
 
 
@@ -241,9 +245,28 @@ def s_numero(s, n, tot, rub):
     return img
 
 
+def catena(d):
+    """Quattro anelli attraversati dal denaro; i capannoni, il più grande, in luce."""
+    nomi = ("investitori", "capannoni", "aziende", "utenti")
+    xs, cy = (190, 420, 650, 880), 300
+    d.line([(110, cy), (960, cy)], fill=(0, 110, 150), width=4)
+    d.polygon([(960, cy - 12), (984, cy), (960, cy + 12)], fill=(0, 110, 150))
+    fl = F("JetBrainsMono-Medium.ttf", 24)
+    for x, nome in zip(xs, nomi):
+        r = 48 if nome == "capannoni" else 36
+        if nome == "capannoni":
+            d.ellipse([x - r, cy - r, x + r, cy + r], fill=ACC)
+        else:
+            d.ellipse([x - r, cy - r, x + r, cy + r], fill=BG, outline=MUT, width=5)
+        d.text((x, cy + 80), nome, font=fl, fill=ACC if nome == "capannoni" else MUT, anchor="mm")
+
+
 def s_righe(s, n, tot, rub, title=None):
     img, d = base(n, tot, s["codice"], rub)
     y = 220
+    if s["codice"] == "IL PUNTO ECONOMICO":
+        catena(d)
+        y = 410
     if s.get("corpo"):
         y = draw_rich(d, M, y, s["corpo"], F("Inter-SemiBold.ttf", 46), BODY_W, 60) + 40
     rule(d, y)
@@ -251,13 +274,13 @@ def s_righe(s, n, tot, rub, title=None):
     for r in s["righe"]:
         if " — " in r:
             lab, txt = r.split(" — ", 1)
-            d.ellipse([M, y + 10, M + 26, y + 36], outline=ACC, width=4)
+            d.rectangle([M, y + 20, M + 24, y + 24], fill=ACC)
             tracked(d, M + 46, y + 6, plain(lab), F("JetBrainsMono-Medium.ttf", 28), MUT, tr=2)
             y = draw_rich(d, M + 46, y + 52, txt, F("Inter-SemiBold.ttf", 42), BODY_W - 46, 54) + 34
         else:
             y = draw_rich(d, M, y, r, F("Inter-SemiBold.ttf", 42), BODY_W, 54) + 20
     if s.get("fonte"):
-        draw_rich(d, M, 1150, s["fonte"], F("Inter-Regular.ttf", 26), BODY_W, 34, base=MUT)
+        draw_rich(d, M, 1185, s["fonte"], F("Inter-Regular.ttf", 26), BODY_W, 34, base=MUT)
     return img
 
 
@@ -270,6 +293,10 @@ def s_nonso(s, n, tot, rub):
         x = M + i * (tw + gap)
         if i < 2:
             d.rectangle([x, y, x + tw, y + 260], fill=(40, 46, 52))
+            hs = (150, 90, 200, 120) if i == 0 else (110, 160, 80, 190)
+            for k, hh in enumerate(hs):
+                bx = x + 30 + k * 60
+                d.rectangle([bx, y + 230 - hh, bx + 36, y + 230], fill=(120, 128, 134))
         else:
             for k in range(0, tw, 24):
                 d.line([(x + k, y), (x + min(k + 12, tw), y)], fill=ACC, width=3)
@@ -286,8 +313,19 @@ def s_nonso(s, n, tot, rub):
 def s_strumento(s, n, tot, rub):
     img, d = base(n, tot, s["codice"], rub)
     y = draw_rich(d, M, 220, s["corpo"], F("Inter-SemiBold.ttf", 48), BODY_W, 62) + 70
-    for r in s["righe"]:
+    for i, r in enumerate(s["righe"]):
         lens(d, M + 50, y + 50, 40, ACC)
+        cx, cy = M + 50, y + 50
+        if i == 0:
+            for k in range(4):
+                a = -20 + k * 10
+                d.rectangle([cx - 18 + (k % 2) * 30, cy - 18 + (k // 2) * 30, cx - 12 + (k % 2) * 30, cy - 12 + (k // 2) * 30], fill=ACC)
+        elif i == 1:
+            d.rectangle([cx - 18, cy - 14, cx + 18, cy + 16], outline=ACC, width=3)
+            d.line([(cx - 18, cy - 5), (cx + 18, cy - 5)], fill=ACC, width=3)
+        else:
+            d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], outline=ACC, width=3)
+            d.text((cx, cy), "\u20ac", font=F("Inter-Bold.ttf", 22), fill=ACC, anchor="mm")
         draw_rich(d, M + 170, y + 22, r, F("Inter-SemiBold.ttf", 44), BODY_W - 170, 56)
         y += 210
     return img
@@ -311,7 +349,7 @@ def s_prompt(s, firma, fonti, n, tot, rub, marchio):
         img.paste(wm, ((W - wm.width) // 2, 640 - wm.height // 2), wm)
         d = ImageDraw.Draw(img)
     x = tracked(d, x0, HEADER_Y, "CANALE APERTO", f, ACC)
-    tracked(d, x + 6, HEADER_Y, "— " + rub, f, MUT)
+    tracked(d, x + 16, HEADER_Y, "— " + rub, f, MUT)
     r = f"NEXUS 0.01 · {n}/{tot}"
     tracked(d, W - M - tracked_w(d, r, f), HEADER_Y, r, f, MUT)
     fq = F("Inter-SemiBold.ttf", 52)
@@ -330,7 +368,7 @@ def s_prompt(s, firma, fonti, n, tot, rub, marchio):
     d.text((M, y), ">", font=fi, fill=ACC)
     draw_rich(d, M + 36, y, s["righe"][0], fi, BODY_W - 36, 42, base=MUT)
     # zona bassa: firma compatta, tre righe sopra la barra
-    fm = F("JetBrainsMono-Medium.ttf", 20)
+    fm = F("JetBrainsMono-Medium.ttf", 21)
     yb = 1040
     for line in firma:
         yb = draw_rich(d, M, yb, line, fm, BODY_W, 28, base=MUT) + 10
