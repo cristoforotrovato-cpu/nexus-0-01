@@ -34,7 +34,7 @@
 
 **Cosa non cambia.** Ogni altro numero, fonte, riflessione firmata, difesa e limite delle versioni precedenti è invariato. Il valore r = 0,267 (Li, Maniadis & Sedikides, 2021) è ancora da rileggere sulla tabella del testo integrale (verifica generale: contesto verificato, valore puntuale non ancora raggiunto alla fonte primaria).
 
-**Verdetto di Cassius sulla v1.2:** da richiedere dopo questa passata (il verdetto sulla v1.1 qui sopra resta quello della v1.1).
+**Verdetto di Cassius sulla v1.2:** APPROVED il 14/12/2026 (`ricerche/cicli/2026-12-14-verifica-generale/cassius-verdetto-r2.md`), con una riserva dichiarata: r = 0,267 di Li et al. da verificare sul testo primario.
 
 ## Abstract (IT)
 
