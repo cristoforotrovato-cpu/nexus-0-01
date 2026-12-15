@@ -35,3 +35,14 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Punteggio: forma 3 · luce 4 · materiali 4 · movimento 3 · carattere 4 · prestazioni 3, totale 21 su 30.
 - Fps: nel simulatore senza GPU 14–18 (più shader). Sull'iPhone va misurato: la qualità adattiva spegne il bloom sotto i 24.
 - Prossima mossa: tappa 2 di DIREZIONE.md, la sala comune con i sette in semicerchio (geometria condivisa, un solo pannello per agente, primo piano al tocco). Poi, a parte, rimuovere il doppio contorno del mento.
+
+## 15/12/2026 · v4 — sala comune (tappa 2 di DIREZIONE.md)
+- I sette agenti in semicerchio, ciascuno alla sua postazione: scrivania, sedia, fascio del proiettore, anello a terra e targa olografica con nome e stato.
+- Al centro c'è un nucleo olografico; in alto un pannello con il registro e l'ultimo passaggio di lavoro.
+- Passaggi di lavoro come archi di luce con un impulso che viaggia dal mittente al destinatario; all'arrivo l'anello del destinatario si accende. Sequenza di esempio, presa dal ciclo del 15/12.
+- Stati di esempio diversi per agente: lavora, aspetta te, pausa, dorme.
+- Interazione: si tocca un agente o il suo nome per avvicinarsi; «Primo piano» segue la testa; «Sala» torna alla vista d'insieme. La chat parla con l'agente selezionato.
+- Prestazioni: i volti si ridisegnano a turno (quello selezionato 20 volte al secondo, gli altri circa 3).
+- Punteggio: forma 3 · luce 4 · materiali 4 · movimento 4 · carattere 4 · prestazioni 3, totale 22 su 30.
+- Fps: nel simulatore senza GPU 14–17. Sull'iPhone va misurato.
+- Prossima mossa: tappa 3 di DIREZIONE.md, collegare i pannelli e gli stati a `torre/stato` del Quartier generale (dichiarare la capacità db e leggere lo stesso documento). Poi rifinire capelli e corpi.
