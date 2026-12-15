@@ -31,7 +31,7 @@ select,input,textarea{background:#0f1216;border:1px solid var(--line);border-rad
 header{position:relative;border-bottom:1px solid var(--line)}
 .hero{position:relative;height:min(46vh,460px);background:#000 url(ritratto.webp) center 30%/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,0) 40%,var(--bg) 100%)}
-.hud{position:relative;z-index:1;margin-top:-120px;padding-bottom:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}
+.hud{position:relative;z-index:1;margin-top:16px;padding-bottom:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}
 .hud h1{font-size:clamp(32px,5vw,48px);font-weight:800}
 .hud p{margin:6px 0 0;color:var(--mut)}
 .meters{display:grid;gap:10px;background:rgba(21,24,29,.92);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -101,7 +101,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .toast.on{opacity:1}
 footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:1000px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hud,.two,.kits{grid-template-columns:minmax(0,1fr)}.hud{margin-top:-60px}.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hud,.two,.kits{grid-template-columns:minmax(0,1fr)}.hud{margin-top:12px}.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* cabina di regia */
 .regia h2 .mono{font-size:13px;color:var(--acc);letter-spacing:.12em;display:block;margin-bottom:6px;font-weight:500}
@@ -132,11 +132,47 @@ textarea{min-height:180px;resize:vertical;line-height:1.45}
 .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px}
 .stats b{color:var(--acc)}
 @media(max-width:760px){.today{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* watchtower */
+.tower{position:relative;aspect-ratio:3/2;width:min(100%,calc(78vh * 1.5));margin:0 auto;background:#000 url(ritratto.webp) center/cover;overflow:hidden;border-bottom:1px solid var(--line)}
+.tower .sky{position:absolute;inset:0;pointer-events:none;transition:background 2s}
+.tbar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--acc);background:linear-gradient(180deg,rgba(0,8,14,.85),rgba(0,8,14,0));z-index:2}
+.tbar span:last-child{color:var(--mut)}
+.pin{position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.pin i{width:18px;height:18px;border-radius:50%;border:3px solid #6b757c;background:rgba(0,0,0,.55);display:block}
+.pin b{font:600 12px/1.2 Inter,sans-serif;padding:3px 8px;border-radius:999px;background:rgba(5,10,14,.82);border:1px solid #2a333b;white-space:nowrap}
+.pin small{font:500 11px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.pin.lavora i{border-color:var(--acc);background:rgba(0,191,255,.25);box-shadow:0 0 0 0 rgba(0,191,255,.7);animation:ping 1.8s infinite}
+.pin.lavora b{border-color:var(--acc)}
+.pin.attende i{border-color:var(--warn);background:rgba(255,181,71,.25)}
+.pin.attende b{border-color:var(--warn)}
+.pin:focus-visible b{outline:2px solid var(--acc)}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(0,191,255,0)}100%{box-shadow:0 0 0 0 rgba(0,191,255,0)}}
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;white-space:nowrap;background:rgba(0,8,14,.86);border-top:1px solid #0b5f80;font:500 13px/34px "JetBrains Mono",monospace;color:var(--ink)}
+.ticker div{display:inline-block;padding-left:30%;animation:tick 35s linear infinite}
+.ticker em{color:var(--acc);font-style:normal}
+@keyframes tick{to{transform:translateX(-100%)}}
+.posti{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.posto{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;text-align:left;min-height:0;display:block;width:100%}
+.posto b{display:block;font-size:15px}
+.posto .s{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}
+.posto.lavora{border-color:var(--acc)}.posto.lavora .s{color:var(--acc)}
+.posto.attende{border-color:var(--warn)}.posto.attende .s{color:var(--warn)}
+.posto.pausa .s{color:var(--mut)}
+.verd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:6px;border:1px solid var(--ok);color:var(--ok);font:600 12px "JetBrains Mono",monospace}
+.verd.ed{border-color:var(--warn);color:var(--warn)}
+@media(max-width:1000px){.posti{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.posti{grid-template-columns:repeat(2,minmax(0,1fr))}.pin b{font-size:10px;padding:2px 6px}.pin small{display:none}.pin i{width:14px;height:14px}.tbar{font-size:10px;padding:8px 10px;letter-spacing:.04em}.ticker{font-size:11px;line-height:28px}}
+@media(prefers-reduced-motion:reduce){.pin.lavora i,.ticker div{animation:none}.ticker div{padding-left:14px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="hero" role="img" aria-label="Ritratto illustrato dei sette agenti della redazione in una sala di controllo notturna"></div>
+  <div class="tower" id="tower" role="group" aria-label="Watchtower: la sala della redazione con le sette postazioni degli agenti">
+    <div class="sky" id="sky"></div>
+    <div class="tbar"><span id="tClock">WATCHTOWER</span><span id="tPhase"></span></div>
+    <div id="pins"></div>
+    <div class="ticker" aria-live="off"><div id="tick"></div></div>
+  </div>
   <div class="wrap hud">
     <div>
       <h1>Quartier generale Nexus</h1>
@@ -151,6 +187,11 @@ textarea{min-height:180px;resize:vertical;line-height:1.45}
 </header>
 
 <main>
+<section><div class="wrap">
+  <h2><span class="mono" style="font-size:13px;color:var(--acc);letter-spacing:.12em;display:block;margin-bottom:6px;font-weight:500">WATCHTOWER</span>Le postazioni <span id="tVerd"></span></h2>
+  <div class="posti" id="posti"></div>
+  <p class="mut" id="tAgg" style="font-size:13px;margin:10px 0 0"></p>
+</div></section>
 <section class="regia" id="regia"><div class="wrap">
   <h2><span class="mono">CABINA DI REGIA</span>Tutti i canali, da qui</h2>
   <div class="today">
@@ -302,7 +343,7 @@ function renderCmd(){$("cmd").textContent=cmd()}
 function renderMis(){const l=S.mis.slice().reverse().slice(0,12);$("mlist").innerHTML=l.length?l.map(m=>`<div class="mis"><div><b>${esc(T[m.tipo].n)}</b> <span class="pill">${esc(m.pil||"")}</span> ${m.esito?`<span class="pill ${m.esito==="APPROVED"?"ok":m.esito==="EDITABILE"?"ed":""}">${esc(m.esito)}</span>`:'<span class="pill ed">in corso</span>'}<div class="mut" style="font-size:14px">${m.tema?esc(m.tema)+" · ":""}${esc(m.data)}</div></div>${m.esito?"":`<div class="acts"><button data-m="${m.id}" data-e="APPROVED">APPROVED</button><button data-m="${m.id}" data-e="EDITABILE">EDITABILE</button><button data-m="${m.id}" data-e="Annullata">Annulla</button></div>`}</div>`).join(""):'<p class="mut">Nessuna missione ancora. La prima in coda: «Il 16% o il 32%?».</p>'}
 function renderTroph(){$("troph").innerHTML=TROPHIES.map(([k,n,f])=>`<span class="${S.tr.includes(k)?"got":""}">${S.tr.includes(k)?"★ ":""}${esc(n)}</span>`).join("")}
 function checkTroph(){for(const [k,n,f] of TROPHIES){if(!S.tr.includes(k)&&f(S)){S.tr.push(k);toast("Trofeo: "+n)}}}
-function all(){if(typeof renderRegia==="function")try{renderRegia()}catch(e){};renderRoster();renderMeters();renderCount();renderWeek();renderMis();renderTroph()}
+function all(){try{renderTower()}catch(e){};try{renderRegia()}catch(e){};renderRoster();renderMeters();renderCount();renderWeek();renderMis();renderTroph()}
 $("pil").innerHTML=P.map(([k,n])=>`<option value="${k}">${k} — ${esc(n)}</option>`).join("");
 $("coda").innerHTML=CODA.map(c=>`<option value="${esc(c)}">`).join("");
 renderTypes();all();setInterval(renderCount,30000);
@@ -324,6 +365,33 @@ $("kits").addEventListener("change",e=>{const c=e.target;if(!c.dataset.k)return;
  checkTroph();all();save()});
 $("budget").value=S.budget;$("budgetBtn").addEventListener("click",()=>{const v=Math.round(+$("budget").value);if(!(v>=4&&v<=200)){toast("Scegli un numero tra 4 e 200");return}S.budget=v;toast("Budget mensile: "+v);renderMeters();save()});
 $("resetW").addEventListener("click",()=>{delete S.wk[wKey()];renderWeek();save();toast("Settimana azzerata")});
+/* watchtower */
+const POS={ambrose:[20,34],cassius:[50,30],vesper:[73,43],lucien:[30,62],filo:[59,66],pascal:[80,78],zephyr:[91,82]};
+const ST={lavora:"AL LAVORO",attende:"ASPETTA TE",pausa:"IN PAUSA"};
+let TORRE=null;
+function towerState(){const o={};for(const a of A)o[a.id]={stato:"pausa",att:"in redazione"};
+ for(const m of S.mis.filter(m=>!m.esito))for(const id of T[m.tipo].sq)o[id]={stato:"lavora",att:`missione ${T[m.tipo].n}${m.tema?": "+m.tema:""}`};
+ if(TORRE&&TORRE.agenti)for(const [id,v] of Object.entries(TORRE.agenti))if(o[id]&&ST[v.stato])o[id]={stato:v.stato,att:String(v.attivita||"").slice(0,90)};
+ return o}
+function renderTower(){const o=towerState(),r=rome(),h=r.getHours();
+ const ph=h<6||h>=21?["NOTTE","linear-gradient(180deg,rgba(0,10,30,.45),rgba(0,0,0,.25))"]:h<9?["ALBA","linear-gradient(180deg,rgba(255,150,90,.12),rgba(0,0,0,.15))"]:h<18?["GIORNO","linear-gradient(180deg,rgba(120,200,255,.06),rgba(0,0,0,.05))"]:["SERA","linear-gradient(180deg,rgba(255,120,60,.10),rgba(0,0,0,.22))"];
+ $("sky").style.background=ph[1];
+ $("tClock").textContent=`WATCHTOWER · ${pad(h)}:${pad(r.getMinutes())}`;
+ const n=nextOut(),att=Object.values(o).filter(x=>x.stato==="lavora").length;
+ $("tPhase").textContent=`${ph[0]} · ${att} ATTIVI${n?` · ${n.name.toUpperCase()} ${pad(n.d.getHours())}:${pad(n.d.getMinutes())}`:""}`;
+ $("pins").innerHTML=A.map(a=>{const x=o[a.id],[l,t]=POS[a.id];return `<button class="pin ${x.stato}" data-pin="${a.id}" style="left:${l}%;top:${t}%" aria-label="${esc(a.n)}: ${ST[x.stato]}, ${esc(x.att)}"><i></i><b>${esc(a.n)}${x.stato==="attende"?" ✋":x.stato==="pausa"?" ᶻᶻ":""}</b><small>${ST[x.stato]}</small></button>`}).join("");
+ $("posti").innerHTML=A.map(a=>{const x=o[a.id];return `<button class="posto ${x.stato}" data-pin="${a.id}"><b>${esc(a.n)}</b><span class="s">${ST[x.stato]}</span><div class="mut">${esc(x.att)}</div></button>`}).join("");
+ const ev=[...((TORRE&&TORRE.eventi)||[]).slice(-12).map(e=>`<em>${esc(e.t||"")}</em> ${esc(AG[e.chi]?.n||e.chi||"")} · ${esc(e.testo||"")}`),...S.mis.slice(-5).map(m=>`<em>${esc(m.data)}</em> missione ${esc(T[m.tipo].n)} · ${esc(m.esito||"in corso")}`)];
+ $("tick").innerHTML=(ev.length?ev:["<em>WATCHTOWER</em> In ascolto. Gli eventi arrivano alla fine di ogni ciclo."]).join("  ·  ");
+ const v=TORRE&&TORRE.verdetto;$("tVerd").innerHTML=v?`<span class="verd ${v.esito==="APPROVED"?"":"ed"}">${esc(v.esito)}</span> <span class="mut" style="font-size:15px;font-weight:400">${esc(v.cosa||"")}</span>`:"";
+ $("tAgg").textContent=TORRE&&TORRE.aggiornato?`Stato pubblicato dalla redazione: ${TORRE.aggiornato}. Le missioni aperte qui nell'app si vedono subito.`:"Le missioni aperte qui nell'app si vedono subito. Lo stato dei cicli arriva quando la redazione lo pubblica."}
+function openAgent(id){$("roster").querySelector(`[data-a="${id}"]`)?.click()}
+$("pins").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(b)openAgent(b.dataset.pin)});
+$("posti").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(b)openAgent(b.dataset.pin)});
+async function loadTorre(){if(!db)return;try{const sn=await db.doc("torre/stato").get();if(sn.exists){TORRE=sn.data();renderTower()}}catch(e){}}
+window.__torre=t=>{TORRE=t;renderTower()};
+renderTower();setInterval(()=>{if(document.visibilityState==="visible"){renderTower();loadTorre()}},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadTorre()});
 /* cabina di regia */
 const GH="https://github.com/cristoforotrovato-cpu/nexus-0-01";
 const CH=[
@@ -402,7 +470,7 @@ $("dform").addEventListener("submit",async e=>{e.preventDefault();const q=$("dIn
 /* capacità della piattaforma */
 (async()=>{try{sample=await claude.use("sample")}catch(e){sample=null}})();
 (async()=>{try{
- const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;docRef=db.doc("data/users/"+id+"/stato");
+ const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;docRef=db.doc("data/users/"+id+"/stato");loadTorre();
  const tm=setTimeout(()=>{},10000);const snap=await docRef.get();clearTimeout(tm);
  if(snap.exists){load(snap.data());$("budget").value=S.budget;try{localStorage.setItem("nexus-hq",JSON.stringify(S))}catch(e){}all()}
  else if(!snap.metadata?.fromCache&&(S.mis.length||Object.keys(S.xp).length))save();

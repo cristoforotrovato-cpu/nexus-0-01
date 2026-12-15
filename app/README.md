@@ -35,3 +35,22 @@ Lo stato del gioco (esperienza, missioni, settimane) è privato del Direttore e 
 L'app non può leggere né scrivere nelle chat di Muse, Claude o Gemini. Li apre nel punto giusto e il prompt si incolla.
 
 **Installarla su iPhone:** apri il link in Safari, già connesso a claude.ai, poi Condividi → «Aggiungi alla schermata Home».
+
+## Watchtower (15/12/2026)
+
+È la scena in testa all'app: il ritratto della redazione con le sette postazioni.
+- Ogni agente ha un punto luminoso e un'etichetta. **Ciano pulsante** vuol dire al lavoro, **ambra ✋** in attesa del Direttore, **grigio ᶻᶻ** in pausa.
+- La barra in alto mostra l'ora di Roma, la fase del giorno (alba, giorno, sera, notte, con una tinta che cambia la scena), quanti agenti sono attivi e la prossima uscita.
+- Il nastro in basso fa scorrere gli ultimi eventi.
+- Toccando un agente si apre la sua conversazione.
+
+**Da dove arriva lo stato.** Le missioni aperte nell'app accendono subito la squadra. Lo stato dei cicli lo pubblica la sessione principale a fine ciclo nel documento `torre/stato` del database dell'artifact: non serve un server e non si consumano token degli agenti. Il formato è questo:
+
+```json
+{"aggiornato":"15/12/2026 17:30",
+ "verdetto":{"esito":"APPROVED","cosa":"Kit Notizie #001"},
+ "agenti":{"cassius":{"stato":"lavora|attende|pausa","attivita":"…"}},
+ "eventi":[{"t":"15/12 15:58","chi":"lucien","testo":"…"}]}
+```
+
+L'idea di registrare gli eventi in un file e lasciare che una vista li legga viene dal lampo del 15/12 (`ricerche/cicli/2026-12-15-lampo-watchtower/`). Da quei progetti abbiamo preso solo l'idea, nessuna grafica.

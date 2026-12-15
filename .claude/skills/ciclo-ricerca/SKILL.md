@@ -51,6 +51,8 @@ Scegli **un** tema con questa precedenza: (a) tema del Direttore; (b) segnale di
 ## 7. Chiusura e memoria
 - **ambrose** → aggiorna `registro-ricerche.md` (riga del ciclo + bilanciamento), `domande-aperte.md` (i non-so), `registro-estro.md` (le deviazioni non usate con il loro perché), `coda-temi.md` (stato del tema scelto + segnali deboli di Lucien e le 1–2 migliori idee di Zephyr come nuovi candidati). Scrive `09-chiusura.md`: tre righe per il Direttore. Se il ciclo è APPROVED, aggiunge una riga a `portfolio/README.md` (competenza → file del ciclo → ruoli).
 
+- **Watchtower** (sessione principale, zero token degli agenti) → con `db_write` aggiorna il documento `torre/stato` dell'artifact «Quartier generale Nexus» (slug `a5078389-cc21-4f4d-ad57-8b15f16bda86`). Lo schema è in `app/README.md`: chi è al lavoro, in pausa o in attesa del Direttore, l'ultimo verdetto e gli eventi del ciclo. Tieni solo gli ultimi 12 eventi. Prima di scrivere leggi la versione con `db_get` e passala come `ifVersion`.
+
 ## 8. Consegna
 - Commit sul branch di lavoro con messaggio `Ciclo di ricerca AAAA-MM-GG — <tema> (<verdetto>)`. Non pubblicare nulla fuori dal repository: post e paper li decide il Direttore.
 - Al Direttore, in italiano e in poche righe: la domanda, il verdetto, i 2–3 numeri chiave con fonte, il non-so principale, cosa entra in coda per il prossimo ciclo.
