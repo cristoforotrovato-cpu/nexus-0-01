@@ -102,3 +102,12 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Interattivi: toccare un monitor lo apre (vista Agente), Volto ingrandisce sul viso, toccare di nuovo apre la scheda con il ritratto intero.
 - L'inquadratura della sala si adatta alla larghezza dello schermo, così in verticale si vedono tutti e sette.
 - Punteggio 37 (+3: più leggibile e più utile da telefono).
+
+## v11 — 15/12/2026 — lo spazio e la chiamata olografica
+- Richiesta del Direttore: un solo schermo, olografico, che si accende quando un agente prende la parola dopo una chiamata; interfaccia dinamica e tridimensionale; l'ambiente diventa lo spazio.
+- Niente più sala: la Terra olografica fluttua nello spazio, tra 6 000 stelle che scintillano, una nebulosa, il Sole nella sua posizione reale e la Luna.
+- I sette agenti sono satelliti in orbita, ciascuno con la sua orbita, il suo colore e il suo nome.
+- Chiamata: tocchi un satellite o un nome → il satellite squilla (anelli e un raggio verso di te) → lo schermo si materializza dalla linea centrale con un'interferenza, tra archi rotanti e due pannelli laterali inclinati («In linea» con stato e attività; «Dal Radar» con le schede dell'agente).
+- Una capsula in alto sostituisce i tre pulsanti: nome, timer, «Volto» per ingrandire, tasto rosso per chiudere. Alla chiusura lo schermo si dissolve e la camera torna sull'orbita.
+- Piano B preparato: guida `VROID.md` per costruire i modelli 3D con VRoid Studio (gratuito); il caricatore VRM entra con il primo file.
+- Punteggio 40 (+3: più scenico e più semplice da usare).
