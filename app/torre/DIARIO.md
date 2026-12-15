@@ -68,3 +68,11 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Nell'app: il nucleo diventa un globo olografico con un punto pulsante per scheda, nel colore dell'agente; il tasto globo o un tocco sul globo apre il foglio Radar (filtri, «Apri la fonte», «Approfondisci»).
 - Ronda programmata ogni lunedì alle 7:23 (trig_01UfgjKZQci4F9tJqq4CYx2S).
 - Punteggio 24 (+1: l'app ora serve al lavoro, non solo a guardare).
+
+## v7 — 15/12/2026 — anime realistico
+- Capelli: ciocche curve e assottigliate (nastri lungo curve Catmull-Rom, orientati sulla testa) al posto dei coni; frangia, ciocche laterali e nuca per ogni stile.
+- Volto: cranio ovale con mento affusolato modellato nella geometria (via la sfera della mascella, che faceva una banda scura); iride a raggi con anello, piega della palpebra, ciglia esterne, naso con luce.
+- Corpo: proporzioni più adulte (testa al 90%, collo più lungo, braccia più sottili), busto modellato a tornio con vita, giacca a pannelli olografici con bordi nel colore d'accento, colletto, spalline e cintura; mani con palmo, quattro dita e pollice.
+- Immagini: volti-v7.png, sala-v7.png. Prova: nessun errore.
+- Punteggio 26 (+2: i personaggi leggono come anime realistici, non più come pupazzi).
+- Prossima mossa: espressioni più ricche (sopracciglia e bocca legate al testo che dicono), ciocche che ondeggiano con il movimento, aberrazione cromatica leggera.
