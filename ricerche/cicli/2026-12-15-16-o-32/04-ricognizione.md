@@ -74,8 +74,8 @@ Confrontabilità (solo dati): differiscono soglia (10 contro 20), anno di riferi
 
 ## Non-so
 1. Domanda esatta e settori Invind, campione e pesi: nel riquadro della Relazione Annuale sul 2025 (non letto) o nella nota metodologica Invind. Chi: Cassius.
-2. Istat primario (settori, domanda, nota sul 2023 a 5,0) e edizione 2026: host non raggiungibile.
-3. Possibile cambio di definizione 2024-2025 (7 contro 8 tecnologie): da verificare sui questionari.
+2. [PARZIALMENTE CHIUSO 15/12, vedi Integrazione Istat] Istat primario letto: settori, definizione, periodo chiusi. Restano aperti: nota sul 2023 a 5,0 (Eurostat 5,05; il PDF non spiega l'arrotondamento) ed eventuale edizione 2026 (non cercata).
+3. [CHIUSO 15/12] Cambio di definizione 2024-2025 confermato da Istat: 7 tecnologie nel 2024, 8 nel 2025 (aggiunta IA generativa di immagini/video/audio). Resta non-so quanta parte del salto 8,2 -> 16,4 sia dovuta a questo: Istat non fornisce una serie a definizione costante.
 4. Rango Italia in UE nel 2025: non verificato (non necessario).
 
 ## Riepilogo
@@ -87,3 +87,21 @@ Fonti per tipo: istituzionali/dataset 5 (Eurostat dataset, news, metadati; QEF 1
 3. Il divario Italia-UE27 (GE10) è cresciuto, non si è chiuso: 1,5 punti nel 2021 (7,65-6,17), 3,0 nel 2023, 5,3 nel 2024 (13,48-8,20), 3,6 nel 2025 (19,95-16,40). Nel 2023 l'Italia scende (6,17 -> 5,05) mentre l'UE sale. Domanda aperta: perché il 2023 italiano è sotto il 2021 (cambio di domanda 2021/2023?). Aritmetica mia sulle serie.
 
 sha256 del CSV Eurostat: 367e8af1cec8d59fee98884ea253ca270cf94955b8d1d30aa231a6e22ad349df
+
+## Integrazione Istat (15/12)
+
+- Fonte: Istat, «Imprese e ICT. Anno 2025» (Statistiche Report, con nota metodologica e glossario), 15/12/2025 — https://www.istat.it/wp-content/uploads/2025/12/Statreport_ICT2025.pdf (comunicato: https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/, non aperto: solo risultato di ricerca)
+  Tipo: istituzionale (primaria, letta per intero nelle parti rilevanti)   Licenza / uso: riuso Istat con citazione (CC BY 3.0 IT per i contenuti Istat, da verificare da Cassius)   Accesso: 2026-12-15
+  File scaricato: Statreport_ICT2025.pdf, 775.346 byte, sha256 0717043a81a58cb32b5291a351f342055017ddd466a3ba0e212d505f62c110bf (copia in sessione, non nel repository)
+  Cosa dice:
+  - Definizione (glossario): l'IA «si riferisce a sistemi che utilizzano tecnologie per l'elaborazione di informazioni tratte da un testo non strutturato (text mining), il riconoscimento di immagini, il riconoscimento vocale, la generazione del linguaggio naturale, il miglioramento delle prestazioni attraverso l'apprendimento automatico dai dati [...]». Nota iv: l'obiettivo è «misurare l'uso attivo e consapevole dell'IA»; indicatore = almeno una tecnologia tra quelle elencate. Escluse automazione tradizionale, previsioni econometriche, chatbot con risposte pre-programmate.
+  - Tecnologie 2025: 8 (text mining; riconoscimento vocale; generazione di linguaggio naturale; generazione di immagini, video, suoni/audio «aggiunta nel modello ICT 2025»; riconoscimento/elaborazione immagini; machine learning; automazione flussi di lavoro (RPA); robot/droni/veicoli autonomi). Nel 2024: 7 (edizione 2024 «sette tecnologie»).
+  - Soglia: imprese con almeno 10 addetti (PMI = 10-249; grandi = 250+). Campione 26.246 imprese su universo di selezione 218.446; censuaria sopra i 250 addetti.
+  - Settori: Ateco 2007 C (manifattura, per divisioni), D-E, F, G, H (con H53 postali a parte), I, J, L, M, N, più gruppo 951 (riparazione computer e comunicazione); esclusi i servizi finanziari (K) (dall'elenco della popolazione di riferimento; esclusione di K inferita dall'assenza in elenco).
+  - Periodo: indagine «tra i mesi di maggio e luglio 2025»; dotazioni e comportamenti riferiti «alla situazione rilevabile al 2025» (solo vendite online e fatturazione elettronica riferite al 2024).
+  - Valori: «il 16,4% delle imprese con almeno 10 addetti utilizza almeno una tecnologia di IA, [...] rispetto all'8,2% del 2024 e al 5,0% del 2023». PMI 15,7% (7,7% nel 2024); grandi 53,1% (32,5%). Il 19,3% del testo è il Nord-ovest (8,9% nel 2024), non le PMI.
+  - Discontinuità: nessuna dichiarazione esplicita di «rottura di serie» tra 2024 e 2025, ma nel glossario e nella Figura 1: «Nel questionario Eurostat 2024 viene richiesta la tecnologia IA per generare linguaggio scritto o parlato. Nel questionario Eurostat 2025 viene aggiunta anche la tecnologia IA per generare immagini, video, suoni, audio» e «* Nel 2024 viene considerata solo IA generativa di linguaggio naturale, nel 2025 si aggiunge anche l'IA generativa di immagini, video, suoni/audio». Il PDF confronta comunque 2025 con 2024 senza correzione. Il Regolamento di attuazione UE 2024/1883 definisce i fenomeni del 2025.
+  Numero chiave: 16,4% (2025) contro 8,2% (2024), imprese >=10 addetti, sezioni sopra, rilevazione maggio-luglio.
+  Perimetro e limiti: misura da indagine campionaria. Nel PDF la quota IA generativa 2025 incorpora la voce nuova: la sola voce «IA generativa» passa da 3,7 a 9,7 (Figura 1), non confrontabile a perimetro costante. Non c'è una stima 2025 sulla vecchia definizione, quindi non so quanto del raddoppio sia crescita reale.
+
+Fonti usate in totale: 7 su 8 (1 aggiunta, istituzionale primaria). Dato 16,4% Istat = Eurostat IT GE10 2025 (16,40): ora verificato alla fonte.
