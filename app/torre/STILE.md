@@ -55,3 +55,24 @@ Ogni sessione di miglioramento fa un solo passo piccolo:
 7. **Scrive** in `DIARIO.md` cosa ha fatto, il punteggio e la prossima mossa.
 
 Il Direttore vede il diario e la pagina; può fermare, correggere la rotta o bocciare una modifica in qualsiasi momento.
+
+## 5. Riferimento visivo del Direttore (15/12/2026)
+
+L'immagine condivisa è un'illustrazione promozionale di Wuthering Waves (© Kuro Games). Nel progetto non entra: niente copie, ricalchi, personaggi o elementi riconoscibili. Ne prendiamo solo i **principi**, da tradurre nel linguaggio Nexus.
+
+| Principio | Come lo vediamo | Traduzione Nexus (in 3D, sulla Watchtower) |
+|---|---|---|
+| Palette a tre ruoli | viola-indaco dominante, bianco e argento per i materiali, giallo come unico accento | blu notte dominante, ciano per luci e interfacce, **un solo accento per agente** (giallo per Zephyr, rosa per Vesper…) |
+| Materiali a contrasto | tessuto opaco nero accanto a metallo bianco lucido e plastica satinata | corpo opaco scuro, inserti bianco-argento con riflesso netto, schermo emissivo |
+| Interfaccia diegetica | ologrammi, cerchi di mira, punto rosso REC, testo tecnico sovrapposto alla scena | HUD dentro la scena: anelli olografici, ticker, cornici di inquadratura (Vesper), radar (Lucien) |
+| Motivo legato al ruolo | la pellicola cinematografica avvolge tutto il quadro | ogni agente ha un motivo proprio che esce dallo schermo nello spazio: pagine (Ambrose), grafici (Pascal), scintille (Zephyr) |
+| Effetti di lente | aberrazione cromatica sui bordi, bagliore, riflessi iridescenti | aberrazione cromatica leggera ai bordi, bloom selettivo, un velo iridescente sugli ologrammi |
+| Composizione | diagonali forti, primo piano molto vicino, profondità a strati | inquadrature in diagonale quando l'agente parla, primo piano sulla testa-schermo, sfondo in tre piani |
+
+**Attenzione:** quella è un'illustrazione 2D dipinta a mano. Il 3D in tempo reale del gioco è più semplice: cel shading, contorni, bloom. In 3D puntiamo a quei principi, non a uguagliare la splash art.
+
+Prossimi passi derivati, da inserire nel piano S1–S3:
+- un passaggio di aberrazione cromatica e vignetta;
+- inserti bianco-argento sugli avatar;
+- un anello olografico attorno a chi sta lavorando;
+- un'inquadratura in diagonale durante la chat.
