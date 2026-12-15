@@ -85,3 +85,12 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Immagini: volti-v8.png, sala-v8-agenti.png. Prova: nessun errore.
 - Punteggio 28 (+2: personaggi riconoscibili e coerenti con l'identità ufficiale).
 - Da fare: la ciocca sull'occhio di Vesper non si vede ancora; il pannello 3D in vista Agente si sovrappone al controllo segmentato; capelli tirati indietro ancora un po' a righe.
+
+## v9 — 15/12/2026 — ologrammi in rilievo e Terra
+- Scelta del Direttore: soluzione A (ritratti in rilievo) e Terra olografica.
+- Ogni agente è il suo ritratto ufficiale scontornato, con la profondità stimata (strumenti/ologrammi): in piedi davanti alla postazione, con respiro, capelli che ondeggiano, bordo nel colore d'accento, luce che si abbassa se dorme o è in pausa e alone che pulsa quando parla.
+- Sullo sfondo la Terra olografica: NASA Blue Marble e Black Marble, giorno e notte sull'ora reale, atmosfera, meridiani, anello orbitale; le schede del Radar si accendono sulle città delle fonti (Bruxelles, Lussemburgo, Roma, Ithaca, San Francisco). Toccare la Terra apre il Radar. Il globo centrale è stato tolto.
+- Gli avatar procedurali restano nel codice (nascosti) come riserva.
+- Limiti: gli ologrammi si guardano bene entro circa 25° di lato; le pose sono quelle dei ritratti.
+- Punteggio 34 (+6: il realismo è quello delle illustrazioni ufficiali).
+- Prossima mossa: palpebre che battono e bocca che si muove (ritagliate dai ritratti), il pannello centrale spostato per non coprire la Terra, la Terra anche nel Quartier generale.

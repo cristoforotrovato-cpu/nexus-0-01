@@ -245,11 +245,40 @@ const banner=panel(2.4,.44,0,3.25,-2.2,0);
 const core=new THREE.Group();core.position.set(0,1.35,-.6);S.add(core);
 const GLB=.42;{const m=new THREE.LineBasicMaterial({color:0x00bfff,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false});for(let k=-2;k<=2;k++){const y=k/3*GLB,r=Math.sqrt(GLB*GLB-y*y),g=new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0,0,r,r).getPoints(48));const l=new THREE.LineLoop(g,m);l.rotation.x=Math.PI/2;l.position.y=y;core.add(l)}for(let k=0;k<6;k++){const g=new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0,0,GLB,GLB).getPoints(48));const l=new THREE.LineLoop(g,m);l.rotation.y=k*Math.PI/6;core.add(l)}}
 const glHit=new THREE.Mesh(new THREE.SphereGeometry(GLB*1.25,12,8),new THREE.MeshBasicMaterial({visible:false}));core.add(glHit);
-const PG=new THREE.Group();core.add(PG);const pgGeo=new THREE.SphereGeometry(.028,8,6);
-function setPings(){PG.clear();const sc=(RDR&&RDR.schede)||[];sc.forEach((x,i)=>{const h=parseInt(x.id.slice(0,6),16)||i*977,la=Math.asin(((h%1000)/1000)*1.6-.8),lo=(h>>10)%628/100;const v=new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)).multiplyScalar(GLB);const m=new THREE.Mesh(pgGeo,new THREE.MeshBasicMaterial({color:AG[x.agente]?AG[x.agente].col:0x00bfff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.copy(v);m.userData.ph=i*.7;PG.add(m)})}
+const PG=new THREE.Group();const pgGeo=new THREE.SphereGeometry(.05,10,8);
+ core.visible=false;const TL=new THREE.TextureLoader();
+const EARTH=new THREE.Group();EARTH.position.set(0,2.2,-11.5);EARTH.rotation.x=.38;S.add(EARTH);const ER=3.3;
+const GEO=(la,lo)=>{const ph=(lo+180)*Math.PI/180,th=(90-la)*Math.PI/180;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th))};
+const sunDir=()=>{const d=new Date(),doy=(d-new Date(d.getUTCFullYear(),0,0))/864e5,h=d.getUTCHours()+d.getUTCMinutes()/60;return GEO(-23.44*Math.cos(2*Math.PI/365*(doy+10)),-(h-12)*15)};
+const EU=GEO(46,10),EA=Math.atan2(-EU.x,EU.z);
+const eMat=new THREE.ShaderMaterial({uniforms:{day:{value:TL.load('terra/giorno.jpg',x=>x.colorSpace=THREE.SRGBColorSpace)},night:{value:TL.load('terra/notte.jpg',x=>x.colorSpace=THREE.SRGBColorSpace)},sun:{value:sunDir()},c:{value:new THREE.Color(0x00bfff)},t:U.t},
+ vertexShader:`varying vec2 vUv;varying vec3 vL,vN,vV;void main(){vUv=uv;vL=normalize(position);vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform sampler2D day,night;uniform vec3 sun,c;uniform float t;varying vec2 vUv;varying vec3 vL,vN,vV;void main(){float lit=dot(vL,sun);float m=smoothstep(-.12,.22,lit);
+ vec3 d=texture2D(day,vUv).rgb,n=texture2D(night,vUv).rgb;vec3 col=mix(n*vec3(1.5,1.3,1.0)*2.2+d*.3,d*1.05,m);float l=dot(col,vec3(.3,.59,.11));col=mix(col,c*l*1.6,.22);
+ float f=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.5);vec2 g=abs(fract(vUv*vec2(24.,12.))-.5);float gr=(1.-smoothstep(0.,.03,min(g.x,g.y)))*.12;
+ float sc=.88+.12*step(.5,fract(vL.y*90.-t*.6));gl_FragColor=vec4((col+c*(f*1.3+gr))*sc,1.);}`});
+const eMesh=new THREE.Mesh(new THREE.SphereGeometry(ER,72,48),eMat);EARTH.add(eMesh);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(ER*1.07,64,40),new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(0x3fd0ff)}},vertexShader:`varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform vec3 c;varying vec3 vN,vV;void main(){float f=pow(max(dot(normalize(vN),normalize(vV)),0.),3.);gl_FragColor=vec4(c*f*.9,1.);}`,side:THREE.BackSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));EARTH.add(atm);
+{const rg=new THREE.Mesh(new THREE.RingGeometry(ER*1.18,ER*1.2,128),new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.35,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));rg.rotation.x=Math.PI/2-.2;EARTH.add(rg)}
+EARTH.add(PG);
+const LUOGO=[['Commissione',50.85,4.35],['EUR-Lex',49.61,6.13],['Garante',41.9,12.5],['AgID',41.89,12.49],['Istat',41.9,12.48],['Eurostat',49.61,6.13],['arXiv',42.44,-76.5],['CORDIS',50.84,4.37],['data.europa',49.61,6.13],['dati.gov',41.9,12.5],['GitHub',37.77,-122.42]];
+function setPings(){PG.clear();const sc=(RDR&&RDR.schede)||[];sc.forEach((x,i)=>{const L=LUOGO.find(l=>x.fonte.startsWith(l[0]))||['',45,10];const j=(parseInt(x.id.slice(0,4),16)%100)/100;
+  const v=GEO(L[1]+(j-.5)*2.2,L[2]+((j*7)%1-.5)*3).multiplyScalar(ER*1.005);const m=new THREE.Mesh(pgGeo,new THREE.MeshBasicMaterial({color:AG[x.agente]?AG[x.agente].col:0x00bfff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.copy(v);m.userData.ph=i*.7;PG.add(m);
+  const bm=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.35,4),m.material);bm.position.copy(v.clone().multiplyScalar(1+.175/ER));bm.lookAt(0,0,0);bm.rotateX(Math.PI/2);PG.add(bm);bm.userData.beam=1})}
 const coreIn=new THREE.Mesh(new THREE.IcosahedronGeometry(.09,0),H(0x00bfff,1.6));core.add(coreIn);
 const LAY=['ambrose','lucien','pascal','cassius','filo','vesper','zephyr'],RAD=3.6,STN={};
 const INI={filo:'attende',lucien:'lavora',cassius:'pausa',ambrose:'lavora',pascal:'pausa',vesper:'attende',zephyr:'dorme'};
+const PGEO=new THREE.PlaneGeometry(.875,1.75,72,144);PGEO.translate(0,.875,0);
+const FV={filo:.12,cassius:.11,ambrose:.075,lucien:.085,vesper:.115,pascal:.1,zephyr:.12};
+const PV=`uniform sampler2D dep;uniform float t,sd;varying vec2 vUv;varying float vY;void main(){vUv=uv;vec3 p=position;float d=texture2D(dep,uv).r;p.z+=d*.26;
+ float up=smoothstep(.45,.8,uv.y);p.y+=up*sin(t*1.6+sd)*.006;p.x+=smoothstep(.78,1.,uv.y)*sin(t*1.3+uv.y*6.+sd)*.007;vY=p.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const PF=`uniform sampler2D map,dep;uniform vec3 c;uniform float t,k,tk;varying vec2 vUv;varying float vY;void main(){vec4 dd=texture2D(dep,vUv);float a=dd.g;if(a<.4)discard;
+ vec3 col=texture2D(map,vUv).rgb;float l=dot(col,vec3(.3,.59,.11));col=mix(col,vec3(l),.12)*1.18;
+ float sc=.9+.1*step(.5,fract(vY*150.-t*1.4));float rim=1.-smoothstep(.4,.95,a);float fl=.97+.03*sin(t*29.+vY*40.);
+ vec3 o=(col*sc+c*(rim*(1.4+tk*1.2)+.05))*k*fl;gl_FragColor=vec4(o,1.);}`;
+function portrait(id){const m=new THREE.ShaderMaterial({uniforms:{map:{value:TL.load('olo/'+id+'-c.jpg',x=>x.colorSpace=THREE.SRGBColorSpace)},dep:{value:TL.load('olo/'+id+'-d.png')},c:{value:new THREE.Color(AG[id].col)},t:U.t,k:{value:1},tk:{value:0},sd:{value:Math.random()*6}},vertexShader:PV,fragmentShader:PF});
+ const pm=new THREE.Mesh(PGEO,m);pm.position.set(0,.03,1.12);return pm}
 function station(id,i){
  const col=AG[id].col,root=new THREE.Group(),an=(i-3)*Math.PI/9;
  root.position.set(RAD*Math.sin(an),0,-RAD*Math.cos(an)+.6);root.rotation.y=-an;S.add(root);
@@ -270,6 +299,7 @@ function station(id,i){
  const FC=document.createElement('canvas');FC.width=FC.height=512;const ft=new THREE.CanvasTexture(FC);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=4;
  const plate=panel(.7,.17,0,2.02,.05,0,root);
  const A={id,root,ring,beam,holo,edge,chair,body,ball,sctx:SC.getContext('2d'),stex:st,FC,fx:FC.getContext('2d'),ftex:ft,J:{},pose:{spX:0,hX:0,hY:0,hZ:0,shL:0,shR:0,elL:0,elR:0,shRz:0,chY:0},phase:{g:null,t:0,next:Math.random()*4},fs:{bl:0,nb:Math.random()*3,lx:0,ly:0,tx:0,ty:0,ns:Math.random(),mo:0},sp:[],chart:Array(40).fill(.5),st:INI[id],plate,pulse:0};
+ chair.visible=false;ring.position.z=beam.position.z=1.12;A.pm=portrait(id);root.add(A.pm);
  STN[id]=A;return A}
 let J={},scr,sctx,stex,accentMat,phase={},chair,body,ball,holo,ring;
 // ---- volti anime ----
@@ -558,8 +588,8 @@ let az=0,el=.38,drag=null;const camP=new THREE.Vector3(0,4,9),camT=new THREE.Vec
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el,m:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));az=drag.az-dx*.008;el=Math.max(.02,Math.min(.85,drag.el+dy*.005))});
 const rc=new THREE.Raycaster(),pv=new THREE.Vector2();
-cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const r=cv.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pv,C);if(rc.intersectObject(glHit)[0]){openRadar(true);drag=null;return}const hit=rc.intersectObjects(AGS.map(A=>A.chair),true)[0];
- if(hit){let o=hit.object;while(o&&!AGS.some(A=>A.chair===o))o=o.parent;const A=AGS.find(A=>A.chair===o);if(A){if(A.id===focus&&mode==='agente')lookAtCam=3;else pick(A.id)}}}drag=null});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const r=cv.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pv,C);if(rc.intersectObject(eMesh)[0]){openRadar(true);drag=null;return}const hit=rc.intersectObjects(AGS.map(A=>A.pm),false)[0];
+ if(hit){const A=AGS.find(A=>A.pm===hit.object);if(A){if(A.id===focus&&mode==='agente')lookAtCam=3;else pick(A.id)}}}drag=null});
 let comp=null,bloom=null,hq=!!FX;
 if(FX){const[{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=FX;comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.5,.55);comp.addPass(bloom);comp.addPass(new OutputPass())}
 $('#q').onclick=e=>{if(!comp)return;hq=!hq;low=-99;e.target.setAttribute('aria-pressed',hq)};
@@ -575,11 +605,11 @@ function loop(now){
  if(giro&&!drag)az+=dt*.15;
  {let gp,gt;const cz=mode==='agente'&&(close||talking);
   if(mode==='sala'){const d=Math.min(14.5,Math.max(9,9*.75/C.aspect));gp=new THREE.Vector3(Math.sin(az)*d*Math.cos(el),.8+Math.sin(el)*d,-.9+Math.cos(az)*d*Math.cos(el));gt=new THREE.Vector3(0,1.1,-1.3)}
-  else{const R0=STN[focus].root;if(cz){const lh=R0.worldToLocal(STN[focus].J.head.getWorldPosition(new THREE.Vector3()));lh.y+=.17;gt=R0.localToWorld(lh.clone());gp=R0.localToWorld(lh.add(new THREE.Vector3(Math.sin(az*.4)*.8,.04,1.05)))}else{gp=R0.localToWorld(new THREE.Vector3(Math.sin(az*.5)*2.2,1.75,2.3));gt=R0.localToWorld(new THREE.Vector3(0,1.25,0))}}
+  else{const R0=STN[focus].root;if(cz){const lh=new THREE.Vector3(0,.03+1.75*(1-FV[focus])-.02,1.3);gt=R0.localToWorld(lh.clone());gp=R0.localToWorld(lh.add(new THREE.Vector3(Math.sin(az*.4)*.35,0,.95)))}else{gp=R0.localToWorld(new THREE.Vector3(Math.sin(az*.5)*1.6,1.25,4.6));gt=R0.localToWorld(new THREE.Vector3(0,1.0,1.1))}}
   const kk=Math.min(1,dt*2.2);camP.lerp(gp,kk);camT.lerp(gt,kk);C.position.copy(camP);C.lookAt(camT);if(cz)C.rotateZ(.07)}
- for(const A of AGS){ctx(A,()=>animate(reduce?T*.3:T,dt));A.ring.material.opacity=.3+Math.sin(T*1.5+A.root.position.x)*.12+A.pulse;A.pulse=Math.max(0,A.pulse-dt*1.2)}
- scrT+=dt;if(scrT>1/20){scrT=0;ctx(STN[focus],()=>{drawScreen(T);drawFace(T,1/20)});rr=(rr+1)%AGS.length;const B=AGS[rr];if(B.id!==focus)ctx(B,()=>{drawScreen(T);drawFace(T,.35)})}
- hop(dt);core.rotation.y+=dt*.25;for(const m of PG.children){const k=(T*.8+m.userData.ph)%2;m.scale.setScalar(1+(k<1?k*1.6:0));m.material.opacity=k<1?1-k*.6:.9}coreIn.scale.setScalar(1+Math.sin(T*2)*.08);
+ for(const A of AGS){ctx(A,()=>animate(reduce?T*.3:T,dt));{const u=A.pm.material.uniforms,sk=A.st==='dorme'?.45:A.st==='pausa'?.75:1;u.k.value+=(sk-u.k.value)*Math.min(1,dt*3);u.tk.value=(A.id===focus&&talking)?.5+.5*Math.sin(T*12):0}A.ring.material.opacity=.3+Math.sin(T*1.5+A.root.position.x)*.12+A.pulse;A.pulse=Math.max(0,A.pulse-dt*1.2)}
+ scrT+=dt;if(scrT>1/20){scrT=0;ctx(STN[focus],()=>{drawScreen(T)});rr=(rr+1)%AGS.length;const B=AGS[rr];if(B.id!==focus)ctx(B,()=>{drawScreen(T)})}
+ hop(dt);EARTH.rotation.y=EA+Math.sin(T*.04)*.55;if(fr===0)eMat.uniforms.sun.value=sunDir();for(const m of PG.children){if(m.userData.beam)continue;const k=(T*.8+m.userData.ph)%2;m.scale.setScalar(1+(k<1?k*1.6:0));m.material.opacity=k<1?1-k*.6:.9}coreIn.scale.setScalar(1+Math.sin(T*2)*.08);
  panT+=dt;if(panT>.25){panT=0;drawPanels(T)}
  dust.rotation.y+=dt*.02;U.t.value=T;orb.forEach((o,i)=>o.rotation.z+=dt*(.03+i*.02)*(i%2?-1:1));
  {const pa=dg.attributes.position.array;for(let i=1;i<pa.length;i+=3){pa[i]+=dt*.06;if(pa[i]>3)pa[i]=0}dg.attributes.position.needsUpdate=true}
