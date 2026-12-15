@@ -13,9 +13,9 @@ Lo stato del gioco (esperienza, missioni, settimane) è privato del Direttore e 
 
 - **Prossima uscita**, con la checklist di pubblicazione: visto di Cassius, slide, caption, etichetta AI, Instagram, Threads. Quando tutti i passaggi sono spuntati la squadra guadagna XP.
 - **Canali**, in tre gruppi:
-  - Pubblica: Instagram, Threads, LinkedIn.
+  - Pubblica: Instagram, Threads, LinkedIn, YouTube.
   - Crea: Muse, Claude, Gemini.
-  - Archivio: GitHub, la PR, Claude Code.
+  - Archivio: GitHub, la PR, Claude Code, Notion.
 
   I link si modificano dall'app. Muse resta vuoto finché il Direttore non inserisce il link che usa.
 - **Prompt pronti** nello stile Nexus, ciascuno con un tasto «copia e apri»:
