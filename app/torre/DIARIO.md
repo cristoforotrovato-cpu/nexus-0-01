@@ -94,3 +94,11 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Limiti: gli ologrammi si guardano bene entro circa 25° di lato; le pose sono quelle dei ritratti.
 - Punteggio 34 (+6: il realismo è quello delle illustrazioni ufficiali).
 - Prossima mossa: palpebre che battono e bocca che si muove (ritagliate dai ritratti), il pannello centrale spostato per non coprire la Terra, la Terra anche nel Quartier generale.
+
+## v10 — 15/12/2026 — i monitor degli agenti
+- Proposta del Direttore: niente più agenti alle scrivanie, ma schermi ai lati con i volti. La Terra resta al centro.
+- Sette monitor olografici in due colonne inclinate verso il centro (a sinistra Filo, Lucien, Pascal, Zephyr; a destra Cassius, Ambrose, Vesper). Ognuno mostra il volto dal ritratto ufficiale in rilievo (parallasse secondo la posizione della camera), respiro e righe di scansione; sotto, nome, ruolo, stato a pastiglia, attività in corso e numero di schede nel Radar.
+- Dinamici: barra di scansione se lavora, bordo che pulsa se aspetta te, volto spento e «z z z» se dorme, equalizzatore se parla; selezionato si illumina. Le linee dei passaggi di lavoro ora collegano i monitor.
+- Interattivi: toccare un monitor lo apre (vista Agente), Volto ingrandisce sul viso, toccare di nuovo apre la scheda con il ritratto intero.
+- L'inquadratura della sala si adatta alla larghezza dello schermo, così in verticale si vedono tutti e sette.
+- Punteggio 37 (+3: più leggibile e più utile da telefono).
