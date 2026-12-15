@@ -111,3 +111,11 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Una capsula in alto sostituisce i tre pulsanti: nome, timer, «Volto» per ingrandire, tasto rosso per chiudere. Alla chiusura lo schermo si dissolve e la camera torna sull'orbita.
 - Piano B preparato: guida `VROID.md` per costruire i modelli 3D con VRoid Studio (gratuito); il caricatore VRM entra con il primo file.
 - Punteggio 40 (+3: più scenico e più semplice da usare).
+
+## v12 — 15/12/2026 — realismo «cinematografico NASA»
+- Scelte del Direttore: realismo su agenti, Terra e spazio, schermo olografico; agenti con ritratti animati ora e modelli VRoid poi; stile cinematografico NASA; peso in equilibrio.
+- Terra: luce del Sole reale con il terminatore, riflesso del Sole sugli oceani, nuvole che scorrono e fanno ombra, rilievo delle montagne, luci delle città calde sul lato notte, atmosfera sottile che si arrossa al tramonto. La Terra si orienta perché il Sole arrivi sempre di lato (giorno e notte visibili insieme). Texture da three-globe (licenza MIT): `terra/nuvole.jpg`, `terra/mare-rilievo.jpg`.
+- Spazio: via lattea con polveri scure al posto della nebulosa viola; stelle dai colori naturali; via l'anello olografico intorno alla Terra.
+- Schermo: fascio di luce volumetrico dal proiettore sotto lo schermo, polvere luminosa, leggero sfarfallio; lo zoom «Volto» ora punta sul viso reale di ciascuno (prima Lucien mostrava solo i capelli).
+- Provato e scartato: palpebre e bocca dipinte sopra i ritratti. Sulle illustrazioni sembravano macchie, contrarie allo stile scelto. Restano i micro-movimenti della testa. Le palpebre e la bocca vere arriveranno con i modelli VRoid o con varianti dei ritratti (occhi chiusi, bocca aperta).
+- Punteggio 43 (+3).
