@@ -17,6 +17,7 @@ _Tenuto da Ambrose, l'Archivista. Ogni ciclo di ricerca chiuso entra qui, con il
 
 | Data | Domanda | Lente | Dominio | Verdetto | Cartella | Parole chiave |
 |---|---|---|---|---|---|---|
+| 2026-12-15 | LAMPO «Watchtower»: quali segnali offrono i monitor di agenti Claude Code (CO, PX, AF, AT) per Nexus. Esito: segnali raccolti, nessun verdetto (tema di prodotto, non editoriale) | non assegnata (non indicata nel mandato) | tecnologia, prodotto | nessun verdetto (segnali raccolti) | `ricerche/cicli/2026-12-15-lampo-watchtower/` | hook, monitor agenti, WebSocket, SSE, JSONL, pixel art, licenze |
 
 ## Bilanciamento (aggiornato da Ambrose a ogni ciclo)
 
