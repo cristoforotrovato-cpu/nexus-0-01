@@ -20,7 +20,7 @@ f = lambda x: "n.d." if x is None else f"{x:.2f}"
 
 print("\n=== SOGLIE (fissate prima di leggere i risultati) ===")
 S = 2.0
-print(f"S1 Il CSV non riporta errore campionario (OBS_FLAG vuoto): nessun test di significativita'.")
+print(f"S1 Il CSV non riporta errore campionario (OBS_FLAG vuoto): nessun test di significativita'. (L'Istat pubblica intervalli di confidenza: 2025 [15,5; 17,3]; 2026 [28,2; 30,8], verificati da Cassius, non nel CSV.)")
 print(f"S2 Soglia convenzionale (ipotesi dichiarata, non margine d'errore della fonte): |variazione| >= {S} punti => 'cresce'/'scende'; sotto => 'stabile'.")
 print(f"S3 Divario Italia-UE27 'diverso da zero' solo se |differenza| >= {S} punti; 'si chiude/si allarga' se il divario varia di >= {S} punti.")
 print("S4 Confronto tra anni consecutivi solo se esiste la rilevazione di entrambi (2022 assente) e solo a definizione costante; altrimenti etichetta NON OMOGENEO.")
@@ -79,10 +79,14 @@ print("    Non e' una stima del valore Eurostat per >=20: nessuna ricomposizione
 print("6b) Invind 27% (2025) -> 32% (inizio 2026): stessa fonte, stesso perimetro dichiarato; "
       f"+5 punti (dati del QEF, non ricalcolabili da CSV); soglia S2: {lab(5)}; definizione costante NON verificata.")
 d, q = var(IT, 2024, 2025)
-print(f"6c) Italia GE10 2024->2025: {d:+.2f} punti, rapporto {q:.3f}. ETICHETTA: POSSIBILMENTE NON OMOGENEO.")
-print("    Istat 2024 cita 'sette' tecnologie, Eurostat 2025 ne elenca 'otto': possibile estensione, NON verificata (serve il questionario).")
-print("    Se la definizione e' cambiata, la variazione mescola crescita reale e definizione piu' larga; la quota non e' scomponibile coi dati qui presenti.")
+print(f"6c) Italia GE10 2024->2025: {d:+.2f} punti, rapporto {q:.3f}. ETICHETTA: NON OMOGENEO (confermato).")
+print("    Fonti: Istat Statreport ICT 2025 (glossario, Figura 1): aggiunta una tecnologia (IA generativa di immagini, video, audio);")
+print("    8 tecnologie: Istat 2026 (nota vii) e news Eurostat 11/12/2025; 7 nel 2024: edizione Istat 2024. Nessuna stima 2025 a definizione 2024.")
+print("    Nessuna nota formale di rottura di serie in Istat; nel CSV OBS_FLAG vuoto (nessun flag 'b'). Assenza di flag NON significa serie omogenea.")
+print("    La variazione mescola crescita reale e definizione piu' larga: la quota non e' scomponibile coi dati qui presenti.")
 d2, q2 = var(UE, 2024, 2025)
-print(f"    Stesso scarto UE27: {d2:+.2f} punti, rapporto {q2:.3f}: se l'ampliamento riguarda l'indagine UE, tocca entrambe le serie (ipotesi, non verificata).")
+print(f"    Stesso scarto UE27: {d2:+.2f} punti, rapporto {q2:.3f}: NON OMOGENEO (confermato). Dichiarazione Eurostat (news 11/12/2025):")
+print("    la categoria 'generating pictures, videos, sound/audio' e' nuova nel questionario 2025 e non ha dati 2024. Misura; resta non-so la sua entita'.")
 print("    2021 e 2023: definizione non verificata; il calo italiano 2021->2023 puo' essere effetto di domanda/questionario (ipotesi).")
+print("    Il 2026 (Istat, 15/12/2026) NON e' nel CSV Eurostat: nessuna differenza 2026-2025 calcolata qui.")
 print("6d) UE27 GE10 2025: dataset 19.95 vs news Eurostat 20,0: arrotondamento; Italia-UE 'quattro punti' (QEF) = 19.95-16.40 =", f"{19.95-16.40:.2f}", "arrotondato.")
