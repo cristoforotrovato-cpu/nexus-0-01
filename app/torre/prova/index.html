@@ -45,9 +45,10 @@ textarea{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--pan
 <div class="row" id="sts" role="group" aria-label="Stato"></div>
 <div id="log" aria-live="polite"></div>
 <form id="f"><textarea id="t" rows="1" placeholder="Scrivi all'agente…" aria-label="Messaggio"></textarea><button id="mic" type="button" hidden aria-pressed="false">Detta</button><button type="submit">Invia</button></form>
-<div class="row"><button id="voce" type="button" aria-pressed="true">Voce attiva</button><button id="giro" type="button" aria-pressed="false">Ruota la vista</button></div>
+<div class="row"><button id="voce" type="button" aria-pressed="true">Voce attiva</button><button id="giro" type="button" aria-pressed="false">Ruota la vista</button><button id="q" type="button">Qualità: alta</button></div>
 <p class="note">Agenti AI: le risposte le genera Claude nel ruolo dell'agente, con il tuo piano. In chat consigliano, non avviano cicli e non pubblicano. Su iPhone, per parlare usa il microfono della tastiera. Trascina sulla scena per girare attorno all'avatar, tocca l'avatar perché ti guardi.</p>
 </main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <script type="module">
 {
 const $=s=>document.querySelector(s);
@@ -115,24 +116,37 @@ $('#t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preven
 
 // ---- 3D ----
 let build=null,lookAtCam=0;
-const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js').catch(()=>null);
+const THREE=await import('three').catch(()=>null);
+const FX=THREE?await Promise.all(['postprocessing/EffectComposer.js','postprocessing/RenderPass.js','postprocessing/UnrealBloomPass.js','postprocessing/OutputPass.js'].map(f=>import('three/addons/'+f))).catch(()=>null):null;
 if(!THREE){$('#load').textContent='Il motore 3D non si è caricato.';}
 else{
 $('#load').remove();
 const cv=$('#cv');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
-const S=new THREE.Scene();S.fog=new THREE.Fog(0x04080d,7,16);
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+// toon: tre fasce di luce nette
+const gm=new THREE.DataTexture(new Uint8Array([70,70,70,255,150,150,150,255,255,255,255,255]),3,1);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+const OUT=new THREE.MeshBasicMaterial({color:0x010306,side:THREE.BackSide});
+const ol=(m,w=.035)=>{const o=new THREE.Mesh(m.geometry,OUT);o.scale.setScalar(1+w/Math.max(.05,m.geometry.boundingSphere?m.geometry.boundingSphere.radius:(m.geometry.computeBoundingSphere(),m.geometry.boundingSphere.radius)));m.add(o);return m};
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x061420,6,15);
+{const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#020509');gr.addColorStop(.55,'#08243a');gr.addColorStop(.75,'#0d3550');gr.addColorStop(1,'#03070c');g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;S.background=t}
+// polvere di luce
+const DN=160,dp=new Float32Array(DN*3);for(let i=0;i<DN;i++){dp[i*3]=(Math.random()-.5)*6;dp[i*3+1]=Math.random()*3;dp[i*3+2]=(Math.random()-.5)*6}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0x8fdcff,size:.018,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(dust);
+// skyline lontana dietro le vetrate
+const sky=new THREE.Group();S.add(sky);for(let i=0;i<34;i++){const h=.4+Math.random()*2.2,w=.25+Math.random()*.5;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.3),new THREE.MeshBasicMaterial({color:0x061a2a}));const a=-1.3+i*.08+Math.random()*.03;b.position.set(Math.sin(a)*9,h/2,-Math.cos(a)*9);b.lookAt(0,h/2,0);sky.add(b);if(Math.random()<.6){const l=new THREE.Mesh(new THREE.PlaneGeometry(w*.7,.03),new THREE.MeshBasicMaterial({color:Math.random()<.7?0x00bfff:0xffd23f}));l.position.set(0,h*(.3+Math.random()*.6)-h/2,.16);b.add(l)}}
 const C=new THREE.PerspectiveCamera(38,1,.1,50);
-S.add(new THREE.HemisphereLight(0x5fb8ff,0x05080c,.9));
-const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,5,4);S.add(key);
+S.add(new THREE.HemisphereLight(0x5fb8ff,0x05080c,.7));
+const key=new THREE.DirectionalLight(0xfff4e8,2.2);key.position.set(3,5,4);S.add(key);
+const rim=new THREE.DirectionalLight(0x00bfff,3.2);rim.position.set(-2,2.5,-4);S.add(rim);
 const glow=new THREE.PointLight(0x00bfff,6,4);glow.position.set(0,1.35,.55);S.add(glow);
 // stanza
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.35},o));
+const M=(c,o={})=>{delete o.roughness;delete o.metalness;return new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o))};
 const floor=new THREE.Mesh(new THREE.CircleGeometry(6,48),M(0x08121c,{roughness:.9}));floor.rotation.x=-Math.PI/2;S.add(floor);
 const ringG=new THREE.RingGeometry(1.15,1.18,64);const ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.y=.005;S.add(ring);
 const desk=new THREE.Group();S.add(desk);
-const top=new THREE.Mesh(new THREE.BoxGeometry(1.6,.05,.7),M(0x0e2232,{metalness:.6}));top.position.set(0,.78,.62);desk.add(top);
+const top=new THREE.Mesh(new THREE.BoxGeometry(1.6,.05,.7),M(0x0e2232,{metalness:.6}));top.position.set(0,.78,.62);desk.add(ol(top,.012));
 const edge=new THREE.Mesh(new THREE.BoxGeometry(1.6,.012,.012),new THREE.MeshBasicMaterial({color:0x00bfff}));edge.position.set(0,.81,.97);desk.add(edge);
 for(const x of[-.72,.72]){const l=new THREE.Mesh(new THREE.BoxGeometry(.05,.78,.6),M(0x0a1824));l.position.set(x,.39,.62);desk.add(l)}
 const holo=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.18,side:THREE.DoubleSide}));holo.position.set(.45,1.05,.75);holo.rotation.y=-.5;desk.add(holo);
@@ -140,25 +154,25 @@ const holo=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshBasicMate
 const chair=new THREE.Group();S.add(chair);
 const seat=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,24),M(0x0b1a26));seat.position.y=.5;chair.add(seat);
 const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,8),M(0x111f2b));pole.position.y=.25;chair.add(pole);
-const back=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.05),M(0x0b1a26));back.position.set(0,.85,-.3);chair.add(back);
+const back=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.05),M(0x0b1a26));back.position.set(0,.85,-.3);chair.add(ol(back,.012));
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshBasicMaterial({color:0xffd23f}));ball.visible=false;S.add(ball);
 // avatar
 const body=new THREE.Group();chair.add(body);
 let J={},scr,sctx,stex,accentMat,phase={};
 const SC=document.createElement('canvas');SC.width=256;SC.height=192;sctx=SC.getContext('2d');
 stex=new THREE.CanvasTexture(SC);stex.colorSpace=THREE.SRGBColorSpace;
-function limb(len,r,mat){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat);m.position.y=-len/2;g.add(m);return g}
+function limb(len,r,mat){const g=new THREE.Group();const m=ol(new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat),.008);m.position.y=-len/2;g.add(m);return g}
 build=()=>{
  body.clear();const a=AG[cur];
- const shell=M(0x16242f,{metalness:.7,roughness:.35});accentMat=new THREE.MeshBasicMaterial({color:a.col});
+ const shell=M(0x1f3446);accentMat=new THREE.MeshBasicMaterial({color:a.col});
  const hips=new THREE.Group();hips.position.y=.58;body.add(hips);
  const spine=new THREE.Group();hips.add(spine);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.28,4,14),shell);torso.position.y=.27;torso.scale.set(1.15,1,.8);spine.add(torso);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.28,4,14),shell);torso.position.y=.27;torso.scale.set(1.15,1,.8);spine.add(ol(torso,.012));
  const stripe=new THREE.Mesh(new THREE.BoxGeometry(.04,.22,.01),accentMat);stripe.position.set(0,.3,.14);spine.add(stripe);
  const neck=new THREE.Group();neck.position.y=.58;spine.add(neck);
  const nk=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.08,10),shell);nk.position.y=.02;neck.add(nk);
  const head=new THREE.Group();head.position.y=.06;neck.add(head);
- const box=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,.16),M(0x0c151d,{metalness:.8,roughness:.25}));box.position.y=.17;head.add(box);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,.16),M(0x101c27));box.position.y=.17;head.add(ol(box,.012));
  scr=new THREE.Mesh(new THREE.PlaneGeometry(.37,.27),new THREE.MeshBasicMaterial({map:stex}));scr.position.set(0,.17,.081);head.add(scr);
  const ant=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),accentMat);ant.position.set(.17,.35,0);head.add(ant);
  const arm=s=>{const sh=limb(.2,.045,shell);sh.position.set(s*.25,.46,0);spine.add(sh);const el=limb(.18,.04,shell);el.position.y=-.24;sh.add(el);const h=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),accentMat);h.position.y=-.24;el.add(h);return[sh,el,h]};
@@ -239,10 +253,13 @@ let az=.35,el=.18,dist=3.2,drag=null;
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el,m:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));az=drag.az-dx*.008;el=Math.max(-.05,Math.min(.7,drag.el+dy*.005))});
 cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6)lookAtCam=3;drag=null});
-function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?50:38;C.updateProjectionMatrix()}
+let comp=null,bloom=null,hq=!!FX;
+if(FX){const[{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=FX;comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.5,.55);comp.addPass(bloom);comp.addPass(new OutputPass())}
+$('#q').onclick=e=>{if(!comp)return;hq=!hq;low=-99;e.target.textContent='Qualità: '+(hq?'alta':'ridotta')};
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);if(comp){comp.setPixelRatio(Math.min(devicePixelRatio,2));comp.setSize(w,h)}C.aspect=w/h;C.fov=w<h?50:38;C.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv);size();
 // ---- ciclo a 30 fps ----
-let last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0;
+let low=0,last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){
  requestAnimationFrame(loop);
@@ -253,9 +270,10 @@ function loop(now){
  animate(reduce?T*.3:T,dt);
  scrT+=dt;if(scrT>1/15){scrT=0;drawScreen(T)}
  ring.material.opacity=.35+Math.sin(T*1.5)*.15;
- R.render(S,C);
+ dust.rotation.y+=dt*.02;
+ (hq&&comp)?comp.render(dt):R.render(S,C);
  ms=ms*.9+(performance.now()-t0)*.1;fr++;fpsT+=dt;
- if(fpsT>=1){$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms · risposte ${n}`;fr=0;fpsT=0}
+ if(fpsT>=1){const f=fr/fpsT;if(hq&&f<24){low++;if(low>2){hq=false;$('#q').textContent='Qualità: ridotta'}}else low=0;$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms · risposte ${n}`;fr=0;fpsT=0}
 }
 requestAnimationFrame(loop);
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
