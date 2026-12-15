@@ -15,4 +15,4 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Cielo a gradiente, skyline lontana con finestre accese, polvere di luce.
 - Punteggio: forma 2 · luce 3 · materiali 3 · movimento 3 · carattere 3 · prestazioni 4.
 - Fps: il simulatore senza GPU scende a 16–25 fps con il bloom e passa da solo alla qualità ridotta. Sull'iPhone vero va misurato.
-- Prossima mossa: S1, rifinire le proporzioni del corpo (spalle, bacino, mani a tre dita) e la cornice della testa-monitor; poi S3, easing e anticipazione nei gesti.
+- Prossima mossa: dopo la decisione del Direttore (15/12, PERSONAGGI.md), portare l'avatar alle proporzioni anime (7 teste, gambe lunghe, spalle nette) e trasformare la testa-monitor in visore-schermo; poi giacche e mantelle a pannelli e inserti argento.
