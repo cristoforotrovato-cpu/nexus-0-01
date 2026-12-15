@@ -61,3 +61,10 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - In verticale la sala si allontana da sola per mostrare tutti e sette.
 - Punteggio: forma 3 · luce 4 · materiali 4 · movimento 4 · carattere 4 · prestazioni 4, totale 23 su 30.
 - Prossima mossa: tappa 4, rifinitura dei personaggi (capelli a nastro curvo al posto dei coni, mani, abiti a pannelli), sfruttando il margine di calcolo misurato.
+
+## v6 — 15/12/2026 — l'osservatorio
+- Scopo dichiarato dal Direttore: la Watchtower è la sala da cui gli agenti fanno la ronda sui canali ufficiali (DIREZIONE.md, «Lo scopo»).
+- Script `strumenti/ronda/ronda.py` (senza AI) su 11 fonti; prima ronda: 58 novità lette, 15 schede in `torre/radar`.
+- Nell'app: il nucleo diventa un globo olografico con un punto pulsante per scheda, nel colore dell'agente; il tasto globo o un tocco sul globo apre il foglio Radar (filtri, «Apri la fonte», «Approfondisci»).
+- Ronda programmata ogni lunedì alle 7:23 (trig_01UfgjKZQci4F9tJqq4CYx2S).
+- Punteggio 24 (+1: l'app ora serve al lavoro, non solo a guardare).

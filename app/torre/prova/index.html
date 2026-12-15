@@ -60,13 +60,34 @@ body.menu #menu{transform:none;opacity:1;pointer-events:auto}
 #sts button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
 #perf{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
 .note{padding:8px 16px 6px;font-size:12px;color:var(--mut)}
+#hb{display:flex;gap:8px}
+#rbtn{position:relative}#rbtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty{display:none}
+#radar{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
+body.radar #radar{transform:none}
+#radar .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
+#radar h2{margin:0;font:700 26px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
+#rdone{border:0;background:none;color:#0a84ff;font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
+#rsub{padding:2px 16px 10px;color:var(--mut);font-size:13px}
+#rseg{display:flex;margin:0 12px 10px;padding:3px;border-radius:10px;background:rgba(255,255,255,.08);gap:2px}
+#rseg button{flex:1;border:0;background:transparent;border-radius:8px;min-height:32px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+#rseg button[aria-pressed=true]{background:rgba(255,255,255,.18);color:#fff}
+#rlist{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:10px;align-content:start}
+.card{background:rgba(255,255,255,.07);border-radius:16px;padding:12px 14px}
+.card .mt{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.card .mt i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 6px currentColor;background:currentColor;flex:none}
+.card h3{margin:6px 0 4px;font-size:16px;font-weight:600;line-height:1.3}
+.card p{margin:0;font-size:14px;color:#c9dbe8}
+.card .ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.card a,.card button{min-height:36px;border-radius:10px;padding:0 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;border:0;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;cursor:pointer}
+.card button[aria-pressed=true]{background:#30d158;color:#04140a}
+.vuoto{color:var(--mut);text-align:center;padding:30px 10px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="stage"><canvas id="cv" aria-label="Sala comune 3D con i sette agenti"></canvas><div id="load">Carico la sala…</div></div>
 <header><div><h1>Watchtower</h1><div id="tag">Sala comune</div></div>
-<button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header>
+<div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
 <div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
 <div id="menu" class="glass" role="menu">
 <div class="cap">Stato dell'agente (anteprima)</div><div id="sts" role="group" aria-label="Stato"></div>
@@ -76,6 +97,10 @@ body.menu #menu{transform:none;opacity:1;pointer-events:auto}
 <div class="it">Prestazioni<span id="perf">—</span></div>
 <p class="note">Agenti AI: rispondono con il tuo piano Claude. Consigliano, non avviano cicli e non pubblicano. Su iPhone, per dettare usa il microfono della tastiera.</p>
 </div>
+<section id="radar" class="glass" aria-label="Radar" aria-hidden="true"><div class="hd"><h2>Radar</h2><button id="rdone" type="button">Fine</button></div>
+<div id="rsub">Nessuna ronda ancora.</div>
+<div id="rseg" role="group" aria-label="Filtra"><button data-c="" aria-pressed="true">Tutto</button><button data-c="notizia" aria-pressed="false">Notizie</button><button data-c="ricerca" aria-pressed="false">Ricerche</button><button data-c="strumento" aria-pressed="false">Strumenti</button></div>
+<div id="rlist"></div></section>
 <div id="dock"><div id="ags" class="glass" role="group" aria-label="Agenti"></div></div>
 <div id="sheet" class="glass"><button id="grab" type="button" aria-label="Mostra la conversazione"></button>
 <div id="log" aria-live="polite"></div>
@@ -116,7 +141,7 @@ $('#t').addEventListener('focus',()=>{if((hist[cur]||[]).length)openSheet(true)}
 $('#t').addEventListener('input',e=>{$('#send').disabled=!e.target.value.trim();e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
 $('#more').onclick=e=>{e.stopPropagation();const o=!D.classList.contains('menu');D.classList.toggle('menu',o);$('#more').setAttribute('aria-expanded',o)};
 document.addEventListener('pointerdown',e=>{if(D.classList.contains('menu')&&!e.target.closest('#menu,#more')){D.classList.remove('menu');$('#more').setAttribute('aria-expanded',false)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false);D.classList.remove('radar')}});
 $('#ags').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x===b);pick?pick(cur):0;renderLog();tag()};
 $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato=b.dataset.s;setSt&&setSt(stato);for(const x of $('#sts').children)x.setAttribute('aria-pressed',x===b);tag()};
 let voce=true,giro=false;
@@ -202,8 +227,12 @@ const PAN=[];
 function panel(w,h,x,y,z,ry,par=S){const cv2=document.createElement('canvas');cv2.width=512;cv2.height=Math.round(512*h/w);const tx=new THREE.CanvasTexture(cv2);tx.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;par.add(m);const o={m,cv:cv2,g:cv2.getContext('2d'),tx,y};PAN.push(o);return o}
 const banner=panel(2.4,.44,0,3.25,-2.2,0);
 // nucleo centrale
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),new THREE.MeshBasicMaterial({color:0x00bfff,wireframe:true,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));core.position.set(0,1.3,-.6);S.add(core);
-const coreIn=new THREE.Mesh(new THREE.IcosahedronGeometry(.15,0),H(0x00bfff,1.6));core.add(coreIn);
+const core=new THREE.Group();core.position.set(0,1.35,-.6);S.add(core);
+const GLB=.42;{const m=new THREE.LineBasicMaterial({color:0x00bfff,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false});for(let k=-2;k<=2;k++){const y=k/3*GLB,r=Math.sqrt(GLB*GLB-y*y),g=new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0,0,r,r).getPoints(48));const l=new THREE.LineLoop(g,m);l.rotation.x=Math.PI/2;l.position.y=y;core.add(l)}for(let k=0;k<6;k++){const g=new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0,0,GLB,GLB).getPoints(48));const l=new THREE.LineLoop(g,m);l.rotation.y=k*Math.PI/6;core.add(l)}}
+const glHit=new THREE.Mesh(new THREE.SphereGeometry(GLB*1.25,12,8),new THREE.MeshBasicMaterial({visible:false}));core.add(glHit);
+const PG=new THREE.Group();core.add(PG);const pgGeo=new THREE.SphereGeometry(.028,8,6);
+function setPings(){PG.clear();const sc=(RDR&&RDR.schede)||[];sc.forEach((x,i)=>{const h=parseInt(x.id.slice(0,6),16)||i*977,la=Math.asin(((h%1000)/1000)*1.6-.8),lo=(h>>10)%628/100;const v=new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)).multiplyScalar(GLB);const m=new THREE.Mesh(pgGeo,new THREE.MeshBasicMaterial({color:AG[x.agente]?AG[x.agente].col:0x00bfff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.copy(v);m.userData.ph=i*.7;PG.add(m)})}
+const coreIn=new THREE.Mesh(new THREE.IcosahedronGeometry(.09,0),H(0x00bfff,1.6));core.add(coreIn);
 const LAY=['ambrose','lucien','pascal','cassius','filo','vesper','zephyr'],RAD=3.6,STN={};
 const INI={filo:'attende',lucien:'lavora',cassius:'pausa',ambrose:'lavora',pascal:'pausa',vesper:'attende',zephyr:'dorme'};
 function station(id,i){
@@ -437,7 +466,24 @@ function applyTorre(T){if(!T||typeof T!=='object')return;
  if(Array.isArray(T.eventi)&&T.eventi.length){EV.length=0;T.eventi.slice(-6).forEach(e=>EV.push(`${e.t||''}  ${String(e.chi||'').toUpperCase()}  ${e.testo||''}`));
   const ch=T.eventi.map(e=>e.chi).filter(c=>STN[c]);const nq=[];for(let i=1;i<ch.length;i++)if(ch[i]!==ch[i-1])nq.push([ch[i-1],ch[i]]);if(nq.length){SEQ.length=0;nq.slice(-8).forEach(x=>SEQ.push(x))}}
  const c={lavora:0,attende:0};AGS.forEach(A=>{if(A.st in c)c[A.st]++});SUM=`${c.lavora} al lavoro · ${c.attende} ${c.attende===1?'aspetta':'aspettano'} te`+(T.aggiornato?` · ${T.aggiornato}`:'');stato=STN[focus].st;tag()}
-loadTorre();setInterval(()=>{if(!document.hidden)loadTorre()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTorre()});
+// ---- radar: le novità della ronda sui canali ufficiali ----
+let RDR=null,rflt='',RICH=new Set();const AGC=k=>'#'+AG[k].col.toString(16).padStart(6,'0');
+const openRadar=o=>{D.classList.toggle('radar',o);$('#radar').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu');openSheet(false)}};
+$('#rbtn').onclick=()=>openRadar(true);$('#rdone').onclick=()=>openRadar(false);
+$('#rseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;rflt=b.dataset.c;for(const x of $('#rseg').children)x.setAttribute('aria-pressed',x===b);renderRadar()};
+function renderRadar(){const L=$('#rlist');L.textContent='';const sc=(RDR&&RDR.schede)||[];$('#rbtn b').textContent=sc.length?String(sc.length):'';
+ if(RDR)$('#rsub').textContent=`Ronda del ${RDR.giro} · ${RDR.fonti} fonti ufficiali · ${RDR.letti} novità lette · ${sc.length} scelte`;
+ const v=sc.filter(x=>!rflt||x.canale===rflt);if(!v.length){const d=document.createElement('div');d.className='vuoto';d.textContent=RDR?'Niente in questa sezione.':'La prima ronda non è ancora arrivata.';L.append(d);return}
+ for(const x of v){const c=document.createElement('article');c.className='card';const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';mt.append(i,`${AG[x.agente]?AG[x.agente].n:''} · ${x.fonte} · ${String(x.data).split('-').reverse().join('/')}`);
+  const h=document.createElement('h3');h.textContent=x.titolo;const pp=document.createElement('p');pp.textContent=x.perche;const ac=document.createElement('div');ac.className='ac';
+  if(/^https:\/\//.test(x.link)){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Apri la fonte ↗';ac.append(a)}
+  const b=document.createElement('button');b.type='button';const on=RICH.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'In coda ✓':'Approfondisci';
+  b.onclick=async()=>{if(RICH.has(x.id))return;const db=await use('db');if(!db){b.textContent='Serve l’accesso';return}try{await db.doc('richieste/'+x.id).set({titolo:x.titolo,link:x.link,fonte:x.fonte,agente:x.agente,quando:new Date().toISOString(),stato:'da fare'});RICH.add(x.id);b.setAttribute('aria-pressed',true);b.textContent='In coda ✓'}catch(e){b.textContent='Riprova'}};
+  ac.append(b);c.append(mt,h,pp,ac);L.append(c)}}
+async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings()}}catch(e){}}
+renderRadar();
+const LOADALL=()=>{loadTorre();loadRadar()};
+LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
 const SEQ=[['lucien','pascal'],['pascal','filo'],['filo','cassius'],['cassius','filo'],['filo','ambrose'],['ambrose','vesper'],['vesper','zephyr'],['zephyr','filo']];let si=0,pk=null,pkT=1.5;
 const pkM=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));pkM.visible=false;S.add(pkM);
@@ -456,7 +502,7 @@ let az=0,el=.38,drag=null;const camP=new THREE.Vector3(0,4,9),camT=new THREE.Vec
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el,m:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));az=drag.az-dx*.008;el=Math.max(.02,Math.min(.85,drag.el+dy*.005))});
 const rc=new THREE.Raycaster(),pv=new THREE.Vector2();
-cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const r=cv.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pv,C);const hit=rc.intersectObjects(AGS.map(A=>A.chair),true)[0];
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const r=cv.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pv,C);if(rc.intersectObject(glHit)[0]){openRadar(true);drag=null;return}const hit=rc.intersectObjects(AGS.map(A=>A.chair),true)[0];
  if(hit){let o=hit.object;while(o&&!AGS.some(A=>A.chair===o))o=o.parent;const A=AGS.find(A=>A.chair===o);if(A){if(A.id===focus&&mode==='agente')lookAtCam=3;else pick(A.id)}}}drag=null});
 let comp=null,bloom=null,hq=!!FX;
 if(FX){const[{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=FX;comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.5,.55);comp.addPass(bloom);comp.addPass(new OutputPass())}
@@ -477,7 +523,7 @@ function loop(now){
   const kk=Math.min(1,dt*2.2);camP.lerp(gp,kk);camT.lerp(gt,kk);C.position.copy(camP);C.lookAt(camT);if(cz)C.rotateZ(.07)}
  for(const A of AGS){ctx(A,()=>animate(reduce?T*.3:T,dt));A.ring.material.opacity=.3+Math.sin(T*1.5+A.root.position.x)*.12+A.pulse;A.pulse=Math.max(0,A.pulse-dt*1.2)}
  scrT+=dt;if(scrT>1/20){scrT=0;ctx(STN[focus],()=>{drawScreen(T);drawFace(T,1/20)});rr=(rr+1)%AGS.length;const B=AGS[rr];if(B.id!==focus)ctx(B,()=>{drawScreen(T);drawFace(T,.35)})}
- hop(dt);core.rotation.y+=dt*.4;core.rotation.x+=dt*.17;coreIn.scale.setScalar(1+Math.sin(T*2)*.08);
+ hop(dt);core.rotation.y+=dt*.25;for(const m of PG.children){const k=(T*.8+m.userData.ph)%2;m.scale.setScalar(1+(k<1?k*1.6:0));m.material.opacity=k<1?1-k*.6:.9}coreIn.scale.setScalar(1+Math.sin(T*2)*.08);
  panT+=dt;if(panT>.25){panT=0;drawPanels(T)}
  dust.rotation.y+=dt*.02;U.t.value=T;orb.forEach((o,i)=>o.rotation.z+=dt*(.03+i*.02)*(i%2?-1:1));
  {const pa=dg.attributes.position.array;for(let i=1;i<pa.length;i+=3){pa[i]+=dt*.06;if(pa[i]>3)pa[i]=0}dg.attributes.position.needsUpdate=true}

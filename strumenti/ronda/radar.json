@@ -1,0 +1,540 @@
+{
+ "giro": "2026-12-15T21:41+00:00",
+ "esiti": {
+  "Commissione UE · Strategia digitale": 8,
+  "EUR-Lex · Nuova legislazione UE": 2,
+  "Garante privacy": 8,
+  "AgID": 8,
+  "Istat": 8,
+  "Eurostat · Notizie": 8,
+  "arXiv · Computer e societa": 8,
+  "CORDIS · Risultati ricerca UE": 0,
+  "data.europa.eu · Nuovi dataset": 0,
+  "dati.gov.it · Nuovi dataset": 0,
+  "GitHub · Strumenti open source": 8
+ },
+ "nuovi": [
+  {
+   "id": "018e26780b6e",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+   "data": "2026-12-08"
+  },
+  {
+   "id": "a49156969e62",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Call for evidence on the Digital Services Act evaluation",
+   "link": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation",
+   "data": "2026-12-04"
+  },
+  {
+   "id": "053524ef6bc6",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "EU ban on AI ‘nudification' apps starts to apply",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+   "data": "2026-12-02"
+  },
+  {
+   "id": "d8f58644d832",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material",
+   "link": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+   "data": "2026-12-02"
+  },
+  {
+   "id": "a274e6da5ec6",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Commission accepts Meta’s commitments under the DSA to simplify reporting illegal content and challenging content moderation",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging",
+   "data": "2026-11-30"
+  },
+  {
+   "id": "8c1d1a9d9f74",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Commission proposes Quantum Act and new Sovereign Tech Equity Fund to strengthen Europe's industrial capacity and security",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/commission-proposes-quantum-act-and-new-sovereign-tech-equity-fund-strengthen-europes-industrial",
+   "data": "2026-11-25"
+  },
+  {
+   "id": "8904b4115a66",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "European Digital Infrastructure Consortium launches today to strengthen digital sovereignty in education",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/european-digital-infrastructure-consortium-launches-today-strengthen-digital-sovereignty-education",
+   "data": "2026-11-20"
+  },
+  {
+   "id": "89e6da2aeb9f",
+   "fonte": "Commissione UE · Strategia digitale",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Commission preliminarily finds Temu in breach of the Digital Services Act for failure to tackle the sale of illegal products",
+   "link": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-temu-breach-digital-services-act-failure-tackle-sale-illegal",
+   "data": "2026-11-17"
+  },
+  {
+   "id": "9d7e1f3665fb",
+   "fonte": "EUR-Lex · Nuova legislazione UE",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "CELEX:32026R2748: Council Implementing Regulation (EU) 2026/2748 of 14 December 2026 implementing Regulation (EU) 2019/796 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
+   "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2748",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "bf787bb52e40",
+   "fonte": "EUR-Lex · Nuova legislazione UE",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "CELEX:32026D2747: Council Decision (CFSP) 2026/2747 of 14 December 2026 amending Decision (CFSP) 2019/797 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
+   "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2747",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "96756157d598",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Sanità: sanzionata la Società della Salute Pistoiese",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10332839",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "f7f21eace4eb",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Buone Feste dal Garante Privacy",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10332916",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "b1e4c26f30f0",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Non solo smart toys… a Natale occhio alla privacy",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10329727",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "0b53699b2ee4",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "E-mail dei lavoratori, sanzionata per 27mila euro Selematic Spa",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10329713",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "8127998f4584",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Attenti a smart toys e giocattoli con Intelligenza artificiale",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10332853",
+   "data": "2026-12-13"
+  },
+  {
+   "id": "8604dc8e9d9d",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Digitalizzazione rimpatri e Regolamenti europei Audizione del Garante Privacy Stanzione",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10328519",
+   "data": "2026-12-10"
+  },
+  {
+   "id": "94bbe66eda4e",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "NEWSLETTER del 10 dicembre 2026",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10328484",
+   "data": "2026-12-10"
+  },
+  {
+   "id": "909835302f61",
+   "fonte": "Garante privacy",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Privacy e intelligenza artificiale: quattro nuove risoluzioni della Global Privacy Assembly",
+   "link": "https://www.gpdp.it/garante/doc.jsp?ID=10327068",
+   "data": "2026-12-04"
+  },
+  {
+   "id": "a7f8679ae700",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "AgID partecipa all’Internet Governance Forum 2026 di Nairobi",
+   "link": "https://www.agid.gov.it/it/notizie/agid-partecipa-allinternet-governance-forum-2026-di-nairobi",
+   "data": "2026-12-10"
+  },
+  {
+   "id": "72e0cf5f99b6",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Intelligenza Artificiale e Accessibilità Digitale: il nuovo webinar AgID il 9 dicembre",
+   "link": "https://www.agid.gov.it/it/notizie/intelligenza-artificiale-e-accessibilita-digitale-il-nuovo-webinar-agid-il-9-dicembre",
+   "data": "2026-12-02"
+  },
+  {
+   "id": "7cad0609d443",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Intelligenza artificiale e istruttoria amministrativa: nuovo webinar di AgID Academy il 14 dicembre",
+   "link": "https://www.agid.gov.it/it/notizie/intelligenza-artificiale-e-istruttoria-amministrativa-nuovo-webinar-di-agid-academy-il-14",
+   "data": "2026-11-30"
+  },
+  {
+   "id": "53bf54d2a77d",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "PDND, aggiornato l’allegato 7 delle Linee Guida",
+   "link": "https://www.agid.gov.it/it/notizie/pdnd-aggiornato-lallegato-7-delle-linee-guida",
+   "data": "2026-11-25"
+  },
+  {
+   "id": "65326adf84e3",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "E-Government Survey 2026: Italia in crescita, +7 posizioni nella classifica mondiale",
+   "link": "https://www.agid.gov.it/it/notizie/e-government-survey-2026-italia-crescita-7-posizioni-nella-classifica-mondiale",
+   "data": "2026-11-25"
+  },
+  {
+   "id": "2617c8ecf6a3",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Specifiche Tecniche SUAP: rimozione dei test sulla gestione delle richieste prive del token di sicurezza",
+   "link": "https://www.agid.gov.it/it/notizie/specifiche-tecniche-suap-rimozione-dei-test-sulla-gestione-delle-richieste-prive-del-token",
+   "data": "2026-11-25"
+  },
+  {
+   "id": "10c20172ac6e",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "IT-Wallet: al via il portafoglio pubblico con nuovi documenti digitali e maggiore sicurezza",
+   "link": "https://www.agid.gov.it/it/notizie/it-wallet-al-il-portafoglio-pubblico-con-nuovi-documenti-digitali-e-maggiore-sicurezza",
+   "data": "2026-11-23"
+  },
+  {
+   "id": "35d48155e845",
+   "fonte": "AgID",
+   "canale": "notizia",
+   "agente": "lucien",
+   "titolo": "Responsabile per la transizione digitale",
+   "link": "https://www.agid.gov.it/it/ambiti-intervento/responsabile-transizione-digitale",
+   "data": "2026-11-11"
+  },
+  {
+   "id": "393ad6dc129f",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
+   "link": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "3e64f7f22374",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Imprese e ICT – Anno 2026",
+   "link": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "fdf1a3612c7d",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Investimenti del PNRR e indicatori statistici di contesto",
+   "link": "https://www.istat.it/comunicato-stampa/investimenti-del-pnrr-e-indicatori-statistici-di-contesto/",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "a26517e2cb33",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Incidenti stradali a livello regionale – Anno 2025",
+   "link": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2025/",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "445f68de97e0",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Dalla A alla W tutto quello che c’è da sapere",
+   "link": "https://www.istat.it/news-dati-alla-mano/dalla-a-alla-w-tutto-quello-che-ce-da-sapere/",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "fd1e254536de",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "#IstatNewsletter",
+   "link": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "d29623091498",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Le vittime di omicidio – Anno 2025",
+   "link": "https://www.istat.it/comunicato-stampa/le-vittime-di-omicidio-anno-2025/",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "b16edf982018",
+   "fonte": "Istat",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Indicatori del parco veicolare – Anno 2025",
+   "link": "https://www.istat.it/sistema-informativo-6/indicatori-del-parco-veicolare-anno-2025/",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "deee08e46581",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "More than half of EU enterprises are innovative",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261215-3",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "402e6d2b02be",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "1 in 3 EU businesses used AI in 2026",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261215-2",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "befe05a9976f",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "A quarter of new buses in the EU are zero-emission",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261215-1",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "a03fef920e68",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "EU households sent €55.6 billion outside EU in 2025",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261214-2",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "c5529946e220",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "40 132 recognised occupational cancer cases in 2014-2024",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261214-1",
+   "data": "2026-12-14"
+  },
+  {
+   "id": "f32aa482d055",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Employment rate stable in Q3 2026",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261211-4",
+   "data": "2026-12-11"
+  },
+  {
+   "id": "4eda3f13c9db",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Ireland’s Southern region leads EU cow milk production",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261211-3",
+   "data": "2026-12-11"
+  },
+  {
+   "id": "f4b984c1e70c",
+   "fonte": "Eurostat · Notizie",
+   "canale": "notizia",
+   "agente": "pascal",
+   "titolo": "Labour market flows in Q3 2026",
+   "link": "https://ec.europa.eu/eurostat/product?code=ddn-20261211-2",
+   "data": "2026-12-11"
+  },
+  {
+   "id": "cc1637b60bd9",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "An Integrated Text Mining Framework for Crime Intelligence Extraction from Multi-Source Online News Reports in Nigeria",
+   "link": "https://arxiv.org/abs/2612.19066",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "327c1c7441dd",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "Research Software Phases and Types of RSEs",
+   "link": "https://arxiv.org/abs/2612.19074",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "62457eb163dc",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "Intelligent Feedback for Individualized Introductory Programming Exercises",
+   "link": "https://arxiv.org/abs/2612.19867",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "d41e7b872ecd",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "From Predictive Evidence to Ethical Judgment: A Retrospective Audit of Automobile Insurance Models",
+   "link": "https://arxiv.org/abs/2612.20338",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "6091427bd767",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "Corpus Laundering and the Limits of Post-Infringement Copyright Control",
+   "link": "https://arxiv.org/abs/2612.20587",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "8e3a6725dd48",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "Is it \"the student\" or \"the misconception\"? Scaling feedback with large language models and examining when it helps",
+   "link": "https://arxiv.org/abs/2612.21169",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "aa9d4dd4f8d5",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "SCOPE: LLM-Driven Scenario Simulation for AI Impact Assessment",
+   "link": "https://arxiv.org/abs/2612.21973",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "aac1cde7ee1f",
+   "fonte": "arXiv · Computer e societa",
+   "canale": "ricerca",
+   "agente": "zephyr",
+   "titolo": "Wireless Communication Researchers in the Era of AI Agents: An Analysis of Online Survey Results",
+   "link": "https://arxiv.org/abs/2612.22136",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "0b64e1e23f90",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "tractorjuice/arc-kit: Enterprise architecture governance for Claude Code and other AI coding assistants. 76 commands draft requirements, business cases and design reviews.",
+   "link": "https://github.com/tractorjuice/arc-kit",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "9495d3039168",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "decidim/decidim: The participatory democracy framework. A generator and multiple gems made with Ruby on Rails",
+   "link": "https://github.com/decidim/decidim",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "112882ea2eb7",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "zengyunhua/Mestudy: Reference implementation of a Chinese social-insurance / e-government backend: 5 Spring MVC + MyBatis modules, 358 HTTP endpoints, Oracle multi-schema, Axis SOAP.",
+   "link": "https://github.com/zengyunhua/Mestudy",
+   "data": "2026-11-19"
+  },
+  {
+   "id": "7024f9264700",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "globaleaks/globaleaks-whistleblowing-software: GlobaLeaks is a free and open-source whistleblowing software enabling anyone to easily set up and maintain a secure reporting platform.",
+   "link": "https://github.com/globaleaks/globaleaks-whistleblowing-software",
+   "data": "2026-12-11"
+  },
+  {
+   "id": "dc861dc0da6b",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "cboard-org/cboard: Open-source AAC app for people with speech and language impairments. Supports symbols, text-to-speech in 50+ languages, offline use, and switch scanning. Available on web, Android, ",
+   "link": "https://github.com/cboard-org/cboard",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "27a6adde1920",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "ckan/ckan: CKAN is an open-source DMS (data management system) for powering data hubs and data portals. CKAN makes it easy to publish, share and use data. It powers catalog.data.gov, open.canada.ca/da",
+   "link": "https://github.com/ckan/ckan",
+   "data": "2026-12-15"
+  },
+  {
+   "id": "c5defbe3f405",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "hudl/open-data: Free football data from StatsBomb",
+   "link": "https://github.com/hudl/open-data",
+   "data": "2026-11-12"
+  },
+  {
+   "id": "017714a75d88",
+   "fonte": "GitHub · Strumenti open source",
+   "canale": "strumento",
+   "agente": "lucien",
+   "titolo": "common-voice/common-voice: Common Voice is part of Mozilla's initiative to help teach machines how real people speak.",
+   "link": "https://github.com/common-voice/common-voice",
+   "data": "2026-12-15"
+  }
+ ]
+}
