@@ -2,7 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nexus HQ">
+<meta name="theme-color" content="#0d0f12">
+<link rel="apple-touch-icon" href="icona.png">
 <title>Quartier generale Nexus</title>
 <meta name="claude:search" content="Un quartier generale in stile videogioco per dirigere una redazione di sette agenti di ricerca: si lanciano missioni di ricerca con un budget di energia, si segue la settimana delle tre uscite e si parla con ciascun agente. Schermata notturna da sala di controllo, ritratti illustrati, barre di esperienza e trofei. Simile a un gestionale di squadra o a un tabellone di missioni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +103,35 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:1000px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hud,.two,.kits{grid-template-columns:minmax(0,1fr)}.hud{margin-top:-60px}.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cabina di regia */
+.regia h2 .mono{font-size:13px;color:var(--acc);letter-spacing:.12em;display:block;margin-bottom:6px;font-weight:500}
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.chk label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk label:first-of-type{border-top:0}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+.chk a{color:var(--acc)}
+.chk .ok{color:var(--ok)}
+.chans{display:grid;gap:14px}
+.grp h3{font-size:13px;color:var(--mut);letter-spacing:.12em;font-family:"JetBrains Mono",monospace;font-weight:500;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{display:grid;gap:2px;align-content:center;min-height:76px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;line-height:1.2}
+.tile:hover,.tile:focus-visible{border-color:var(--acc);outline:none}
+.tile b{font-size:16px}.tile small{color:var(--mut);font-size:13px}
+.tile.off{border-style:dashed;color:var(--mut)}
+.links{display:none;gap:8px;margin-top:12px}
+.links.on{display:grid}
+.links label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.prompts{display:grid;gap:10px}
+.pr{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1216}
+.pr h4{margin:0 0 6px;font-size:15px}
+.pr p{margin:0 0 10px;color:var(--mut);font-size:14px;white-space:pre-wrap}
+.pr .acts{display:flex;gap:8px;flex-wrap:wrap}
+textarea{min-height:180px;resize:vertical;line-height:1.45}
+.lint{display:grid;gap:4px;margin-top:10px;font-size:14px}
+.lint .y{color:var(--ok)}.lint .n{color:var(--warn)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.stats b{color:var(--acc)}
+@media(max-width:760px){.today{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -117,6 +151,32 @@ footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </header>
 
 <main>
+<section class="regia" id="regia"><div class="wrap">
+  <h2><span class="mono">CABINA DI REGIA</span>Tutti i canali, da qui</h2>
+  <div class="today">
+    <div class="box">
+      <div class="count" id="rgNext"></div>
+      <div class="chk" id="rgChk" style="margin-top:10px"></div>
+    </div>
+    <div class="box chans" id="rgChans"></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="box">
+      <h3 style="font-size:17px;margin-bottom:10px">Prompt pronti</h3>
+      <div class="prompts" id="rgPr"></div>
+    </div>
+    <div class="box">
+      <h3 style="font-size:17px;margin-bottom:6px">Banco della caption</h3>
+      <p class="mut" style="margin:0 0 10px;font-size:14px">Incolla la caption: conto, Lettura e righe obbligatorie li controllo io. Niente esce da questo telefono.</p>
+      <div class="types" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="rgMode"><button class="on" data-m="ig" aria-pressed="true"><b>Instagram</b><small>fino a 2.200</small></button><button data-m="th" aria-pressed="false"><b>Threads</b><small>fino a 500</small></button></div>
+      <textarea id="rgCap" placeholder="L'AI sembra gratis. Il conto, però…"></textarea>
+      <div class="row" style="margin:10px 0 0"><label for="rgSl">Parole nelle slide (per la Lettura)</label><input id="rgSl" type="number" min="0" max="2000" inputmode="numeric"></div>
+      <div class="stats" id="rgStats"></div>
+      <div class="lint" id="rgLint"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="pri" id="rgCopyCap">Copia caption</button><button id="rgClear">Svuota</button></div>
+    </div>
+  </div>
+</div></section>
 <section><div class="wrap">
   <h2>La squadra</h2>
   <p class="mut" style="margin-top:-6px">Tocca un agente per parlarci. Guadagnano esperienza a ogni missione chiusa e a ogni passo di un'uscita.</p>
@@ -242,7 +302,7 @@ function renderCmd(){$("cmd").textContent=cmd()}
 function renderMis(){const l=S.mis.slice().reverse().slice(0,12);$("mlist").innerHTML=l.length?l.map(m=>`<div class="mis"><div><b>${esc(T[m.tipo].n)}</b> <span class="pill">${esc(m.pil||"")}</span> ${m.esito?`<span class="pill ${m.esito==="APPROVED"?"ok":m.esito==="EDITABILE"?"ed":""}">${esc(m.esito)}</span>`:'<span class="pill ed">in corso</span>'}<div class="mut" style="font-size:14px">${m.tema?esc(m.tema)+" · ":""}${esc(m.data)}</div></div>${m.esito?"":`<div class="acts"><button data-m="${m.id}" data-e="APPROVED">APPROVED</button><button data-m="${m.id}" data-e="EDITABILE">EDITABILE</button><button data-m="${m.id}" data-e="Annullata">Annulla</button></div>`}</div>`).join(""):'<p class="mut">Nessuna missione ancora. La prima in coda: «Il 16% o il 32%?».</p>'}
 function renderTroph(){$("troph").innerHTML=TROPHIES.map(([k,n,f])=>`<span class="${S.tr.includes(k)?"got":""}">${S.tr.includes(k)?"★ ":""}${esc(n)}</span>`).join("")}
 function checkTroph(){for(const [k,n,f] of TROPHIES){if(!S.tr.includes(k)&&f(S)){S.tr.push(k);toast("Trofeo: "+n)}}}
-function all(){renderRoster();renderMeters();renderCount();renderWeek();renderMis();renderTroph()}
+function all(){if(typeof renderRegia==="function")try{renderRegia()}catch(e){};renderRoster();renderMeters();renderCount();renderWeek();renderMis();renderTroph()}
 $("pil").innerHTML=P.map(([k,n])=>`<option value="${k}">${k} — ${esc(n)}</option>`).join("");
 $("coda").innerHTML=CODA.map(c=>`<option value="${esc(c)}">`).join("");
 renderTypes();all();setInterval(renderCount,30000);
@@ -264,6 +324,67 @@ $("kits").addEventListener("change",e=>{const c=e.target;if(!c.dataset.k)return;
  checkTroph();all();save()});
 $("budget").value=S.budget;$("budgetBtn").addEventListener("click",()=>{const v=Math.round(+$("budget").value);if(!(v>=4&&v<=200)){toast("Scegli un numero tra 4 e 200");return}S.budget=v;toast("Budget mensile: "+v);renderMeters();save()});
 $("resetW").addEventListener("click",()=>{delete S.wk[wKey()];renderWeek();save();toast("Settimana azzerata")});
+/* cabina di regia */
+const GH="https://github.com/cristoforotrovato-cpu/nexus-0-01";
+const CH=[
+ ["PUBBLICA",[["ig","Instagram","@nexus_0.01","https://www.instagram.com/nexus_0.01/"],["th","Threads","@nexus_0.01","https://www.threads.net/@nexus_0.01"],["li","LinkedIn","profilo","https://www.linkedin.com/feed/"]]],
+ ["CREA",[["muse","Muse","copertine e grafica",""],["claude","Claude","redazione e verifica","https://claude.ai/new"],["gemini","Gemini","seconda opinione","https://gemini.google.com/app"]]],
+ ["ARCHIVIO",[["repo","GitHub","paper e kit",GH],["pr","Pull request","stato del lavoro",GH+"/pull/1"],["code","Claude Code","cicli degli agenti","https://claude.ai/code"]]]
+];
+const PUB=[
+ ["Kit con visto APPROVED di Cassius",null],
+ ["Slide scaricate in ordine (1 → 7)",GH+"/tree/claude/ecstatic-thompson-uwb596/kit"],
+ ["Caption passata dal banco qui accanto",null],
+ ["Etichetta «Creato con l'AI» attivata",null],
+ ["Pubblicato su Instagram","ig"],
+ ["Versione Threads pubblicata","th"]
+];
+const PR=[
+ ["Muse · copertina","Copertina per Nexus 0.01, formato 1080×1350. Foto realistica, notturna, quasi nera (#121212). Un solo dettaglio illuminato racconta il tema: [OGGETTO, es. uno scontrino su un rack]. Accento di luce ciano #00BFFF, razionato. Lascia vuoto il terzo superiore sinistro per il titolo. Nessun testo, nessun logo, nessuna persona riconoscibile.","muse"],
+ ["Claude · Cassius sulla caption","Sei Cassius, il Revisore di Nexus 0.01. Verifica la caption qui sotto: ogni numero ha fonte e data? È chiaro se è previsione o misura? Ci sono «Il paper completo è su GitHub (link in bio)», «Scritto da agenti AI, diretti da un umano.» e «Lettura: N secondi.»? Nessun dato personale di privati? Rispondi APPROVED o EDITABILE, con le correzioni numerate e il testo finale.\n\n[INCOLLA LA CAPTION]","claude"],
+ ["Gemini · seconda opinione su una cifra","Trova la fonte primaria di questa cifra: [CIFRA E CONTESTO]. Voglio ente, titolo del documento, data e link. Dimmi se è una previsione o una misura. Se non trovi la fonte primaria scrivi «non trovata»: non stimare e non usare fonti secondarie al suo posto.","gemini"],
+ ["Claude · post LinkedIn dal paper","Dal paper di Nexus 0.01 qui sotto scrivi un post LinkedIn in italiano di massimo 1.300 caratteri: un fatto, un numero con fonte e data, il punto economico (chi paga, chi guadagna), una domanda finale. Niente iperboli, niente emoji, nessun numero che non sia nel paper. Chiudi con «Scritto da agenti AI, diretti da un umano.»\n\n[INCOLLA IL PAPER O IL LINK]","claude"]
+];
+function rg(){S.rg=S.rg||{};S.rg.links=S.rg.links||{};S.rg.chk=S.rg.chk||{};if(S.rg.sl==null)S.rg.sl=253;return S.rg}
+function link(id){const r=rg();for(const [,l] of CH)for(const c of l)if(c[0]===id)return r.links[id]??c[3];return ""}
+function nextKey(){const n=nextOut();return n?`${n.d.getFullYear()}-${pad(n.d.getMonth()+1)}-${pad(n.d.getDate())}`:""}
+function renderRegia(){const r=rg(),n=nextOut();
+ if(n){const h=Math.floor(n.ms/36e5),m=Math.floor(n.ms%36e5/6e4),gg=["dom","lun","mar","mer","gio","ven","sab"][n.d.getDay()];$("rgNext").innerHTML=`Prossima uscita: <b>${n.name}</b> · ${gg} ${pad(n.d.getDate())}/${pad(n.d.getMonth()+1)} ore ${pad(n.d.getHours())}:${pad(n.d.getMinutes())} <span class="mut mono">(tra ${h} h ${pad(m)} min)</span>`}
+ const k=nextKey(),st=r.chk[k]||[];const done=st.filter(Boolean).length;
+ $("rgChk").innerHTML=PUB.map(([t,l],i)=>{const href=l?(l.startsWith("http")?l:link(l)):"";return `<label><input type="checkbox" data-c="${i}"${st[i]?" checked":""}><span>${esc(t)}${href?` · <a href="${esc(href)}" target="_blank" rel="noopener">apri</a>`:""}</span></label>`}).join("")+`<p class="${done===PUB.length?"ok":"mut"}" style="margin:8px 0 0;font-size:14px">${done===PUB.length?"Uscita chiusa. Bel lavoro, Direttore.":`${done} di ${PUB.length} passaggi`}</p>`;
+ $("rgChans").innerHTML=CH.map(([g,l])=>`<div class="grp"><h3>${g}</h3><div class="tiles">${l.map(([id,nm,sub])=>{const u=link(id);return u?`<a class="tile" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(nm)}</b><small>${esc(sub)}</small></a>`:`<button class="tile off" data-set="${id}"><b>${esc(nm)}</b><small>imposta il link</small></button>`}).join("")}</div></div>`).join("")+`<button id="rgEdit" type="button">Modifica i link</button><div class="links" id="rgLinks">${CH.flatMap(([,l])=>l).map(([id,nm])=>`<label>${esc(nm)}<input data-l="${id}" type="url" inputmode="url" value="${esc(link(id))}" placeholder="https://…"></label>`).join("")}<button class="pri" id="rgSave" type="button">Salva i link</button></div>`;
+ $("rgPr").innerHTML=PR.map(([t,x,to],i)=>`<div class="pr"><h4>${esc(t)}</h4><p>${esc(x.length>220?x.slice(0,220)+"…":x)}</p><div class="acts"><button class="pri" data-p="${i}">Copia e apri ${esc(to==="muse"?"Muse":to==="claude"?"Claude":"Gemini")}</button><button data-pc="${i}">Solo copia</button></div></div>`).join("");
+ $("rgSl").value=r.sl;lintCap()}
+let capMode="ig";
+function words(t){return t.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length}
+function lintCap(){const t=$("rgCap").value,r=rg(),c=[...t].length,lim=capMode==="ig"?2200:500,w=words(t),tot=w+(capMode==="ig"?(+r.sl||0):0),sec=Math.round(tot/8.33),tags=(t.match(/#[\p{L}\p{N}_]+/gu)||[]).length;
+ const m=t.match(/Lettura:\s*(\d+)\s*secondi/);
+ $("rgStats").innerHTML=`<span><b class="mono">${c}</b> / ${lim} caratteri</span><span><b class="mono">${w}</b> parole</span>${capMode==="ig"?`<span>Lettura calcolata: <b class="mono">${sec} s</b></span><span><b class="mono">${tags}</b> hashtag</span>`:""}`;
+ if(!t.trim()){$("rgLint").innerHTML="";return}
+ const L=capMode==="ig"?[
+  [c<=lim,"Lunghezza entro il limite di Instagram"],
+  [t.includes("Il paper completo è su GitHub (link in bio)"),"Riga del paper: «Il paper completo è su GitHub (link in bio)»"],
+  [/Scritto da agenti AI, diretti da un umano\./.test(t),"Firma: «Scritto da agenti AI, diretti da un umano.»"],
+  [!!m&&Math.abs(+m[1]-sec)<=1,m?`Lettura in caption ${m[1]} s, calcolata ${sec} s`:"Manca «Lettura: N secondi.»"],
+  [tags<=5,"Hashtag: al massimo 5"],
+  [!/[\w.+-]+@[\w-]+\.[\w.]+/.test(t),"Nessuna email di privati"]
+ ]:[[c<=lim,"Entro i 500 caratteri di Threads"],[/Scritto da agenti AI/.test(t),"Firma degli agenti AI presente"]];
+ $("rgLint").innerHTML=L.map(([ok,x])=>`<span class="${ok?"y":"n"}">${ok?"✓":"!"} ${esc(x)}</span>`).join("")}
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast("Copia non riuscita: seleziona il testo a mano")}}
+$("rgChk").addEventListener("change",e=>{const c=e.target.closest("[data-c]");if(!c)return;const r=rg(),k=nextKey();const st=r.chk[k]=r.chk[k]||PUB.map(()=>false);st[+c.dataset.c]=c.checked;
+ if(c.checked&&st.every(Boolean))gain(A.map(a=>a.id),5);
+ const ks=Object.keys(r.chk).sort();while(ks.length>20)delete r.chk[ks.shift()];renderRegia();save()});
+$("rgChans").addEventListener("click",e=>{if(e.target.closest("#rgEdit")||e.target.closest("[data-set]")){$("rgLinks").classList.toggle("on");const f=e.target.closest("[data-set]");if(f)$("rgLinks").querySelector(`[data-l="${f.dataset.set}"]`)?.focus();return}
+ if(e.target.closest("#rgSave")){const r=rg();for(const i of $("rgLinks").querySelectorAll("[data-l]")){const v=i.value.trim();if(v&&!/^https:\/\//.test(v)){toast("I link devono iniziare con https://");i.focus();return}r.links[i.dataset.l]=v}renderRegia();save();toast("Link salvati")}});
+$("rgPr").addEventListener("click",async e=>{const b=e.target.closest("[data-p],[data-pc]");if(!b)return;const i=+(b.dataset.p??b.dataset.pc),[t,x,to]=PR[i];
+ await copyTxt(x,"Prompt copiato: incollalo e completa le [PARENTESI]");
+ if(b.dataset.p!=null){const u=link(to);if(!u){toast("Imposta prima il link di "+(to==="muse"?"Muse":to));$("rgLinks").classList.add("on");return}window.open(u,"_blank","noopener")}});
+$("rgMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;capMode=b.dataset.m;for(const x of $("rgMode").children){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)}lintCap()});
+$("rgCap").addEventListener("input",lintCap);
+$("rgSl").addEventListener("change",()=>{const v=Math.round(+$("rgSl").value);if(v>=0&&v<=2000){rg().sl=v;lintCap();save()}});
+$("rgCopyCap").addEventListener("click",()=>{const t=$("rgCap").value;if(!t.trim()){toast("Prima incolla la caption");return}copyTxt(t,"Caption copiata: incollala su "+(capMode==="ig"?"Instagram":"Threads"))});
+$("rgClear").addEventListener("click",()=>{$("rgCap").value="";lintCap()});
+renderRegia();setInterval(()=>{if(document.visibilityState==="visible")renderRegia()},60000);
 /* dialogo con l'agente */
 let cur=null,hist={},sample=null,ctrl=null;
 $("roster").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;cur=AG[b.dataset.a];$("dImg").src=`volti/${cur.id}.webp`;$("dName").textContent=cur.n;$("dRole").textContent=cur.r;$("dBio").textContent=cur.b;renderChat();$("dlg").showModal();$("dIn").focus()});
