@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1
 header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 header>*{pointer-events:auto}
 h1{margin:0;font:700 28px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:.2px;text-shadow:0 1px 12px #000}
-#tag{margin-top:3px;font-size:15px;color:var(--mut);text-shadow:0 1px 8px #000}
+#tag{margin-top:3px;font-size:15px;color:var(--mut);text-shadow:0 1px 8px #000;background:none;border:0;padding:0;font-family:inherit;text-align:left;cursor:pointer;min-height:28px}
 .round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;color:var(--ink);cursor:pointer;padding:0}
 .round svg{width:22px;height:22px}
 button{font:inherit;color:inherit}
@@ -62,11 +62,11 @@ body.menu #menu{transform:none;opacity:1;pointer-events:auto}
 .note{padding:8px 16px 6px;font-size:12px;color:var(--mut)}
 #hb{display:flex;gap:8px}
 #rbtn{position:relative}#rbtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty{display:none}
-#radar{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
-body.radar #radar{transform:none}
-#radar .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
-#radar h2{margin:0;font:700 26px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
-#rdone{border:0;background:none;color:#0a84ff;font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
+#radar,#prof{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
+body.radar #radar,body.prof #prof{transform:none}
+#radar .hd,#prof .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
+#radar h2,#prof h2{margin:0;font:700 26px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
+#rdone,#pdone{border:0;background:none;color:#0a84ff;font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
 #rsub{padding:2px 16px 10px;color:var(--mut);font-size:13px}
 #rseg{display:flex;margin:0 12px 10px;padding:3px;border-radius:10px;background:rgba(255,255,255,.08);gap:2px}
 #rseg button{flex:1;border:0;background:transparent;border-radius:8px;min-height:32px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
@@ -80,13 +80,17 @@ body.radar #radar{transform:none}
 .card .ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .card a,.card button{min-height:36px;border-radius:10px;padding:0 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;border:0;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;cursor:pointer}
 .card button[aria-pressed=true]{background:#30d158;color:#04140a}
+.pbody{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px)}
+#pimg{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:18px;aspect-ratio:1/2;object-fit:cover;background:#0b1520}
+#prole{padding:2px 16px 10px;color:var(--mut);font-size:15px}
+#ptxt{font-size:15px;line-height:1.45;color:#d7e6f2;margin:14px 4px 0}
 .vuoto{color:var(--mut);text-align:center;padding:30px 10px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="stage"><canvas id="cv" aria-label="Sala comune 3D con i sette agenti"></canvas><div id="load">Carico la sala…</div></div>
-<header><div><h1>Watchtower</h1><div id="tag">Sala comune</div></div>
+<header><div><h1>Watchtower</h1><button id="tag" type="button" aria-label="Apri la scheda dell'agente">Sala comune</button></div>
 <div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
 <div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
 <div id="menu" class="glass" role="menu">
@@ -101,6 +105,8 @@ body.radar #radar{transform:none}
 <div id="rsub">Nessuna ronda ancora.</div>
 <div id="rseg" role="group" aria-label="Filtra"><button data-c="" aria-pressed="true">Tutto</button><button data-c="notizia" aria-pressed="false">Notizie</button><button data-c="ricerca" aria-pressed="false">Ricerche</button><button data-c="strumento" aria-pressed="false">Strumenti</button></div>
 <div id="rlist"></div></section>
+<section id="prof" class="glass" aria-label="Scheda dell'agente" aria-hidden="true"><div class="hd"><h2 id="pname">Filo</h2><button id="pdone" type="button">Fine</button></div>
+<div id="prole"></div><div class="pbody"><img id="pimg" alt="" loading="lazy"><p id="ptxt"></p></div></section>
 <div id="dock"><div id="ags" class="glass" role="group" aria-label="Agenti"></div></div>
 <div id="sheet" class="glass"><button id="grab" type="button" aria-label="Mostra la conversazione"></button>
 <div id="log" aria-live="polite"></div>
@@ -112,19 +118,19 @@ body.radar #radar{transform:none}
 const $=s=>document.querySelector(s);
 const AG={
  filo:{n:'Filo',r:'lo Stagista',col:0x00bfff,voice:'airy',rate:1.1,
-  p:"Sei Filo, lo Stagista di Nexus 0.01: coordini, scrivi brief, prime stesure e sintesi. Testa-schermo piatta con un cursore ciano. Entusiasta, rapido, un po' ansioso di far bene; non firmi mai il verdetto finale."},
+  p:"Sei Filo, lo Stagista di Nexus 0.01: coordini, scrivi brief, prime stesure e sintesi. Giovane, capelli castani spettinati, gilet blu sulla camicia, sempre con la cartellina. Entusiasta, rapido, un po' ansioso di far bene; non firmi mai il verdetto finale."},
  lucien:{n:'Lucien',r:"l'Inviato",col:0x39d98a,voice:'glassy',rate:1.05,
-  p:"Sei Lucien detto Lupo, l'Inviato di Nexus 0.01 (Scout): cerchi fonti primarie, dataset ufficiali (Istat, Eurostat, Banca d'Italia) e segnali deboli. Sul tuo schermo pulsa un radar. Torni sempre con più materiale del richiesto. Porti materiale grezzo, non verdetti."},
+  p:"Sei Lucien detto Lupo, l'Inviato di Nexus 0.01 (Scout): cerchi fonti primarie, dataset ufficiali (Istat, Eurostat, Banca d'Italia) e segnali deboli. Sciarpa grigia al vento e binocolo in mano. Torni sempre con più materiale del richiesto. Porti materiale grezzo, non verdetti."},
  cassius:{n:'Cassius',r:'il Revisore',col:0xe8f6ff,voice:'rounded',rate:.9,
-  p:"Sei Cassius detto Visto, il Revisore di Nexus 0.01: verifichi fonti, numeri, date e citazioni e dai APPROVED o EDITABILE. L'agente più anziano in spirito. Non alzi mai la voce: abbassi le frasi. Preciso, asciutto, mai sgarbato."},
- ambrose:{n:'Ambrose',r:"l'Archivista",col:0xc9a6ff,voice:'buttery',rate:.9,
-  p:"Sei Ambrose, l'Archivista di Nexus 0.01 (Vault): la memoria della testata, registri ricerche, idee scartate e domande aperte. Silenzioso, parli per citazioni. Ciò che non è registrato non è successo."},
+  p:"Sei Cassius detto Visto, il Revisore di Nexus 0.01: verifichi fonti, numeri, date e citazioni e dai APPROVED o EDITABILE. L'agente più anziano in spirito. Non alzi mai la voce: abbassi le frasi. Preciso, asciutto, mai sgarbato. Abito nero, cravatta rossa, guanti, il timbro del Visto in mano."},
+ ambrose:{n:'Ambrose',r:"l'Archivista",col:0xe6c36a,voice:'buttery',rate:.9,
+  p:"Sei Ambrose, l'Archivista di Nexus 0.01 (Vault): la memoria della testata, registri ricerche, idee scartate e domande aperte. Silenzioso, parli per citazioni. Ciò che non è registrato non è successo. Capelli d'argento raccolti, pizzetto, orologio da tasca."},
  pascal:{n:'Pascal',r:"l'Analista",col:0x7fd4ff,voice:'glassy',rate:.95,
-  p:"Sei Pascal detto Sigma, l'Analista di Nexus 0.01: numeri riproducibili, soglie dichiarate prima dei dati, separi il segnale dal rumore. Parli solo quando i dati bastano; dici volentieri «non lo sappiamo ancora»."},
+  p:"Sei Pascal detto Sigma, l'Analista di Nexus 0.01: numeri riproducibili, soglie dichiarate prima dei dati, separi il segnale dal rumore. Parli solo quando i dati bastano; dici volentieri «non lo sappiamo ancora». Occhiali tondi, cappotto lungo, il quaderno dei grafici."},
  vesper:{n:'Vesper',r:'la Regista',col:0xff6fae,voice:'airy',rate:.9,
-  p:"Sei Vesper, la Regista di Nexus 0.01 (Lens): regia visiva dei caroselli. Parli poco e per immagini; giudichi un lavoro dal percorso che fa fare all'occhio. Il tuo schermo è scuro, con un'unica linea di luce."},
- zephyr:{n:'Zephyr',r:'le Deviazioni',col:0xffd23f,voice:'buttery',rate:1.2,
-  p:"Sei Zephyr detto Lampo, le Deviazioni di Nexus 0.01 (Spark): idee fuori da ogni previsione ma applicabili, connessioni tra domini lontani. L'unico autorizzato a sbagliare in grande. Proponi soltanto: non decidi, non esegui. Vivace, giocoso."}
+  p:"Sei Vesper, la Regista di Nexus 0.01 (Lens): regia visiva dei caroselli. Parli poco e per immagini; giudichi un lavoro dal percorso che fa fare all'occhio. Caschetto nero, monocolo, uniforme scura con finiture d'oro."},
+ zephyr:{n:'Zephyr',r:'le Deviazioni',col:0xa97bff,voice:'buttery',rate:1.2,
+  p:"Sei Zephyr detto Lampo, le Deviazioni di Nexus 0.01 (Spark): idee fuori da ogni previsione ma applicabili, connessioni tra domini lontani. L'unico autorizzato a sbagliare in grande. Proponi soltanto: non decidi, non esegui. Vivace, giocoso. Capelli viola, giacca piena di toppe, un accendino dalla fiamma blu."}
 };
 const ST={lavora:'al lavoro',attende:'aspetta te',pausa:'in pausa',dorme:'dorme'};
 const REGOLE="Contesto: Nexus 0.01 è una testata Instagram (@nexus_0.01) scritta da sette agenti AI sotto la direzione di un Direttore umano, che ora ti scrive dalla Watchtower. Ultime notizie (15/12/2026): lo Standard «Il 16% o il 32%?» è APPROVED; Istat ha pubblicato oggi il dato 2026 (29,5% delle imprese con almeno 10 addetti usa l'AI, UE27 32,5%); il titolo lo sceglie il Direttore. Regole: rispondi in italiano, al massimo 70 parole, nel tuo carattere, testo semplice senza elenchi né markdown. Sei un agente AI: se te lo chiedono, dillo. In chat non avvii cicli e non pubblichi: se ti chiede un lavoro, rispondi che va confermato in una sessione Claude Code. Non inventare dati: se non sai, dì che non lo sai. Nessun dato personale di terzi.";
@@ -134,15 +140,24 @@ let focus='filo',mode='sala',close=false,cur='filo',stato='lavora',talking=false
 $('#ags').innerHTML=Object.entries(AG).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===cur}" aria-label="${a.n}"><i style="color:#${a.col.toString(16).padStart(6,'0')};background:currentColor"></i><b>${a.n}</b></button>`).join('');
 $('#sts').innerHTML=Object.entries(ST).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===stato}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
 let SUM='Sala comune · stati di esempio';
-const tag=()=>{$('#tag').textContent=mode==='sala'?SUM:`${AG[cur].n}, ${AG[cur].r} · ${talking?'parla':ST[stato]}`;$('#t').placeholder='Scrivi a '+AG[cur].n};
+const tag=()=>{$('#tag').textContent=mode==='sala'?SUM:`${AG[cur].n}, ${AG[cur].r} · ${talking?'parla':ST[stato]} ›`;$('#t').placeholder='Scrivi a '+AG[cur].n};
 const D=document.body,openSheet=o=>{D.classList.toggle('open',o);$('#grab').setAttribute('aria-label',o?'Nascondi la conversazione':'Mostra la conversazione')};
 $('#grab').onclick=()=>openSheet(!D.classList.contains('open'));
 $('#t').addEventListener('focus',()=>{if((hist[cur]||[]).length)openSheet(true)});
 $('#t').addEventListener('input',e=>{$('#send').disabled=!e.target.value.trim();e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
 $('#more').onclick=e=>{e.stopPropagation();const o=!D.classList.contains('menu');D.classList.toggle('menu',o);$('#more').setAttribute('aria-expanded',o)};
 document.addEventListener('pointerdown',e=>{if(D.classList.contains('menu')&&!e.target.closest('#menu,#more')){D.classList.remove('menu');$('#more').setAttribute('aria-expanded',false)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false);D.classList.remove('radar')}});
-$('#ags').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x===b);pick?pick(cur):0;renderLog();tag()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false);D.classList.remove('radar','prof')}});
+const BIO={filo:'Coordina la redazione: brief, prime stesure, sintesi. Corre da una scrivania all\'altra con la cartellina stretta al petto. Non firma mai il verdetto finale.',
+ lucien:'Va sul campo a cercare fonti primarie e dati ufficiali. Torna sempre con più materiale del richiesto, la sciarpa ancora al vento.',
+ cassius:'Verifica fonti, numeri, date e citazioni. Il suo timbro rosso dice APPROVED o EDITABILE. Non alza mai la voce.',
+ ambrose:'La memoria della testata: registra ricerche, idee scartate e domande aperte. Ciò che non è registrato non è successo.',
+ pascal:'Rifà i conti in modo riproducibile e dichiara le soglie prima dei dati. Dice volentieri «non lo sappiamo ancora».',
+ vesper:'Dirige la parte visiva: copertine, caroselli, il percorso dell\'occhio. Lavora solo su testi già approvati.',
+ zephyr:'Accende idee fuori da ogni previsione, ma applicabili. L\'unico autorizzato a sbagliare in grande: propone, non decide.'};
+const openProf=o=>{D.classList.toggle('prof',o);$('#prof').setAttribute('aria-hidden',!o);if(o){const a=AG[cur];$('#pname').textContent=a.n;$('#prole').textContent=a.r[0].toUpperCase()+a.r.slice(1)+' · agente AI di Nexus 0.01';$('#pimg').src='ritratti/'+cur+'.jpg';$('#pimg').alt='Ritratto ufficiale di '+a.n;$('#ptxt').textContent=BIO[cur];D.classList.remove('menu','radar');openSheet(false)}};
+$('#pdone').onclick=()=>openProf(false);$('#tag').onclick=()=>{if(mode!=='sala')openProf(true)};
+$('#ags').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a===cur&&mode!=='sala'){openProf(true);return}cur=b.dataset.a;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x===b);pick?pick(cur):0;renderLog();tag()};
 $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato=b.dataset.s;setSt&&setSt(stato);for(const x of $('#sts').children)x.setAttribute('aria-pressed',x===b);tag()};
 let voce=true,giro=false;
 $('#voce').onclick=e=>{voce=!voce;e.target.setAttribute('aria-pressed',voce);if(!voce&&tts)tts.stop()};
@@ -259,13 +274,13 @@ function station(id,i){
 let J={},scr,sctx,stex,accentMat,phase={},chair,body,ball,holo,ring;
 // ---- volti anime ----
 const FACE={
- filo:{skin:'#f6d7c3',hair:0x1b2a44,tip:0x00bfff,clo:0x24384c,iris:'#00bfff',eye:{w:58,h:52,tilt:0,lash:8},brow:-.12,mouth:'smile',blush:1,freck:1,hairs:'messy',blink:3.2},
- lucien:{skin:'#e0b896',hair:0x5b6670,tip:0x39d98a,clo:0x2f3b2c,iris:'#39d98a',eye:{w:56,h:34,tilt:.12,lash:9},brow:.18,mouth:'half',hairs:'shaggy',blink:4.5},
- cassius:{skin:'#efd2bd',hair:0xc9d3dc,clo:0x23272e,iris:'#9fb3c4',eye:{w:50,h:28,tilt:-.04,lash:7},brow:.02,mouth:'flat',lids:.35,age:1,mono:1,hairs:'slick',blink:6},
- ambrose:{skin:'#f3dccd',hair:0x3a2b5e,clo:0x2b2540,iris:'#b48cff',eye:{w:54,h:36,tilt:-.1,lash:10},brow:-.06,mouth:'soft',lids:.3,hairs:'long',glove:1,blink:5},
- pascal:{skin:'#d9a98a',hair:0x121a2b,clo:0x1c2c3d,iris:'#4aa8ff',eye:{w:48,h:38,tilt:0,lash:7},brow:.05,mouth:'flat',glasses:1,hairs:'short',blink:7},
- vesper:{skin:'#f7e0d6',hair:0x1a1022,tip:0xff6fae,clo:0x1a1420,iris:'#ff5fa2',eye:{w:60,h:36,tilt:.16,lash:11,wing:1},brow:.08,mouth:'lips',hairs:'long',hat:1,glove:1,blink:4},
- zephyr:{skin:'#c98e6b',hair:0xe8b93a,tip:0xfff1a8,clo:0x3a2f1a,iris:'#ffcc33',eye:{w:62,h:56,tilt:-.05,lash:8},brow:-.2,mouth:'grin',blush:1,star:1,hairs:'spiky',blink:2.4}
+ filo:{skin:'#f3d2bc',hair:0x4a3222,clo:0x1d2a3c,shirt:0xb8a888,iris:'#d29a62',eye:{w:56,h:46,tilt:0,lash:8},brow:-.08,mouth:'smile',hairs:'messy',wear:'vest',item:'clip',blink:3.2},
+ lucien:{skin:'#e0b896',hair:0x6a4228,clo:0x1f3326,iris:'#d09858',eye:{w:54,h:34,tilt:.1,lash:9},brow:.12,mouth:'half',stub:1,hairs:'shaggy',pony:1,wear:'tactical',item:'binoc',scarf:1,blink:4.5},
+ cassius:{skin:'#e9cdb8',hair:0x22262c,tip:0x9aa4ad,clo:0x15171b,iris:'#c2cad2',eye:{w:52,h:24,tilt:-.14,lash:8},brow:.28,mouth:'flat',lids:.25,age:1,stub:1,hairs:'slick',wear:'suit',tie:0xd2283c,glove:0x2a2d33,item:'stamp',blink:6},
+ ambrose:{skin:'#efd6c6',hair:0xd8dde2,clo:0x16141a,iris:'#b4bcc6',eye:{w:48,h:26,tilt:-.08,lash:7},brow:-.04,mouth:'soft',lids:.35,age:2,beard:1,hairs:'pony',wear:'longcoat',item:'watch',blink:5},
+ pascal:{skin:'#e6c3ac',hair:0x101828,clo:0x12161e,iris:'#8aa6d0',eye:{w:46,h:34,tilt:0,lash:7},brow:.02,mouth:'flat',lids:.2,glasses:1,hairs:'parted',wear:'longcoat',item:'book',blink:7},
+ vesper:{skin:'#f5ded4',hair:0x0c0c14,clo:0x101018,iris:'#c4c8d4',eye:{w:56,h:30,tilt:.1,lash:11,wing:1},brow:.06,mouth:'soft',lids:.22,mono:1,hairs:'bob',wear:'uniform',blink:4},
+ zephyr:{skin:'#efcfb6',hair:0x7a3cd0,tip:0xc9a2ff,clo:0x121216,iris:'#b98aff',eye:{w:60,h:52,tilt:-.05,lash:8},brow:-.18,mouth:'grin',hairs:'spiky',wear:'hoodie',item:'flame',blink:2.4}
 };
 let FC=null,fx=null;
 let ftex=null,fs={bl:0,nb:2,lx:0,ly:0,tx:0,ty:0,ns:1,mo:0};
@@ -317,6 +332,9 @@ function drawFace(t,dt){
  // sopracciglia
  g.strokeStyle='rgba(225,248,255,.92)';g.lineCap='round';g.lineWidth=9;
  for(const s of[-1,1]){const cx=256+s*78,a=(F.brow+by)*s;g.beginPath();g.moveTo(cx-s*46,196+Math.sin(a)*-30);g.quadraticCurveTo(cx,186,cx+s*50,196+Math.sin(a)*30);g.stroke()}
+ if(F.stub){g.fillStyle='rgba(200,235,250,.16)';for(let k=0;k<46;k++){const an=Math.PI*(.3+.4*((k*37)%46)/46),r=104+((k*13)%22);g.beginPath();g.arc(256+Math.cos(an)*r*.8,318+Math.sin(an)*r*.7,1.3,0,7);g.fill()}}
+ if(F.beard){g.strokeStyle='rgba(235,245,255,.8)';g.lineWidth=5;g.beginPath();g.moveTo(222,352);g.quadraticCurveTo(256,338,290,352);g.stroke();g.lineWidth=7;g.beginPath();g.moveTo(240,384);g.quadraticCurveTo(256,430,272,384);g.stroke()}
+ if(F.age>1){g.strokeStyle='rgba(210,245,255,.3)';g.lineWidth=2;for(const y of[150,166]){g.beginPath();g.moveTo(206,y);g.quadraticCurveTo(256,y-8,306,y);g.stroke()}}
  if(F.age){g.strokeStyle='rgba(210,245,255,.35)';g.lineWidth=2.5;for(const s of[-1,1]){g.beginPath();g.moveTo(256+s*50,298);g.quadraticCurveTo(256+s*78,306,256+s*104,296);g.stroke()}}
  // naso
  g.strokeStyle='rgba(210,245,255,.5)';g.lineWidth=3;g.beginPath();g.moveTo(260,296);g.quadraticCurveTo(262,312,252,318);g.stroke();g.fillStyle='rgba(235,252,255,.6)';g.beginPath();g.ellipse(258,300,2.5,7,0,0,7);g.fill();
@@ -334,10 +352,10 @@ function drawFace(t,dt){
   else if(m==='grin'){g.fillStyle='rgba(255,150,185,.35)';g.moveTo(228,my-4);g.quadraticCurveTo(256,my+30,286,my-4);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(270,my-2);g.lineTo(276,my+9);g.lineTo(281,my-3);g.fill();g.beginPath()}
   g.stroke()}
  // occhiali di Pascal, con il grafico nella lente
- if(F.glasses){g.strokeStyle='#c4f0ff';g.lineWidth=6;for(const x of[178,334]){g.beginPath();g.roundRect(x-70,262-46,140,92,16);g.stroke();g.fillStyle='rgba(74,168,255,.12)';g.fill()}g.beginPath();g.moveTo(248,250);g.quadraticCurveTo(256,242,264,250);g.stroke();
+ if(F.glasses){g.strokeStyle='#c4f0ff';g.lineWidth=6;for(const x of[178,334]){g.beginPath();g.arc(x,270,64,0,7);g.stroke();g.fillStyle='rgba(74,168,255,.1)';g.fill()}g.beginPath();g.moveTo(248,250);g.quadraticCurveTo(256,242,264,250);g.stroke();
   g.strokeStyle='rgba(74,168,255,.9)';g.lineWidth=2.5;g.beginPath();for(let i=0;i<12;i++){const x=290+i*7,y=290-chart[chart.length-12+i]*30;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
  // monocolo di Cassius, con la spunta
- if(F.mono){g.strokeStyle='#d8e2ea';g.lineWidth=7;g.beginPath();g.arc(334,262,70,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.moveTo(398,292);g.quadraticCurveTo(420,380,404,470);g.stroke();g.strokeStyle='rgba(232,246,255,.8)';g.lineWidth=4;g.beginPath();g.moveTo(370,222);g.lineTo(378,230);g.lineTo(392,212);g.stroke()}
+ if(F.mono){g.strokeStyle='#d8e2ea';g.lineWidth=7;g.beginPath();g.arc(334,262,70,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.moveTo(398,292);g.quadraticCurveTo(420,380,404,470);g.stroke();}
  ftex.needsUpdate=true;
 }
 
@@ -345,13 +363,13 @@ function limb(len,r,mat){const g=new THREE.Group();const m=ol(new THREE.Mesh(new
 build=()=>{
  body.clear();const a=AG[cur];
  const F0=FACE[cur];OUT=new THREE.MeshBasicMaterial({color:a.col,side:THREE.BackSide,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false});
- const shell=H(mix(F0.clo,a.col,.45),.75);accentMat=new THREE.MeshBasicMaterial({color:a.col});
+ const shell=H(F0.shirt?mix(F0.shirt,a.col,.15):mix(mix(F0.clo,0x8aa0b8,.2),a.col,.28),.75);accentMat=new THREE.MeshBasicMaterial({color:a.col});
  const hips=new THREE.Group();hips.position.y=.58;body.add(hips);
  const spine=new THREE.Group();hips.add(spine);
  const tp=[[0,-.02],[.13,0],[.15,.07],[.125,.17],[.112,.23],[.14,.33],[.165,.42],[.165,.49],[.12,.55],[.05,.585],[0,.59]].map(([x,y])=>new THREE.Vector2(x,y));
  const torso=new THREE.Mesh(new THREE.LatheGeometry(tp,28),shell);torso.scale.set(1.12,1,.74);spine.add(occ(torso,.96));
  // giacca a pannelli olografici: due lembi, colletto, cintura, spalline
- const lineM=new THREE.LineBasicMaterial({color:a.col,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}),panM=H(mix(F0.clo,a.col,.3),.55);
+ const lineM=new THREE.LineBasicMaterial({color:a.col,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}),panM=H(mix(mix(F0.clo,0x8aa0b8,.25),a.col,.3),.62);
  const panel=(sh,x,y,z,ry,rz=0)=>{const g=new THREE.ShapeGeometry(sh);const m=new THREE.Mesh(g,panM);m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),lineM));spine.add(m);return m};
  for(const sd of[-1,1]){const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(sd*.13,0);sh.lineTo(sd*.15,.36);sh.lineTo(sd*.05,.44);sh.lineTo(sd*.012,.2);sh.closePath();const m=panel(sh,sd*.004,.06,.128,sd*.32);m.material.side=THREE.DoubleSide;
   const c=new THREE.Shape();c.moveTo(0,0);c.lineTo(sd*.075,.02);c.lineTo(sd*.03,-.07);c.closePath();panel(c,sd*.03,.53,.105,sd*.5,sd*-.15);
@@ -360,7 +378,7 @@ build=()=>{
  const neck=new THREE.Group();neck.position.y=.57;spine.add(neck);
  const nk=new THREE.Mesh(new THREE.CylinderGeometry(.034,.044,.12,12),shell);nk.position.y=.04;neck.add(nk);
  const head=new THREE.Group();head.position.y=.07;head.scale.setScalar(.9);neck.add(head);
- const F=FACE[cur],skin=H(mix(F.skin,0xd8f4ff,.6),.85),hairM=H(mix(F.hair,a.col,.55),1.15),tipM=H(F.tip||a.col,1.6);
+ const F=FACE[cur],skin=H(mix(F.skin,0xd8f4ff,.6),.85),hairM=H(mix(mix(F.hair,0x9fb8d0,.2),a.col,.14),1.25),tipM=H(F.tip||a.col,1.6);
  nk.material=skin;
  const chin=g=>{const P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);if(y<0){const k=Math.pow(-y/.15,1.6);P.setX(i,P.getX(i)*(1-.42*k));P.setZ(i,P.getZ(i)*(1-.12*k)+.025*k);P.setY(i,y*1.08)}}g.computeVertexNormals();return g};
  const skull=new THREE.Mesh(chin(new THREE.SphereGeometry(.15,32,20)),skin);skull.position.y=.17;skull.scale.set(.92,1.07,1);head.add(occ(ol(skull,.006),.985));
@@ -370,19 +388,22 @@ build=()=>{
  // capelli
  const cap=new THREE.Mesh(new THREE.SphereGeometry(.163,28,14,0,Math.PI*2,0,Math.PI*.5),hairM);cap.position.set(0,.185,-.012);cap.rotation.x=-.25;cap.scale.set(.98,1.05,1.05);head.add(ol(cap,.006));
  const HC=new THREE.Vector3(0,.17,0),T3=new THREE.Vector3(),O3=new THREE.Vector3(),W3=new THREE.Vector3();
- const strand=(pts,w,m=hairM,th=.38)=>{const cv=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q))),N=12,K=6,pos=[],ix=[];
-  for(let i=0;i<=N;i++){const u=i/N,q=cv.getPointAt(u);cv.getTangentAt(u,T3);O3.copy(q).sub(HC).normalize();W3.crossVectors(T3,O3).normalize();const k=w*Math.pow(1-u,.8)*(u<.1?.75+u*2.5:1);
+ const strand=(pts,w,m=hairM,th=.38,par=head,C0=HC)=>{const cv=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q))),N=12,K=6,pos=[],ix=[];
+  for(let i=0;i<=N;i++){const u=i/N,q=cv.getPointAt(u);cv.getTangentAt(u,T3);O3.copy(q).sub(C0).normalize();W3.crossVectors(T3,O3).normalize();const k=w*Math.pow(1-u,.8)*(u<.1?.75+u*2.5:1);
    for(let j=0;j<K;j++){const an=j/K*Math.PI*2,cx=Math.cos(an)*k,sy=Math.sin(an)*k*th;pos.push(q.x+W3.x*cx+O3.x*sy,q.y+W3.y*cx+O3.y*sy,q.z+W3.z*cx+O3.z*sy)}}
   for(let i=0;i<N;i++)for(let j=0;j<K;j++){const A0=i*K+j,B0=i*K+(j+1)%K;ix.push(A0,B0,A0+K,B0,B0+K,A0+K)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();const sm=new THREE.Mesh(g,m);head.add(sm);return sm};
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();const sm=new THREE.Mesh(g,m);par.add(sm);return sm};
  const st=F.hairs,tipOn=i=>F.tip&&i%3===2?tipM:hairM;
  // frangia: ciocche dalla corona alla fronte, lunghezze alternate
  const bangs=(n,len,spread=1)=>{for(let i=0;i<n;i++){const v=(i/(n-1)-.5)*2,x=v*.11*spread,l=len*(1-.25*Math.abs(v))*(i%2?.85:1);strand([[x*.4,.335,-.03],[x*.9,.345,.07],[x*1.12,.315,.135],[x*1.22+v*.012,.315-l,.16]],.038,tipOn(i))}};
  const sides=(len,w=.03)=>{for(const sd of[-1,1])for(let i=0;i<2;i++){const z=.06-i*.07;strand([[sd*.12,.3,z],[sd*.16,.22,z+.01],[sd*.155,.12-len*.4,z],[sd*(.14-i*.01),.1-len,z-.01]],w,F.tip&&sd>0&&i===0?tipM:hairM)}};
  const back=(n,len)=>{for(let i=0;i<n;i++){const v=(i/(n-1)-.5)*2;strand([[v*.08,.33,-.04],[v*.13,.28,-.14],[v*.14,.12,-.17],[v*.13+v*.02,.12-len,-.15]],.045)}};
  if(st==='messy'){bangs(7,.06);sides(.06);back(5,.06);strand([[.0,.33,0],[.02,.4,.02],[.06,.42,.0]],.012,tipM)}
- else if(st==='shaggy'){bangs(6,.075,1.1);sides(.12,.032);back(6,.12)}
- else if(st==='slick'){for(let i=0;i<7;i++){const v=(i/6-.5)*2;strand([[v*.1,.27,.13],[v*.11,.34,.03],[v*.12,.3,-.1],[v*.12,.2,-.16]],.032)}sides(.0,.022)}
+ else if(st==='shaggy'){bangs(6,.075,1.1);sides(.12,.032);back(6,.12);if(F.pony)strand([[0,.24,-.15],[0,.18,-.2],[.01,.1,-.21],[.02,.03,-.18]],.03)}
+ else if(st==='slick'){for(let i=0;i<11;i++){const v=(i/10-.5)*2;strand([[v*.1,.255,.14],[v*.115,.34,.05],[v*.125,.31,-.09],[v*.12,.2,-.165]],.022,i===8&&F.tip?tipM:hairM,.3)}sides(.0,.022);strand([[-.03,.3,.135],[-.05,.27,.16],[-.065,.21,.165]],.012)}
+ else if(st==='pony'){for(let i=0;i<11;i++){const v=(i/10-.5)*2;strand([[v*.1,.255,.14],[v*.115,.34,.05],[v*.1,.31,-.09],[v*.04,.2,-.165]],.022,hairM,.3)}strand([[0,.22,-.16],[0,.14,-.2],[.01,-.05,-.21],[.03,-.28,-.18]],.05);for(const sd of[-1,1])strand([[sd*.12,.28,.08],[sd*.155,.2,.08],[sd*.15,.08,.06],[sd*.14,0,.05]],.014)}
+ else if(st==='bob'){bangs(5,.05,.9);strand([[-.01,.34,.02],[-.07,.33,.13],[-.1,.2,.168],[-.115,.1,.15]],.055);for(const sd of[-1,1])for(const z of[.07,0,-.07])strand([[sd*.1,.33,z],[sd*.165,.24,z],[sd*.165,.1,z],[sd*.125,.03,z+.03]],.042);back(7,.1)}
+ else if(st==='parted'){for(let i=0;i<7;i++){const v=(i/6-.5)*2;strand([[.04,.335,.02],[.04+v*.09,.335,.1],[v*.13,.3,.14],[v*.15,.26,.13]],.034)}sides(.04,.024);back(5,.04)}
  else if(st==='long'){bangs(6,.065,1.05);sides(.36,.034);back(7,.42)}
  else if(st==='short'){bangs(5,.035,.95);sides(.02,.024);back(5,.02)}
  else if(st==='spiky'){bangs(5,.05);for(let i=0;i<9;i++){const an=i/8*Math.PI*1.4-Math.PI*.7,x=Math.sin(an),y=Math.cos(an);strand([[x*.08,.27+y*.05,-.03],[x*.15,.3+y*.08,-.06],[x*.23,.3+y*.14,-.08]],.04,i%3?hairM:tipM)}back(4,.04)}
@@ -390,12 +411,26 @@ build=()=>{
  // il simbolo dello schermo diventa un ologramma accanto alla tempia
  scr=new THREE.Mesh(new THREE.PlaneGeometry(.13,.1),new THREE.MeshBasicMaterial({map:stex,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));scr.position.set(.24,.22,.03);scr.rotation.y=-.35;head.add(scr);
  const ant=new THREE.Mesh(new THREE.SphereGeometry(.016,10,8),accentMat);ant.position.set(.148,.15,.02);head.add(ant);
-  const arm=s=>{const sh=limb(.2,.036,shell);sh.position.set(s*.25,.46,0);spine.add(sh);const el=limb(.18,.031,shell);el.position.y=-.24;sh.add(el);const hm=FACE[cur].glove?H(a.col,.9):H(mix(FACE[cur].skin,0xd8f4ff,.6),.9),h=new THREE.Group();h.position.y=-.215;el.add(h);
+  const arm=s=>{const sh=limb(.2,.036,shell);sh.position.set(s*.25,.46,0);spine.add(sh);const el=limb(.18,.031,shell);el.position.y=-.24;sh.add(el);const hm=FACE[cur].glove?H(mix(FACE[cur].glove,a.col,.35),.85):H(mix(FACE[cur].skin,0xd8f4ff,.6),.9),h=new THREE.Group();h.position.y=-.215;el.add(h);
   const palm=new THREE.Mesh(new THREE.BoxGeometry(.05,.06,.022),hm);palm.position.y=-.03;h.add(palm);
   for(let f=0;f<4;f++){const fg=new THREE.Mesh(new THREE.CapsuleGeometry(.0065,.03-Math.abs(f-1.5)*.005,3,6),hm);fg.position.set((f-1.5)*.0125,-.078,.004);fg.rotation.x=.25;h.add(fg)}
   const th=new THREE.Mesh(new THREE.CapsuleGeometry(.007,.025,3,6),hm);th.position.set(s*-.03,-.035,.012);th.rotation.z=s*.7;h.add(th);return[sh,el,h]};
- const[shL,elL]=arm(-1),[shR,elR,hR]=arm(1);
+ const[shL,elL,hL]=arm(-1),[shR,elR,hR]=arm(1);
  for(const s of[-1,1]){const th=limb(.26,.06,shell);th.position.set(s*.1,0,0);th.rotation.x=-1.45;hips.add(th);const sh2=limb(.3,.05,shell);sh2.position.y=-.3;sh2.rotation.x=1.45;th.add(sh2)}
+ const wr=F.wear,acc=(c,k=1.4)=>H(c,k);
+ if(F.tie){const t=new THREE.Shape();t.moveTo(-.016,0);t.lineTo(.016,0);t.lineTo(.022,-.2);t.lineTo(0,-.23);t.lineTo(-.022,-.2);t.closePath();const tm=new THREE.Mesh(new THREE.ShapeGeometry(t),acc(F.tie,1.2));tm.position.set(0,.52,.122);tm.rotation.x=-.12;spine.add(tm)}
+ if(wr==='longcoat'||wr==='uniform'){for(const sd of[-1,1]){const g=new THREE.PlaneGeometry(.13,wr==='uniform'?.1:.34);g.translate(0,-(wr==='uniform'?.05:.17),0);const m=new THREE.Mesh(g,panM);m.material.side=THREE.DoubleSide;m.position.set(sd*.1,.02,.1);m.rotation.x=-1.35;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),lineM));hips.add(m)}}
+ if(wr==='uniform'){const gm=new THREE.LineBasicMaterial({color:0xe6c36a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});spine.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([[-.06,.52,.115],[-.02,.42,.135],[.03,.3,.135],[.035,.08,.13]].map(q=>new THREE.Vector3(...q))),gm))}
+ if(wr==='tactical'){for(const sd of[-1,1]){const st2=new THREE.Mesh(new THREE.BoxGeometry(.03,.42,.008),acc(0x3a4a3a,.9));st2.position.set(0,.33,.13);st2.rotation.z=sd*.55;spine.add(st2)}}
+ if(wr==='hoodie'){const hd=new THREE.Mesh(new THREE.TorusGeometry(.12,.04,8,18,Math.PI),panM);hd.position.set(0,.58,-.05);hd.rotation.set(-.4,0,Math.PI);spine.add(hd);for(const[x,y]of[[-.08,.38],[.09,.18],[-.05,.12]]){const g=new THREE.PlaneGeometry(.06,.05);const m=new THREE.LineSegments(new THREE.EdgesGeometry(g),lineM);m.position.set(x,y,.135);m.rotation.z=.3;spine.add(m)}}
+ if(F.scarf){const sc=H(0xb8c4cc,.9);const rg=new THREE.Mesh(new THREE.TorusGeometry(.065,.03,8,20),sc);rg.rotation.x=Math.PI/2;rg.position.y=.57;spine.add(rg);const NC=new THREE.Vector3(0,.5,0);strand([[-.05,.56,-.06],[-.16,.5,-.18],[-.3,.47,-.22],[-.45,.52,-.3]],.05,sc,.2,spine,NC);strand([[.04,.55,.07],[.06,.45,.13],[.05,.33,.14]],.035,sc,.25,spine,NC)}
+ const it=F.item;
+ if(it==='clip'){const cb=new THREE.Mesh(new THREE.BoxGeometry(.15,.2,.008),acc(0x6a5a42,.8));cb.position.set(0,.3,.17);cb.rotation.x=-.2;cb.add(new THREE.LineSegments(new THREE.EdgesGeometry(cb.geometry),lineM));const pg=new THREE.Mesh(new THREE.PlaneGeometry(.12,.15),acc(0xeaf6ff,.7));pg.position.z=.006;cb.add(pg);spine.add(cb)}
+ if(it==='stamp'){const sp2=new THREE.Mesh(new THREE.BoxGeometry(.04,.05,.04),acc(0xe0303f,1.6));sp2.position.set(0,-.07,.025);hR.add(sp2)}
+ if(it==='watch'){const w2=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.008,20),acc(0xe6c36a,1.6));w2.rotation.x=Math.PI/2;w2.position.set(0,-.06,.03);hL.add(w2)}
+ if(it==='binoc'){for(const sd of[-1,1]){const b2=new THREE.Mesh(new THREE.CylinderGeometry(.014,.016,.06,10),acc(0xc8a060,1.2));b2.rotation.x=Math.PI/2;b2.position.set(sd*.018,-.06,.03);hR.add(b2)}}
+ if(it==='book'){for(const sd of[-1,1]){const pg=new THREE.Mesh(new THREE.PlaneGeometry(.11,.15),acc(0xdfeefa,.65));pg.material.side=THREE.DoubleSide;pg.position.set(sd*.056,.16,.2);pg.rotation.set(-.9,sd*-.2,0);spine.add(pg)}const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([0,1,2,3,4,5].map(k=>new THREE.Vector3(.015+k*.016,.15+[0,.01,.005,.02,.015,.035][k]*1.4,.205+([0,.01,.005,.02,.015,.035][k])))),new THREE.LineBasicMaterial({color:0x7fd4ff}));spine.add(ln)}
+ if(it==='flame'){const lt=new THREE.Mesh(new THREE.BoxGeometry(.025,.04,.012),acc(0xaab4c0,.9));lt.position.set(0,-.07,.03);hR.add(lt);const fl=new THREE.Mesh(new THREE.ConeGeometry(.012,.045,8),acc(0x5ad1ff,2.2));fl.position.y=.042;fl.onBeforeRender=()=>{fl.scale.set(1,1+Math.sin(performance.now()*.023)*.25,1)};lt.add(fl)}
  J={hips,spine,neck,head,shL,elL,shR,elR,hR};
  phase={g:null,t:0,next:2+Math.random()*3};
 };

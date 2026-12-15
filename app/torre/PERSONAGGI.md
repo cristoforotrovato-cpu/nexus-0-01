@@ -2,6 +2,22 @@
 
 *Decisioni del Direttore del 15/12/2026: gli avatar si ispirano allo **stile anime AAA** del riferimento in STILE.md §5, e hanno **volti anime scoperti**, coerenti con personalità e carattere. Lo schermo con il simbolo non è più la faccia: diventa un piccolo ologramma accanto alla tempia. La colonna «Visore» della tabella sotto vale ora come «accessorio con il simbolo».*
 
+## Canone: i ritratti ufficiali (15/12/2026)
+
+*Il Direttore ha consegnato i sette ritratti ufficiali, in `prova/ritratti/`. **Da oggi sono loro il riferimento**: dove questo documento li contraddice, vincono i ritratti. In tutti c'è la stessa sala dati notturna, con i pannelli ciano e il distintivo luminoso sul petto.*
+
+| Agente | Nel ritratto | Nell'ologramma 3D (v8) |
+|---|---|---|
+| Filo | giovane, capelli castani spettinati, occhi castani, camicia kaki a maniche arrotolate, gilet tattico blu, cartellina stretta al petto, sorriso gentile | capelli `messy` castani, iride ambra, gilet a pannelli su camicia chiara, cartellina |
+| Lucien | castano, codino, barba corta, sorriso furbo, giacca tattica verde scura, sciarpa grigia al vento, binocolo, guanti senza dita | `shaggy` con codino, barba corta, cinghie incrociate, sciarpa con un lembo al vento, binocolo in mano |
+| Cassius | maturo, capelli neri tirati indietro con una ciocca grigia, sguardo severo, abito nero a tre pezzi, cravatta rossa, guanti neri, timbro rosso | `slick` con ciocca grigia, sopracciglia severe, barba corta, cravatta rossa, guanti scuri, timbro in mano (niente più monocolo) |
+| Ambrose | anziano, capelli d'argento raccolti in coda, pizzetto, cappotto lungo nero ricamato d'oro, orologio da tasca | `pony` d'argento, pizzetto, rughe, cappotto lungo con le falde, orologio d'oro; **accento oro `#E6C36A`** |
+| Pascal | capelli neri ordinati con la riga, occhiali tondi, dolcevita e cappotto lungo nero, quaderno con il grafico luminoso | `parted`, occhiali tondi, cappotto lungo, quaderno aperto con la linea del grafico |
+| Vesper | donna, caschetto nero con una ciocca sull'occhio, monocolo con catenella, uniforme militare nera con finiture d'oro, stivali alti | `bob` con la ciocca lunga, monocolo (passato da Cassius a lei), uniforme con la linea d'oro (niente più cappello) |
+| Zephyr | ragazzo, capelli viola spettinati, occhi viola, sorriso largo, giacca nera oversize piena di toppe, accendino dalla fiamma blu, scarpe da ginnastica | `spiky` viola, iride viola, cappuccio e toppe, accendino con la fiamma che guizza; **accento viola `#A97BFF`** |
+
+Accenti cambiati per seguire i ritratti: Ambrose passa dal viola all'oro, Zephyr dal giallo al viola. Il Quartier generale 2D usa ancora i colori vecchi: vanno allineati.
+
 ## Volti (v2, 15/12/2026)
 
 Il volto è una texture disegnata dal codice: occhi, sopracciglia, bocca e guance animati, con ammiccare, sguardo ed espressione legati allo stato. Anteprima: `volti-v2.png`.
@@ -36,10 +52,10 @@ Regole comuni:
 | **Filo** (stagista) | giovane e snello; giacca corta da tecnico con maniche arrotolate, pantaloni cargo | ciano `#00BFFF` | visore piatto e largo, con il cursore | righe di testo che scorrono nell'aria | tablet sottobraccio, badge «STAGE» |
 | **Lucien** (inviato) | il più alto; trench lungo da reporter che si muove con il passo, stivali | verde radar `#39D98A` | visore stretto a fessura, con il punto radar | onde radar concentriche attorno a lui | borsa a tracolla piena di fascicoli, antenna sulla spalla |
 | **Cassius** (revisore) | composto, postura eretta; completo a tre pezzi, gilet, polsini argento | bianco `#E8F6FF` | visore ovale incorniciato d'argento, con la spunta | sigilli di verifica che compaiono e si chiudono | penna stilografica, timbro APPROVED alla cintura |
-| **Ambrose** (archivista) | figura lunga e quieta; soprabito a mantella, guanti | lavanda `#C9A6FF` | visore a schermo verticale, con il § | pagine luminose che si ordinano in pile | registro rilegato, catenella con le chiavi d'archivio |
+| **Ambrose** (archivista) | figura lunga e quieta; soprabito a mantella, guanti | lavanda `#E6C36A` | visore a schermo verticale, con il § | pagine luminose che si ordinano in pile | registro rilegato, catenella con le chiavi d'archivio |
 | **Pascal** (analista) | asciutto e preciso; dolcevita, giacca strutturata, occhiali-HUD sopra il visore | azzurro dati `#7FD4FF` | visore rettangolare con griglia, e la riga che sale | grafici olografici che ruotano in orbita | regolo argento, polsino con contatore |
 | **Vesper** (regista) | elegante e scura; cappotto lungo asimmetrico, cappello a tesa larga | rosa `#FF6FAE` | visore nero con una sola linea di luce | cornici di inquadratura che si aprono attorno al soggetto | mirino da regista al collo, guanti neri |
-| **Zephyr** (deviazioni) | il più dinamico; giacca oversize con nastri che svolazzano, scarpe da corsa | giallo `#FFD23F` | visore tondo, con le scintille | scintille che collegano punti lontani | sfera di luce da lanciare, spille spaiate sulla giacca |
+| **Zephyr** (deviazioni) | il più dinamico; giacca oversize con nastri che svolazzano, scarpe da corsa | giallo `#A97BFF` | visore tondo, con le scintille | scintille che collegano punti lontani | sfera di luce da lanciare, spille spaiate sulla giacca |
 
 ## Due strade per costruirli
 

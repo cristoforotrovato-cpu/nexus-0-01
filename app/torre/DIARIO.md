@@ -76,3 +76,12 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Immagini: volti-v7.png, sala-v7.png. Prova: nessun errore.
 - Punteggio 26 (+2: i personaggi leggono come anime realistici, non più come pupazzi).
 - Prossima mossa: espressioni più ricche (sopracciglia e bocca legate al testo che dicono), ciocche che ondeggiano con il movimento, aberrazione cromatica leggera.
+
+## v8 — 15/12/2026 — i ritratti ufficiali
+- Il Direttore ha consegnato i sette ritratti ufficiali: diventano canone (PERSONAGGI.md, «Canone»). Copie leggere (480 px) in `prova/ritratti/`.
+- Ologrammi allineati ai ritratti: capelli, occhi, barba, rughe, abiti (gilet, abito con cravatta, cappotto lungo, uniforme, giacca tattica, giacca con cappuccio e toppe) e oggetti (cartellina, binocolo, timbro, orologio, quaderno, accendino); monocolo da Cassius a Vesper; cappello di Vesper tolto.
+- Accenti: Ambrose oro `#E6C36A`, Zephyr viola `#A97BFF`.
+- Nell'app: scheda agente con il ritratto ufficiale (toccando il nome in alto o di nuovo l'agente nel dock).
+- Immagini: volti-v8.png, sala-v8-agenti.png. Prova: nessun errore.
+- Punteggio 28 (+2: personaggi riconoscibili e coerenti con l'identità ufficiale).
+- Da fare: la ciocca sull'occhio di Vesper non si vede ancora; il pannello 3D in vista Agente si sovrappone al controllo segmentato; capelli tirati indietro ancora un po' a righe.
