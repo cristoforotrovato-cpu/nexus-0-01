@@ -46,3 +46,18 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Punteggio: forma 3 · luce 4 · materiali 4 · movimento 4 · carattere 4 · prestazioni 3, totale 22 su 30.
 - Fps: nel simulatore senza GPU 14–17. Sull'iPhone va misurato.
 - Prossima mossa: tappa 3 di DIREZIONE.md, collegare i pannelli e gli stati a `torre/stato` del Quartier generale (dichiarare la capacità db e leggere lo stesso documento). Poi rifinire capelli e corpi.
+
+## 15/12/2026 · v5 — interfaccia «alla Apple» e dati veri (tappa 3)
+- Misura del Direttore sull'iPhone: 4,2 ms per fotogramma. Il calcolo del telefono è largo, c'è margine per altro dettaglio.
+- Interfaccia ridisegnata secondo i principi Apple:
+  - la scena occupa tutto lo schermo e i comandi galleggiano in vetro smerigliato;
+  - titolo grande con un sottotitolo di stato;
+  - controllo segmentato Sala / Agente / Volto;
+  - dock degli agenti con un punto colorato, dove il nome compare solo sul selezionato;
+  - barra di chat in basso, con un foglio che si apre trascinando la maniglia o scrivendo;
+  - le opzioni secondarie (stato di anteprima, voce, rotazione, qualità, prestazioni) sono nel menu «…», con interruttori iOS;
+  - font di sistema, bersagli da 44 px, animazioni a molla, «riduci movimento» rispettato.
+- Dati veri: la sala legge `torre/stato` dal proprio db, ogni 60 secondi e al ritorno nell'app. Stati e attività degli agenti, registro, sequenza dei passaggi di lavoro (ricavata dagli eventi) e riepilogo «N al lavoro · N aspettano te». La skill `/ciclo-ricerca` ora scrive lo stato in entrambe le app.
+- In verticale la sala si allontana da sola per mostrare tutti e sette.
+- Punteggio: forma 3 · luce 4 · materiali 4 · movimento 4 · carattere 4 · prestazioni 4, totale 23 su 30.
+- Prossima mossa: tappa 4, rifinitura dei personaggi (capelli a nastro curvo al posto dei coni, mani, abiti a pannelli), sfruttando il margine di calcolo misurato.

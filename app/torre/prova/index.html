@@ -6,48 +6,81 @@
 <title>Watchtower 3D — prova</title>
 <meta name="claude:search" content="Sala di comando olografica in 3D con sette agenti dallo stile anime, seduti in semicerchio alle loro postazioni attorno a un nucleo luminoso. Si tocca un agente per vederlo da vicino, se ne cambia lo stato e ci si parla in chat, con risposta scritta e letta a voce; archi di luce mostrano i passaggi di lavoro. Tema notte con griglie e pannelli ciano.">
 <meta name="theme-color" content="#04080d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04080d;--ink:#e8f6ff;--mut:#8fb3c9;--cy:#00bfff;--pan:#0a1622;--line:#16314a}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 8px}
-h1{font-size:22px;line-height:1.1;margin:0;font-weight:800}
-#perf{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
-#stage{position:relative;height:min(58vh,560px);background:radial-gradient(120% 90% at 50% 30%,#0d2638,#04080d 70%)}
+:root{color-scheme:dark;--bg:#04080d;--ink:#f2f8fc;--mut:rgba(235,245,255,.62);--cy:#00bfff;--glass:rgba(22,30,40,.56);--hair:rgba(255,255,255,.12);--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 35%,#0d2638,#04080d 70%)}
 #cv{width:100%;height:100%;display:block;touch-action:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
-#tag{position:absolute;left:12px;bottom:10px;font-size:13px;background:#04080dcc;border:1px solid var(--line);padding:4px 10px;border-radius:99px}
-.row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-.row button{flex:none}
-button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
-button[aria-pressed=true]{border-color:var(--cy);color:#fff;background:#00324a}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--hair)}
+header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+header>*{pointer-events:auto}
+h1{margin:0;font:700 28px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:.2px;text-shadow:0 1px 12px #000}
+#tag{margin-top:3px;font-size:15px;color:var(--mut);text-shadow:0 1px 8px #000}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;color:var(--ink);cursor:pointer;padding:0}
+.round svg{width:22px;height:22px}
+button{font:inherit;color:inherit}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-main{max-width:760px;margin:0 auto}
-#log{padding:4px 16px;display:grid;gap:10px}
-.m{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
-.me{justify-self:end;background:#00324a}
-.ag{background:var(--pan);border:1px solid var(--line)}
-.ag small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
-form{display:flex;gap:8px;padding:10px 16px 6px;align-items:flex-end}
-textarea{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;min-height:44px}
-.note{font-size:13px;color:var(--mut);padding:0 16px 18px}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#seg{position:fixed;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:12px;gap:2px}
+#seg button{border:0;background:transparent;border-radius:9px;min-height:36px;padding:0 16px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;transition:background .25s var(--ease),color .25s}
+#seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+#dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 76px);display:flex;gap:6px;justify-content:center;padding:0 10px;transition:transform .45s var(--ease),opacity .3s}
+#ags{display:flex;gap:2px;padding:5px;border-radius:22px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+#ags button{flex:none;border:0;background:transparent;border-radius:17px;min-height:44px;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;transition:background .25s var(--ease),color .25s}
+#ags i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+#ags button[aria-pressed=true]{background:rgba(255,255,255,.15);color:#fff}
+#ags b{font-weight:600}
+@media(max-width:520px){#ags button:not([aria-pressed=true]) b{display:none}#ags button{padding:0 13px}}
+#sheet{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);border-radius:24px;padding:6px 8px 8px;max-width:640px;margin:0 auto;transition:transform .45s var(--ease)}
+#grab{display:block;margin:0 auto 4px;width:60px;height:18px;border:0;background:transparent;cursor:pointer;position:relative}
+#grab::after{content:"";position:absolute;left:15px;right:15px;top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+#log{display:grid;gap:8px;max-height:0;overflow-y:auto;transition:max-height .45s var(--ease);padding:0 4px}
+body.open #log{max-height:42vh;padding-bottom:8px}
+body.open #dock{transform:translateY(20px);opacity:0;pointer-events:none}
+.m{padding:9px 13px;border-radius:18px;max-width:86%;white-space:pre-wrap;font-size:16px}
+.me{justify-self:end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px}
+.ag{background:rgba(255,255,255,.1);border-bottom-left-radius:6px}
+.ag small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+form{display:flex;gap:6px;align-items:flex-end}
+textarea{flex:1;font:16px/1.35 inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.1);border:0;border-radius:20px;padding:11px 15px;resize:none;min-height:44px;max-height:120px}
+textarea::placeholder{color:var(--mut)}
+#send{background:#0a84ff;color:#fff}#send:disabled{background:rgba(255,255,255,.12);color:var(--mut)}
+#mic{background:rgba(255,255,255,.1)}#mic[aria-pressed=true]{background:#ff453a}
+#menu{position:fixed;top:calc(env(safe-area-inset-top) + 62px);right:12px;width:min(300px,calc(100vw - 24px));border-radius:16px;padding:6px 0;transform-origin:top right;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .2s}
+body.menu #menu{transform:none;opacity:1;pointer-events:auto}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;min-height:44px;font-size:16px;border-bottom:.5px solid var(--hair)}
+.it:last-of-type{border-bottom:0}
+.sw{width:51px;height:31px;border-radius:16px;border:0;background:rgba(255,255,255,.18);position:relative;cursor:pointer;transition:background .25s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .3s var(--ease)}
+.sw[aria-pressed=true]{background:#30d158}.sw[aria-pressed=true]::after{transform:translateX(20px)}
+.cap{padding:10px 16px 4px;font-size:12px;color:var(--mut);text-transform:none}
+#sts{display:flex;gap:4px;padding:4px 12px 8px;flex-wrap:wrap}
+#sts button{border:0;border-radius:9px;min-height:34px;padding:0 10px;background:rgba(255,255,255,.08);color:var(--mut);font-size:13px;cursor:pointer}
+#sts button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
+#perf{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.note{padding:8px 16px 6px;font-size:12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Watchtower 3D</h1><div id="perf">avvio…</div></header>
-<div id="stage"><canvas id="cv" aria-label="Avatar 3D dell'agente selezionato"></canvas><div id="load">Carico il motore 3D…</div><div id="tag">Filo · al lavoro</div></div>
-<main>
-<div class="row" id="ags" role="group" aria-label="Agente"></div>
-<div class="row" id="sts" role="group" aria-label="Stato"></div>
+<div id="stage"><canvas id="cv" aria-label="Sala comune 3D con i sette agenti"></canvas><div id="load">Carico la sala…</div></div>
+<header><div><h1>Watchtower</h1><div id="tag">Sala comune</div></div>
+<button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header>
+<div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
+<div id="menu" class="glass" role="menu">
+<div class="cap">Stato dell'agente (anteprima)</div><div id="sts" role="group" aria-label="Stato"></div>
+<div class="it">Voce<button id="voce" class="sw" type="button" aria-pressed="true" aria-label="Voce"></button></div>
+<div class="it">Ruota la sala<button id="giro" class="sw" type="button" aria-pressed="false" aria-label="Ruota la sala"></button></div>
+<div class="it">Alta qualità<button id="q" class="sw" type="button" aria-pressed="true" aria-label="Alta qualità"></button></div>
+<div class="it">Prestazioni<span id="perf">—</span></div>
+<p class="note">Agenti AI: rispondono con il tuo piano Claude. Consigliano, non avviano cicli e non pubblicano. Su iPhone, per dettare usa il microfono della tastiera.</p>
+</div>
+<div id="dock"><div id="ags" class="glass" role="group" aria-label="Agenti"></div></div>
+<div id="sheet" class="glass"><button id="grab" type="button" aria-label="Mostra la conversazione"></button>
 <div id="log" aria-live="polite"></div>
-<form id="f"><textarea id="t" rows="1" placeholder="Scrivi all'agente…" aria-label="Messaggio"></textarea><button id="mic" type="button" hidden aria-pressed="false">Detta</button><button type="submit">Invia</button></form>
-<div class="row"><button id="voce" type="button" aria-pressed="true">Voce attiva</button><button id="giro" type="button" aria-pressed="false">Ruota la vista</button><button id="q" type="button">Qualità: alta</button><button id="pp" type="button" aria-pressed="false">Primo piano</button><button id="sala" type="button">Sala</button></div>
-<p class="note">Agenti AI: le risposte le genera Claude nel ruolo dell'agente, con il tuo piano. In chat consigliano, non avviano cicli e non pubblicano. Su iPhone, per parlare usa il microfono della tastiera. Trascina sulla scena per girare attorno all'avatar, tocca l'avatar perché ti guardi.</p>
-</main>
+<form id="f"><textarea id="t" rows="1" placeholder="Scrivi a Filo" aria-label="Messaggio"></textarea><button id="mic" class="round" type="button" hidden aria-pressed="false" aria-label="Detta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send" class="round" type="submit" aria-label="Invia" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <script type="module">
 {
@@ -70,16 +103,24 @@ const AG={
 };
 const ST={lavora:'al lavoro',attende:'aspetta te',pausa:'in pausa',dorme:'dorme'};
 const REGOLE="Contesto: Nexus 0.01 è una testata Instagram (@nexus_0.01) scritta da sette agenti AI sotto la direzione di un Direttore umano, che ora ti scrive dalla Watchtower. Ultime notizie (15/12/2026): lo Standard «Il 16% o il 32%?» è APPROVED; Istat ha pubblicato oggi il dato 2026 (29,5% delle imprese con almeno 10 addetti usa l'AI, UE27 32,5%); il titolo lo sceglie il Direttore. Regole: rispondi in italiano, al massimo 70 parole, nel tuo carattere, testo semplice senza elenchi né markdown. Sei un agente AI: se te lo chiedono, dillo. In chat non avvii cicli e non pubblichi: se ti chiede un lavoro, rispondi che va confermato in una sessione Claude Code. Non inventare dati: se non sai, dì che non lo sai. Nessun dato personale di terzi.";
-let focus='filo',mode='sala',cur='filo',stato='lavora',talking=false,hist={};
+let focus='filo',mode='sala',close=false,cur='filo',stato='lavora',talking=false,hist={};
 
 // ---- UI ----
-$('#ags').innerHTML=Object.entries(AG).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===cur}">${a.n}</button>`).join('');
+$('#ags').innerHTML=Object.entries(AG).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===cur}" aria-label="${a.n}"><i style="color:#${a.col.toString(16).padStart(6,'0')};background:currentColor"></i><b>${a.n}</b></button>`).join('');
 $('#sts').innerHTML=Object.entries(ST).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===stato}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
-const tag=()=>{$('#tag').textContent=typeof mode!=='undefined'&&mode==='sala'?'Sala comune · 7 agenti · stati di esempio':`${AG[cur].n} · ${talking?'parla':ST[stato]}`};
+let SUM='Sala comune · stati di esempio';
+const tag=()=>{$('#tag').textContent=mode==='sala'?SUM:`${AG[cur].n}, ${AG[cur].r} · ${talking?'parla':ST[stato]}`;$('#t').placeholder='Scrivi a '+AG[cur].n};
+const D=document.body,openSheet=o=>{D.classList.toggle('open',o);$('#grab').setAttribute('aria-label',o?'Nascondi la conversazione':'Mostra la conversazione')};
+$('#grab').onclick=()=>openSheet(!D.classList.contains('open'));
+$('#t').addEventListener('focus',()=>{if((hist[cur]||[]).length)openSheet(true)});
+$('#t').addEventListener('input',e=>{$('#send').disabled=!e.target.value.trim();e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
+$('#more').onclick=e=>{e.stopPropagation();const o=!D.classList.contains('menu');D.classList.toggle('menu',o);$('#more').setAttribute('aria-expanded',o)};
+document.addEventListener('pointerdown',e=>{if(D.classList.contains('menu')&&!e.target.closest('#menu,#more')){D.classList.remove('menu');$('#more').setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false)}});
 $('#ags').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x===b);pick?pick(cur):0;renderLog();tag()};
 $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato=b.dataset.s;setSt&&setSt(stato);for(const x of $('#sts').children)x.setAttribute('aria-pressed',x===b);tag()};
 let voce=true,giro=false;
-$('#voce').onclick=e=>{voce=!voce;e.target.setAttribute('aria-pressed',voce);e.target.textContent=voce?'Voce attiva':'Voce spenta';if(!voce&&tts)tts.stop()};
+$('#voce').onclick=e=>{voce=!voce;e.target.setAttribute('aria-pressed',voce);if(!voce&&tts)tts.stop()};
 $('#giro').onclick=e=>{giro=!giro;e.target.setAttribute('aria-pressed',giro)};
 const log=$('#log');
 function renderLog(){const h=hist[cur]||[];log.innerHTML='';for(const m of h){const d=document.createElement('div');d.className='m '+(m.role==='user'?'me':'ag');d.textContent=m.content;if(m.role!=='user'){const s=document.createElement('small');s.textContent=`${AG[cur].n} · agente AI`;d.append(s)}log.append(d)}}
@@ -98,7 +139,7 @@ let n=0;
 $('#f').onsubmit=async e=>{
  e.preventDefault();const q=$('#t').value.trim();if(!q)return;
  if(!sample){alertLine('La chat non è disponibile in questa vista.');return}
- $('#t').value='';if(pick&&mode==='sala')pick(cur);const a=AG[cur],k=cur;
+ $('#t').value='';$('#send').disabled=true;$('#t').style.height='';openSheet(true);if(pick&&mode==='sala')pick(cur);const a=AG[cur],k=cur;
  const h=hist[k]=(hist[k]||[]).concat({role:'user',content:q}).slice(-12);
  renderLog();
  const d=document.createElement('div');d.className='m ag';d.textContent='…';log.append(d);
@@ -389,6 +430,15 @@ function ctx(A,fn){const tk=talking,lac=lookAtCam;cur=A.id;stato=A.st;J=A.J;pose
 const AGS=LAY.map((id,i)=>station(id,i));
 AGS.forEach(A=>ctx(A,()=>{build();A.phase.next=Math.random()*4}));
 for(const x of $('#sts').children)x.setAttribute('aria-pressed',x.dataset.s===stato);
+// ---- dati veri: torre/stato ----
+async function loadTorre(){const db=await use('db');if(!db)return;try{const sn=await db.doc('torre/stato').get();if(sn.exists)applyTorre(sn.data())}catch(e){}}
+function applyTorre(T){if(!T||typeof T!=='object')return;
+ for(const A of AGS){const g=T.agenti&&T.agenti[A.id];if(g){if(ST[g.stato])A.st=g.stato;if(g.attivita)ATT[A.id]=String(g.attivita)}}
+ if(Array.isArray(T.eventi)&&T.eventi.length){EV.length=0;T.eventi.slice(-6).forEach(e=>EV.push(`${e.t||''}  ${String(e.chi||'').toUpperCase()}  ${e.testo||''}`));
+  const ch=T.eventi.map(e=>e.chi).filter(c=>STN[c]);const nq=[];for(let i=1;i<ch.length;i++)if(ch[i]!==ch[i-1])nq.push([ch[i-1],ch[i]]);if(nq.length){SEQ.length=0;nq.slice(-8).forEach(x=>SEQ.push(x))}}
+ const c={lavora:0,attende:0};AGS.forEach(A=>{if(A.st in c)c[A.st]++});SUM=`${c.lavora} al lavoro · ${c.attende} ${c.attende===1?'aspetta':'aspettano'} te`+(T.aggiornato?` · ${T.aggiornato}`:'');stato=STN[focus].st;tag()}
+loadTorre();setInterval(()=>{if(!document.hidden)loadTorre()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTorre()});
+cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
 const SEQ=[['lucien','pascal'],['pascal','filo'],['filo','cassius'],['cassius','filo'],['filo','ambrose'],['ambrose','vesper'],['vesper','zephyr'],['zephyr','filo']];let si=0,pk=null,pkT=1.5;
 const pkM=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));pkM.visible=false;S.add(pkM);
 const pkL=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x00bfff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(pkL);
@@ -396,12 +446,13 @@ function hop(dt){pkT+=dt;
  if(!pk&&pkT>2.6){const[a,b]=SEQ[si++%SEQ.length];const pa=STN[a].root.localToWorld(new THREE.Vector3(0,1.55,0)),pb=STN[b].root.localToWorld(new THREE.Vector3(0,1.55,0));const mid=pa.clone().add(pb).multiplyScalar(.5);mid.y+=.9+pa.distanceTo(pb)*.18;
   pk={cu:new THREE.QuadraticBezierCurve3(pa,mid,pb),t:0,b};pkL.geometry.dispose();pkL.geometry=new THREE.BufferGeometry().setFromPoints(pk.cu.getPoints(48));pkL.material.color.setHex(AG[a].col);pkM.material.color.setHex(AG[a].col);pkM.visible=true;pkT=0;lastHop=AG[a].n+' → '+AG[b].n}
  if(pk){pk.t+=dt/1.8;pkM.position.copy(pk.cu.getPoint(Math.min(pk.t,1)));pkL.material.opacity=.7*Math.sin(Math.min(1,pk.t/1.25)*Math.PI);if(pk.t>=1.25){STN[pk.b].pulse=1;pk=null;pkM.visible=false;pkL.material.opacity=0}}}
-pick=id=>{focus=id;cur=id;mode='agente';stato=STN[id].st;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x.dataset.a===id);for(const x of $('#sts').children)x.setAttribute('aria-pressed',x.dataset.s===stato);STN[id].root.localToWorld(glow.position.set(0,.95,.75));glow.color.setHex(AG[id].col);renderLog();tag()};
+pick=id=>{focus=id;cur=id;mode='agente';stato=STN[id].st;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x.dataset.a===id);for(const x of $('#sts').children)x.setAttribute('aria-pressed',x.dataset.s===stato);STN[id].root.localToWorld(glow.position.set(0,.95,.75));glow.color.setHex(AG[id].col);renderLog();tag();syncSeg()};
 setSt=s=>{STN[focus].st=s;stato=s};
-$('#sala').onclick=()=>{mode='sala';close=false;$('#pp').setAttribute('aria-pressed',false);tag()};
+const syncSeg=()=>{const v=mode==='sala'?'sala':close?'volto':'agente';for(const x of $('#seg').children)x.setAttribute('aria-pressed',x.dataset.v===v)};
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='sala'){mode='sala';close=false;openSheet(false)}else{if(mode==='sala')pick(focus);close=v==='volto'}syncSeg();tag()};
 // ---- camera (trascina) ----
-let az=0,el=.38,drag=null,close=false;const camP=new THREE.Vector3(0,4,9),camT=new THREE.Vector3(0,1,-1);
-$('#pp').onclick=e=>{if(mode==='sala')pick(focus);close=!close;e.target.setAttribute('aria-pressed',close)};
+let az=0,el=.38,drag=null;const camP=new THREE.Vector3(0,4,9),camT=new THREE.Vector3(0,1,-1);
+
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el,m:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));az=drag.az-dx*.008;el=Math.max(.02,Math.min(.85,drag.el+dy*.005))});
 const rc=new THREE.Raycaster(),pv=new THREE.Vector2();
@@ -409,7 +460,7 @@ cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const r=cv.getBoundingCli
  if(hit){let o=hit.object;while(o&&!AGS.some(A=>A.chair===o))o=o.parent;const A=AGS.find(A=>A.chair===o);if(A){if(A.id===focus&&mode==='agente')lookAtCam=3;else pick(A.id)}}}drag=null});
 let comp=null,bloom=null,hq=!!FX;
 if(FX){const[{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=FX;comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.5,.55);comp.addPass(bloom);comp.addPass(new OutputPass())}
-$('#q').onclick=e=>{if(!comp)return;hq=!hq;low=-99;e.target.textContent='Qualità: '+(hq?'alta':'ridotta')};
+$('#q').onclick=e=>{if(!comp)return;hq=!hq;low=-99;e.target.setAttribute('aria-pressed',hq)};
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);if(comp){comp.setPixelRatio(Math.min(devicePixelRatio,2));comp.setSize(w,h)}C.aspect=w/h;C.fov=w<h?50:38;C.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv);size();
 // ---- ciclo a 30 fps ----
@@ -421,7 +472,7 @@ function loop(now){
  const t0=performance.now();T+=dt;
  if(giro&&!drag)az+=dt*.15;
  {let gp,gt;const cz=mode==='agente'&&(close||talking);
-  if(mode==='sala'){const d=9;gp=new THREE.Vector3(Math.sin(az)*d*Math.cos(el),.8+Math.sin(el)*d,-.9+Math.cos(az)*d*Math.cos(el));gt=new THREE.Vector3(0,1.1,-1.3)}
+  if(mode==='sala'){const d=Math.min(14.5,Math.max(9,9*.75/C.aspect));gp=new THREE.Vector3(Math.sin(az)*d*Math.cos(el),.8+Math.sin(el)*d,-.9+Math.cos(az)*d*Math.cos(el));gt=new THREE.Vector3(0,1.1,-1.3)}
   else{const R0=STN[focus].root;if(cz){const lh=R0.worldToLocal(STN[focus].J.head.getWorldPosition(new THREE.Vector3()));lh.y+=.17;gt=R0.localToWorld(lh.clone());gp=R0.localToWorld(lh.add(new THREE.Vector3(Math.sin(az*.4)*.8,.04,1.05)))}else{gp=R0.localToWorld(new THREE.Vector3(Math.sin(az*.5)*2.2,1.75,2.3));gt=R0.localToWorld(new THREE.Vector3(0,1.25,0))}}
   const kk=Math.min(1,dt*2.2);camP.lerp(gp,kk);camT.lerp(gt,kk);C.position.copy(camP);C.lookAt(camT);if(cz)C.rotateZ(.07)}
  for(const A of AGS){ctx(A,()=>animate(reduce?T*.3:T,dt));A.ring.material.opacity=.3+Math.sin(T*1.5+A.root.position.x)*.12+A.pulse;A.pulse=Math.max(0,A.pulse-dt*1.2)}
@@ -433,7 +484,7 @@ function loop(now){
  PAN.forEach((p,i)=>{p.m.position.y=p.y+Math.sin(T*.8+i*2)*.02});
  (hq&&comp)?comp.render(dt):R.render(S,C);
  ms=ms*.9+(performance.now()-t0)*.1;fr++;fpsT+=dt;
- if(fpsT>=1){const f=fr/fpsT;if(hq&&f<24){low++;if(low>2){hq=false;$('#q').textContent='Qualità: ridotta'}}else low=0;$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms · risposte ${n}`;fr=0;fpsT=0}
+ if(fpsT>=1){const f=fr/fpsT;if(hq&&f<24){low++;if(low>2){hq=false;$('#q').setAttribute('aria-pressed',false)}}else low=0;$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms`;fr=0;fpsT=0}
 }
 requestAnimationFrame(loop);
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
