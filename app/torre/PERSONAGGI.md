@@ -1,6 +1,27 @@
 # Watchtower 3D — i sette personaggi
 
-*Decisione del Direttore del 15/12/2026: gli avatar si ispirano allo **stile anime AAA** del riferimento in STILE.md §5. Interpretazione adottata: **corpo e abiti anime, volto coperto da un visore-schermo**. Il visore conserva l'identità dei ritratti: lo schermo con il simbolo resta la «faccia». Se il Direttore preferisce volti anime scoperti, cambiano solo le teste.*
+*Decisioni del Direttore del 15/12/2026: gli avatar si ispirano allo **stile anime AAA** del riferimento in STILE.md §5, e hanno **volti anime scoperti**, coerenti con personalità e carattere. Lo schermo con il simbolo non è più la faccia: diventa un piccolo ologramma accanto alla tempia. La colonna «Visore» della tabella sotto vale ora come «accessorio con il simbolo».*
+
+## Volti (v2, 15/12/2026)
+
+Il volto è una texture disegnata dal codice: occhi, sopracciglia, bocca e guance animati, con ammiccare, sguardo ed espressione legati allo stato. Anteprima: `volti-v2.png`.
+
+| Agente | Occhi | Sopracciglia e bocca | Capelli | Tratti | Tic del volto |
+|---|---|---|---|---|---|
+| **Filo** | grandi e tondi, iride ciano, due riflessi | alte (zelo), sorriso aperto | blu notte spettinati, ciuffo ribelle ciano | lentiggini, rossore | sbatte spesso le palpebre, sguardo che salta tra tastiera e te |
+| **Lucien** | a mandorla e affilati, verde radar | angolate (fiuto), mezzo sorriso storto | grigio cenere arruffato, ciocca verde | pelle abbronzata | occhi che scrutano ai lati, come a sondare l'orizzonte |
+| **Cassius** | stretti e calmi, palpebra a mezz'asta, iride argento | dritte e sottili, bocca a linea | argento pettinato all'indietro | segni d'età sotto gli occhi, monocolo con la spunta | ammicca di rado, sguardo fermo |
+| **Ambrose** | morbidi e abbassati, lavanda, ciglia lunghe | appena tristi, sorriso minimo | viola scuro, lunghi e raccolti dietro | guanti | sguardo basso, come su una pagina |
+| **Pascal** | piccoli e concentrati, azzurro dati | neutre, bocca a linea | blu-nero corti | occhiali con un grafico nella lente | quasi immobile, ammicca pochissimo |
+| **Vesper** | felini, con eyeliner alato, iride rosa | leggermente arcuate, labbra colorate | quasi neri, lunghi, ciocca rosa, cappello a tesa larga | guanti neri | sguardo lento, a mezz'asta in pausa |
+| **Zephyr** | enormi, iride oro con riflesso a stella | molto alte, ghigno aperto con un canino | oro a punte, punte chiare | pelle scura, rossore | non sta mai fermo: occhi rapidi, ammicca spesso |
+
+Espressioni per stato:
+- **al lavoro:** sopracciglia aggrottate, sguardo in basso verso la scrivania;
+- **aspetta te:** sopracciglia alzate, ti guarda e accenna un sorriso;
+- **in pausa:** palpebre a mezz'asta;
+- **dorme:** occhi chiusi ad arco;
+- **parla:** la bocca segue la voce e l'inquadratura passa al primo piano.
 
 Regole comuni:
 - proporzioni anime: 7–7,5 teste, gambe lunghe, spalle nette, mani espressive;
