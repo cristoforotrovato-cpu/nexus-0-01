@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Watchtower 3D — prova</title>
+<meta name="claude:search" content="Prova tecnica di un avatar 3D animato con testa a schermo, seduto a una scrivania in un ufficio scuro con luce ciano. Si sceglie uno dei sette agenti della redazione, se ne cambia lo stato e ci si parla in chat, con risposta scritta e letta a voce. Mostra fotogrammi al secondo per misurare la fluidità sul telefono.">
+<meta name="theme-color" content="#04080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04080d;--ink:#e8f6ff;--mut:#8fb3c9;--cy:#00bfff;--pan:#0a1622;--line:#16314a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 8px}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:800}
+#perf{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+#stage{position:relative;height:min(58vh,560px);background:radial-gradient(120% 90% at 50% 30%,#0d2638,#04080d 70%)}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+#tag{position:absolute;left:12px;bottom:10px;font-size:13px;background:#04080dcc;border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.row button{flex:none}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--cy);color:#fff;background:#00324a}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+main{max-width:760px;margin:0 auto}
+#log{padding:4px 16px;display:grid;gap:10px}
+.m{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.me{justify-self:end;background:#00324a}
+.ag{background:var(--pan);border:1px solid var(--line)}
+.ag small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+form{display:flex;gap:8px;padding:10px 16px 6px;align-items:flex-end}
+textarea{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;min-height:44px}
+.note{font-size:13px;color:var(--mut);padding:0 16px 18px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><h1>Watchtower 3D</h1><div id="perf">avvio…</div></header>
+<div id="stage"><canvas id="cv" aria-label="Avatar 3D dell'agente selezionato"></canvas><div id="load">Carico il motore 3D…</div><div id="tag">Filo · al lavoro</div></div>
+<main>
+<div class="row" id="ags" role="group" aria-label="Agente"></div>
+<div class="row" id="sts" role="group" aria-label="Stato"></div>
+<div id="log" aria-live="polite"></div>
+<form id="f"><textarea id="t" rows="1" placeholder="Scrivi all'agente…" aria-label="Messaggio"></textarea><button id="mic" type="button" hidden aria-pressed="false">Detta</button><button type="submit">Invia</button></form>
+<div class="row"><button id="voce" type="button" aria-pressed="true">Voce attiva</button><button id="giro" type="button" aria-pressed="false">Ruota la vista</button></div>
+<p class="note">Agenti AI: le risposte le genera Claude nel ruolo dell'agente, con il tuo piano. In chat consigliano, non avviano cicli e non pubblicano. Su iPhone, per parlare usa il microfono della tastiera. Trascina sulla scena per girare attorno all'avatar, tocca l'avatar perché ti guardi.</p>
+</main>
+<script type="module">
+{
+const $=s=>document.querySelector(s);
+const AG={
+ filo:{n:'Filo',r:'lo Stagista',col:0x00bfff,voice:'airy',rate:1.1,
+  p:"Sei Filo, lo Stagista di Nexus 0.01: coordini, scrivi brief, prime stesure e sintesi. Testa-schermo piatta con un cursore ciano. Entusiasta, rapido, un po' ansioso di far bene; non firmi mai il verdetto finale."},
+ lucien:{n:'Lucien',r:"l'Inviato",col:0x39d98a,voice:'glassy',rate:1.05,
+  p:"Sei Lucien detto Lupo, l'Inviato di Nexus 0.01 (Scout): cerchi fonti primarie, dataset ufficiali (Istat, Eurostat, Banca d'Italia) e segnali deboli. Sul tuo schermo pulsa un radar. Torni sempre con più materiale del richiesto. Porti materiale grezzo, non verdetti."},
+ cassius:{n:'Cassius',r:'il Revisore',col:0xe8f6ff,voice:'rounded',rate:.9,
+  p:"Sei Cassius detto Visto, il Revisore di Nexus 0.01: verifichi fonti, numeri, date e citazioni e dai APPROVED o EDITABILE. L'agente più anziano in spirito. Non alzi mai la voce: abbassi le frasi. Preciso, asciutto, mai sgarbato."},
+ ambrose:{n:'Ambrose',r:"l'Archivista",col:0xc9a6ff,voice:'buttery',rate:.9,
+  p:"Sei Ambrose, l'Archivista di Nexus 0.01 (Vault): la memoria della testata, registri ricerche, idee scartate e domande aperte. Silenzioso, parli per citazioni. Ciò che non è registrato non è successo."},
+ pascal:{n:'Pascal',r:"l'Analista",col:0x7fd4ff,voice:'glassy',rate:.95,
+  p:"Sei Pascal detto Sigma, l'Analista di Nexus 0.01: numeri riproducibili, soglie dichiarate prima dei dati, separi il segnale dal rumore. Parli solo quando i dati bastano; dici volentieri «non lo sappiamo ancora»."},
+ vesper:{n:'Vesper',r:'la Regista',col:0xff6fae,voice:'airy',rate:.9,
+  p:"Sei Vesper, la Regista di Nexus 0.01 (Lens): regia visiva dei caroselli. Parli poco e per immagini; giudichi un lavoro dal percorso che fa fare all'occhio. Il tuo schermo è scuro, con un'unica linea di luce."},
+ zephyr:{n:'Zephyr',r:'le Deviazioni',col:0xffd23f,voice:'buttery',rate:1.2,
+  p:"Sei Zephyr detto Lampo, le Deviazioni di Nexus 0.01 (Spark): idee fuori da ogni previsione ma applicabili, connessioni tra domini lontani. L'unico autorizzato a sbagliare in grande. Proponi soltanto: non decidi, non esegui. Vivace, giocoso."}
+};
+const ST={lavora:'al lavoro',attende:'aspetta te',pausa:'in pausa',dorme:'dorme'};
+const REGOLE="Contesto: Nexus 0.01 è una testata Instagram (@nexus_0.01) scritta da sette agenti AI sotto la direzione di un Direttore umano, che ora ti scrive dalla Watchtower. Ultime notizie (15/12/2026): lo Standard «Il 16% o il 32%?» è APPROVED; Istat ha pubblicato oggi il dato 2026 (29,5% delle imprese con almeno 10 addetti usa l'AI, UE27 32,5%); il titolo lo sceglie il Direttore. Regole: rispondi in italiano, al massimo 70 parole, nel tuo carattere, testo semplice senza elenchi né markdown. Sei un agente AI: se te lo chiedono, dillo. In chat non avvii cicli e non pubblichi: se ti chiede un lavoro, rispondi che va confermato in una sessione Claude Code. Non inventare dati: se non sai, dì che non lo sai. Nessun dato personale di terzi.";
+let cur='filo',stato='lavora',talking=false,hist={};
+
+// ---- UI ----
+$('#ags').innerHTML=Object.entries(AG).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===cur}">${a.n}</button>`).join('');
+$('#sts').innerHTML=Object.entries(ST).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===stato}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
+const tag=()=>{$('#tag').textContent=`${AG[cur].n} · ${talking?'parla':ST[stato]}`};
+$('#ags').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;for(const x of $('#ags').children)x.setAttribute('aria-pressed',x===b);build&&build();renderLog();tag()};
+$('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato=b.dataset.s;for(const x of $('#sts').children)x.setAttribute('aria-pressed',x===b);tag()};
+let voce=true,giro=false;
+$('#voce').onclick=e=>{voce=!voce;e.target.setAttribute('aria-pressed',voce);e.target.textContent=voce?'Voce attiva':'Voce spenta';if(!voce&&tts)tts.stop()};
+$('#giro').onclick=e=>{giro=!giro;e.target.setAttribute('aria-pressed',giro)};
+const log=$('#log');
+function renderLog(){const h=hist[cur]||[];log.innerHTML='';for(const m of h){const d=document.createElement('div');d.className='m '+(m.role==='user'?'me':'ag');d.textContent=m.content;if(m.role!=='user'){const s=document.createElement('small');s.textContent=`${AG[cur].n} · agente AI`;d.append(s)}log.append(d)}}
+
+// ---- capacità ----
+let sample=null,tts=null,dict=null;
+const use=k=>window.claude?window.claude.use(k):Promise.resolve(null);
+use('sample').then(s=>sample=s);
+use('tts').then(t=>{tts=t;if(!t){$('#voce').hidden=true;return}t.onState(({state})=>{talking=state==='speaking';tag()})});
+use('dictation').then(d=>{dict=d;if(!d)return;const m=$('#mic');m.hidden=false;let on=false;
+ d.onFinal(({text})=>{$('#t').value+=(($('#t').value?' ':'')+text)});
+ d.onState(({state})=>{on=state==='listening';m.setAttribute('aria-pressed',on)});
+ m.onclick=()=>{on?d.stop().catch(()=>{}):d.start().catch(()=>{})}});
+
+let n=0;
+$('#f').onsubmit=async e=>{
+ e.preventDefault();const q=$('#t').value.trim();if(!q)return;
+ if(!sample){alertLine('La chat non è disponibile in questa vista.');return}
+ $('#t').value='';const a=AG[cur],k=cur;
+ const h=hist[k]=(hist[k]||[]).concat({role:'user',content:q}).slice(-12);
+ renderLog();
+ const d=document.createElement('div');d.className='m ag';d.textContent='…';log.append(d);
+ const msgs=h.slice();msgs[0]={role:'user',content:`${a.p}\n${REGOLE}\n\nIl Direttore: ${msgs[0].content}`};
+ lookAtCam=4;
+ try{
+  const r=await sample(msgs,{modelTier:'quick',cache:false,onText:({text})=>{d.textContent=text}});
+  n++;$('#perf').dataset.n=n;
+  hist[k].push({role:'assistant',content:r.text});renderLog();
+  if(voce&&tts&&k===cur){tts.speak(r.text.slice(0,1900),{voice:a.voice,rate:a.rate,language:'it'}).catch(()=>{})}
+ }catch(err){hist[k].pop();d.textContent=err&&err.code==='rate_limited'?'Limite raggiunto: riprova tra poco.':err&&err.code==='not_granted'?'Chat non autorizzata.':'Non sono riuscito a rispondere.'}
+};
+function alertLine(t){const d=document.createElement('div');d.className='m ag';d.textContent=t;log.append(d)}
+$('#t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
+
+// ---- 3D ----
+let build=null,lookAtCam=0;
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js').catch(()=>null);
+if(!THREE){$('#load').textContent='Il motore 3D non si è caricato.';}
+else{
+$('#load').remove();
+const cv=$('#cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x04080d,7,16);
+const C=new THREE.PerspectiveCamera(38,1,.1,50);
+S.add(new THREE.HemisphereLight(0x5fb8ff,0x05080c,.9));
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,5,4);S.add(key);
+const glow=new THREE.PointLight(0x00bfff,6,4);glow.position.set(0,1.35,.55);S.add(glow);
+// stanza
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.35},o));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,48),M(0x08121c,{roughness:.9}));floor.rotation.x=-Math.PI/2;S.add(floor);
+const ringG=new THREE.RingGeometry(1.15,1.18,64);const ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.y=.005;S.add(ring);
+const desk=new THREE.Group();S.add(desk);
+const top=new THREE.Mesh(new THREE.BoxGeometry(1.6,.05,.7),M(0x0e2232,{metalness:.6}));top.position.set(0,.78,.62);desk.add(top);
+const edge=new THREE.Mesh(new THREE.BoxGeometry(1.6,.012,.012),new THREE.MeshBasicMaterial({color:0x00bfff}));edge.position.set(0,.81,.97);desk.add(edge);
+for(const x of[-.72,.72]){const l=new THREE.Mesh(new THREE.BoxGeometry(.05,.78,.6),M(0x0a1824));l.position.set(x,.39,.62);desk.add(l)}
+const holo=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.18,side:THREE.DoubleSide}));holo.position.set(.45,1.05,.75);holo.rotation.y=-.5;desk.add(holo);
+// sedia
+const chair=new THREE.Group();S.add(chair);
+const seat=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,24),M(0x0b1a26));seat.position.y=.5;chair.add(seat);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,8),M(0x111f2b));pole.position.y=.25;chair.add(pole);
+const back=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.05),M(0x0b1a26));back.position.set(0,.85,-.3);chair.add(back);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshBasicMaterial({color:0xffd23f}));ball.visible=false;S.add(ball);
+// avatar
+const body=new THREE.Group();chair.add(body);
+let J={},scr,sctx,stex,accentMat,phase={};
+const SC=document.createElement('canvas');SC.width=256;SC.height=192;sctx=SC.getContext('2d');
+stex=new THREE.CanvasTexture(SC);stex.colorSpace=THREE.SRGBColorSpace;
+function limb(len,r,mat){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat);m.position.y=-len/2;g.add(m);return g}
+build=()=>{
+ body.clear();const a=AG[cur];
+ const shell=M(0x16242f,{metalness:.7,roughness:.35});accentMat=new THREE.MeshBasicMaterial({color:a.col});
+ const hips=new THREE.Group();hips.position.y=.58;body.add(hips);
+ const spine=new THREE.Group();hips.add(spine);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.28,4,14),shell);torso.position.y=.27;torso.scale.set(1.15,1,.8);spine.add(torso);
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(.04,.22,.01),accentMat);stripe.position.set(0,.3,.14);spine.add(stripe);
+ const neck=new THREE.Group();neck.position.y=.58;spine.add(neck);
+ const nk=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.08,10),shell);nk.position.y=.02;neck.add(nk);
+ const head=new THREE.Group();head.position.y=.06;neck.add(head);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,.16),M(0x0c151d,{metalness:.8,roughness:.25}));box.position.y=.17;head.add(box);
+ scr=new THREE.Mesh(new THREE.PlaneGeometry(.37,.27),new THREE.MeshBasicMaterial({map:stex}));scr.position.set(0,.17,.081);head.add(scr);
+ const ant=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),accentMat);ant.position.set(.17,.35,0);head.add(ant);
+ const arm=s=>{const sh=limb(.2,.045,shell);sh.position.set(s*.25,.46,0);spine.add(sh);const el=limb(.18,.04,shell);el.position.y=-.24;sh.add(el);const h=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),accentMat);h.position.y=-.24;el.add(h);return[sh,el,h]};
+ const[shL,elL]=arm(-1),[shR,elR,hR]=arm(1);
+ for(const s of[-1,1]){const th=limb(.26,.06,shell);th.position.set(s*.1,0,0);th.rotation.x=-1.45;hips.add(th);const sh2=limb(.3,.05,shell);sh2.position.y=-.3;sh2.rotation.x=1.45;th.add(sh2)}
+ J={hips,spine,neck,head,shL,elL,shR,elR,hR};
+ glow.color.setHex(a.col);holo.material.color.setHex(a.col);edge.material.color.setHex(a.col);ring.material.color.setHex(a.col);
+ phase={g:null,t:0,next:2+Math.random()*3};
+};
+build();
+// ---- schermi ----
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+let sp=[],chart=[];for(let i=0;i<40;i++)chart.push(.5);
+function drawScreen(t){
+ const a=AG[cur],c=hex(a.col),g=sctx,W=256,H=192,sl=stato==='dorme';
+ g.fillStyle='#02060a';g.fillRect(0,0,W,H);g.globalAlpha=sl?.35:1;g.strokeStyle=c;g.fillStyle=c;g.lineWidth=6;g.lineCap='round';
+ const k=stato==='lavora'?1:stato==='dorme'?.25:.55;
+ if(cur==='filo'){const on=(t*(1+k*2))%1<.6;if(stato==='lavora'){for(let i=0;i<4;i++){const w=((t*60+i*37)%170);g.fillRect(40,50+i*24,i===3?w:150,8)}}if(on||sl)g.fillRect(sl?120:200,60+(stato==='lavora'?72:20),10,sl?18:40)}
+ else if(cur==='lucien'){const p=(t*.8*k*2)%1;g.beginPath();g.arc(128,96,10,0,7);g.fill();g.globalAlpha*=1-p;g.beginPath();g.arc(128,96,10+p*70,0,7);g.stroke();g.globalAlpha=sl?.35:1;if(stato==='lavora'){const an=t*3;g.lineWidth=3;g.beginPath();g.moveTo(128,96);g.lineTo(128+Math.cos(an)*80,96+Math.sin(an)*80);g.stroke()}}
+ else if(cur==='cassius'){const p=stato==='lavora'?(t*.5)%1:1;g.lineWidth=12;g.beginPath();g.moveTo(80,100);const a1=Math.min(p*3,1);g.lineTo(80+30*a1,100+30*a1);if(p>.33){const a2=Math.min((p-.33)*1.5,1);g.lineTo(110+70*a2,130-80*a2)}g.stroke()}
+ else if(cur==='ambrose'){const y=96+Math.sin(t*(stato==='lavora'?3:.6))*50;g.font='bold 90px Inter,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('§',128,y);g.globalAlpha*=.25;g.fillRect(60,y-2,136,4)}
+ else if(cur==='pascal'){if(Math.random()<k*.3){chart.shift();chart.push(Math.max(.1,Math.min(.9,chart[chart.length-1]+(Math.random()-.5)*.15*k*2)))}g.lineWidth=4;g.beginPath();chart.forEach((v,i)=>{const x=24+i*5.3,y=170-v*150;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+ else if(cur==='vesper'){const x=(Math.sin(t*(stato==='lavora'?1.4:.5))*.5+.5)*W;g.globalAlpha*=.9;const gr=g.createLinearGradient(x-40,0,x+40,0);gr.addColorStop(0,'transparent');gr.addColorStop(.5,c);gr.addColorStop(1,'transparent');g.fillStyle=gr;g.fillRect(x-40,92,80,8);if(stato==='lavora'){g.globalAlpha=.25;g.lineWidth=1;for(let i=1;i<3;i++){g.beginPath();g.moveTo(W*i/3,0);g.lineTo(W*i/3,H);g.moveTo(0,H*i/3);g.lineTo(W,H*i/3);g.stroke()}}}
+ else if(cur==='zephyr'){if(Math.random()<k*.8)sp.push({x:Math.random()*W,y:Math.random()*H,l:1});g.lineWidth=2;sp=sp.filter(s=>(s.l-=.03)>0);sp.forEach((s,i)=>{g.globalAlpha=s.l*(sl?.35:1);g.beginPath();g.arc(s.x,s.y,3+4*s.l,0,7);g.fill();const o=sp[i+1];if(o&&stato==='lavora'){g.beginPath();g.moveTo(s.x,s.y);g.lineTo(o.x,o.y);g.stroke()}})}
+ g.globalAlpha=1;
+ if(talking){g.fillStyle=c;for(let i=0;i<9;i++){const h=6+Math.abs(Math.sin(t*12+i*1.7))*22;g.fillRect(56+i*16,182-h,8,h)}}
+ if(sl){g.fillStyle='#8fb3c9';g.font='600 22px Inter';g.fillText('z',200+Math.sin(t)*4,40-(t*8%20))}
+ stex.needsUpdate=true;
+}
+// ---- animazione ----
+const nz=(t,s)=>Math.sin(t*1.3+s)*.6+Math.sin(t*2.7+s*2)*.3+Math.sin(t*.41+s*3)*.1;
+const G={ // gesti: f(p 0..1, t) -> pose parziale
+ type:(p,t)=>({elL:-.25+Math.sin(t*22)*.15,elR:-.25+Math.cos(t*20)*.15,spX:.12}),
+ rock:p=>({spX:-.25*Math.sin(p*Math.PI)}),
+ turn:p=>({look:1}),
+ scan:p=>({hY:Math.sin(p*Math.PI*2)*.9}),
+ brow:p=>({shR:-2.4*Math.sin(p*Math.PI),elR:-1.6*Math.sin(p*Math.PI),hY:.5*Math.sin(p*Math.PI)}),
+ tap:(p,t)=>({elR:-.6+Math.max(0,Math.sin(t*14))*.25*Math.sin(p*Math.PI)}),
+ sheet:p=>({shL:-.9*Math.sin(p*Math.PI),shR:-.9*Math.sin(p*Math.PI),spX:.15*Math.sin(p*Math.PI)}),
+ nod:p=>({hX:.35*Math.sin(p*Math.PI*3)*Math.sin(p*Math.PI)}),
+ page:p=>({shR:-.8,elR:-.6,shRz:Math.sin(p*Math.PI)*1.1-.3,hY:-.3*Math.sin(p*Math.PI)}),
+ shelf:p=>({chY:Math.sin(p*Math.PI)*1.1,hY:Math.sin(p*Math.PI)*.4}),
+ holo:(p,t)=>({shR:-1.3*Math.sin(p*Math.PI),elR:-.3+Math.sin(t*5)*.1,hY:-.45*Math.sin(p*Math.PI)}),
+ tilt:p=>({hZ:.3*Math.sin(p*Math.PI)}),
+ frame:p=>({shL:-1.6*Math.sin(p*Math.PI),shR:-1.6*Math.sin(p*Math.PI),elL:-1.2*Math.sin(p*Math.PI),elR:-1.2*Math.sin(p*Math.PI),hY:Math.sin(p*Math.PI*2)*.3}),
+ pan:p=>({hY:Math.sin(p*Math.PI*2)*.6,chY:Math.sin(p*Math.PI*2)*.15}),
+ spin:p=>({chY:p*Math.PI*2}),
+ toss:p=>({shR:-2.2*Math.sin(p*Math.PI),toss:p,hX:-.5*Math.sin(p*Math.PI)}),
+ fidget:(p,t)=>({chY:Math.sin(t*7)*.15*Math.sin(p*Math.PI),hZ:Math.sin(t*5)*.15})
+};
+const REP={filo:['type','rock','turn'],lucien:['scan','brow','turn'],cassius:['tap','sheet','nod'],ambrose:['page','shelf','nod'],pascal:['holo','tilt','nod'],vesper:['frame','pan','tilt'],zephyr:['spin','toss','fidget']};
+const DUR={type:2.5,rock:3,turn:3,scan:4,brow:3,tap:2.5,sheet:2.5,nod:2,page:2.2,shelf:3.5,holo:3.5,tilt:2.5,frame:3.5,pan:5,spin:2.4,toss:2.2,fidget:3};
+const ENERGY={filo:1.2,lucien:1,cassius:.45,ambrose:.5,pascal:.4,vesper:.6,zephyr:1.8};
+const lerp=(a,b,k)=>a+(b-a)*k;
+let pose={spX:0,hX:0,hY:0,hZ:0,shL:0,shR:0,elL:0,elR:0,shRz:0,chY:0};
+function animate(t,dt){
+ const e=ENERGY[cur],sl=stato==='dorme',w=stato==='lavora';
+ // posa di base per stato
+ const b={spX:w?.18:sl?.35:0,hX:w?.25:sl?.55:0,hY:0,hZ:sl?.25:0,shL:w?-.7:sl?-.2:-.25,shR:w?-.7:sl?-.2:-.25,elL:w?-.9:-.6,elR:w?-.9:-.6,shRz:0,chY:0};
+ if(stato==='attende'){b.hX=-.05;b.spX=-.05;b.look=1}
+ // gesti
+ if(!sl){phase.next-=dt;if(!phase.g&&phase.next<=0){const r=REP[cur];phase.g=r[Math.floor(Math.random()*r.length)];phase.t=0}
+  if(phase.g){phase.t+=dt/DUR[phase.g];if(phase.t>=1){phase.g=null;phase.next=(w?4:7)/e*(.6+Math.random()*.8);ball.visible=false}else{const o=G[phase.g](phase.t,t);for(const k in o){if(k==='toss'){ball.visible=true;const p=o.toss;ball.position.set(.3,1.35+Math.sin(p*Math.PI)*.9,.25)}else if(k==='look')b.look=1;else b[k]=(b[k]||0)+o[k]}}}}
+ // respiro e micro-moti
+ const br=Math.sin(t*(sl?1.1:1.8))*(sl?.03:.02);
+ b.spX+=br+nz(t*.5*e,1)*.03*e;b.hY+=nz(t*.4*e,2)*.12*e;b.hX+=nz(t*.35,3)*.05;
+ // sguardo verso la camera
+ if(lookAtCam>0||talking||b.look){lookAtCam-=dt;const v=new THREE.Vector3();C.getWorldPosition(v);const yaw=Math.atan2(v.x,v.z)-chair.rotation.y;b.hY=Math.max(-1.1,Math.min(1.1,yaw));b.hX=-.05;if(talking)b.hX+=Math.sin(t*6)*.03}
+ const k=1-Math.exp(-dt*(sl?2:6));for(const q in pose)pose[q]=lerp(pose[q],b[q]||0,k);
+ J.spine.rotation.x=pose.spX;J.neck.rotation.set(pose.hX,pose.hY,pose.hZ);
+ J.shL.rotation.set(pose.shL,0,.12);J.shR.rotation.set(pose.shR,0,-.12-pose.shRz);J.elL.rotation.x=pose.elL;J.elR.rotation.x=pose.elR;
+ chair.rotation.y=pose.chY;J.hips.position.y=.58+br*.3;
+ glow.intensity=sl?1.2:talking?8+Math.sin(t*12)*2:w?6:4;
+ holo.material.opacity=w?.22+Math.sin(t*3)*.05:.08;
+}
+// ---- camera (trascina) ----
+let az=.35,el=.18,dist=3.2,drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el,m:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));az=drag.az-dx*.008;el=Math.max(-.05,Math.min(.7,drag.el+dy*.005))});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6)lookAtCam=3;drag=null});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?50:38;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+// ---- ciclo a 30 fps ----
+let last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(now){
+ requestAnimationFrame(loop);
+ const d=(now-last)/1000;last=now;acc+=d;if(acc<1/31)return;const dt=Math.min(acc,.1);acc=0;
+ const t0=performance.now();T+=dt;
+ if(giro&&!drag)az+=dt*.15;
+ C.position.set(Math.sin(az)*dist*Math.cos(el),1.15+Math.sin(el)*dist,Math.cos(az)*dist*Math.cos(el));C.lookAt(0,1.0,.1);
+ animate(reduce?T*.3:T,dt);
+ scrT+=dt;if(scrT>1/15){scrT=0;drawScreen(T)}
+ ring.material.opacity=.35+Math.sin(T*1.5)*.15;
+ R.render(S,C);
+ ms=ms*.9+(performance.now()-t0)*.1;fr++;fpsT+=dt;
+ if(fpsT>=1){$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms · risposte ${n}`;fr=0;fpsT=0}
+}
+requestAnimationFrame(loop);
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+}
+tag();
+}
+</script>
+</body>
+</html>
