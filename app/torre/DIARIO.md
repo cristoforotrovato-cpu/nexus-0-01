@@ -26,3 +26,12 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Fps: in simulazione senza errori, qualità ridotta circa 30.
 - Limiti visibili: frange a coni ancora rigide, corpo ancora «robotico» rispetto alla testa, pelle un po' piatta.
 - Prossima mossa: frangia e ciocche a nastro curvo (al posto dei coni), con ombra del capello sulla fronte; poi il corpo con collo, spalle e giacca in proporzioni anime.
+
+## 15/12/2026 · v3 — direzione «Ponte olografico» (DIREZIONE.md)
+- Agenti resi come ologrammi: shader con fresnel, linee di scansione e sfarfallio, contorno nel colore d'accento, occlusori per non vedere attraverso la testa.
+- Volti anime ridisegnati in linee di luce, con pupille trasparenti e sopracciglia luminose.
+- Ambiente: pavimento a griglia con impulsi radiali, fascio del proiettore, tre anelli orbitali, particelle che salgono.
+- Tre pannelli olografici con nome, ruolo, stato, attività e registro del 15/12; inquadratura leggermente inclinata in primo piano.
+- Punteggio: forma 3 · luce 4 · materiali 4 · movimento 3 · carattere 4 · prestazioni 3, totale 21 su 30.
+- Fps: nel simulatore senza GPU 14–18 (più shader). Sull'iPhone va misurato: la qualità adattiva spegne il bloom sotto i 24.
+- Prossima mossa: tappa 2 di DIREZIONE.md, la sala comune con i sette in semicerchio (geometria condivisa, un solo pannello per agente, primo piano al tocco). Poi, a parte, rimuovere il doppio contorno del mento.
