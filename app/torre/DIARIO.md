@@ -119,3 +119,11 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Schermo: fascio di luce volumetrico dal proiettore sotto lo schermo, polvere luminosa, leggero sfarfallio; lo zoom «Volto» ora punta sul viso reale di ciascuno (prima Lucien mostrava solo i capelli).
 - Provato e scartato: palpebre e bocca dipinte sopra i ritratti. Sulle illustrazioni sembravano macchie, contrarie allo stile scelto. Restano i micro-movimenti della testa. Le palpebre e la bocca vere arriveranno con i modelli VRoid o con varianti dei ritratti (occhi chiusi, bocca aperta).
 - Punteggio 43 (+3).
+
+## v13 — 15/12/2026 — le espressioni vive
+- Il Direttore ha generato con Nano Banana, per ciascuno dei sette, un foglio 3x2: originale, occhi chiusi, occhi socchiusi, bocca «a», «e», «o».
+- Verifica: il primo riquadro coincide con l'ologramma (scala 1:1, spostamento massimo 2 px) e le varianti si spostano al massimo di 1 px.
+- Nuovo strumento `strumenti/ologrammi/espressioni.py`: trova dove ogni variante differisce dall'originale, tiene solo occhi (sopra) e bocca (sotto), corregge il colore e innesta quelle zone sul ritratto nitido. Uscita: un atlante `olo/<id>-v.jpg` per agente (circa 50 KB).
+- Nello schermo di chiamata: battito di ciglia naturale (ogni 2–5,5 secondi, a volte doppio) e labbra che passano tra «a», «e», «o» mentre l'agente parla con la voce (TTS).
+- Limiti: le varianti sono a risoluzione più bassa del ritratto (si nota solo da vicino); gli occhi chiusi di Cassius sono un po' chiari; il labiale è ritmico, non legato ai fonemi reali.
+- Punteggio 46 (+3: gli agenti sono vivi).
