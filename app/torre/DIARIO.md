@@ -127,3 +127,13 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Nello schermo di chiamata: battito di ciglia naturale (ogni 2–5,5 secondi, a volte doppio) e labbra che passano tra «a», «e», «o» mentre l'agente parla con la voce (TTS).
 - Limiti: le varianti sono a risoluzione più bassa del ritratto (si nota solo da vicino); gli occhi chiusi di Cassius sono un po' chiari; il labiale è ritmico, non legato ai fonemi reali.
 - Punteggio 46 (+3: gli agenti sono vivi).
+
+## v14 — 15/12/2026 — la Terra dal vivo, alla Apple
+- Indirizzo del Direttore: realismo «stile Apple», cioè luce pulita, colori calibrati, nessun effetto gridato.
+- Nuvole reali del giorno prima da NASA GIBS (mediana di tre satelliti per togliere il riflesso del Sole; nella notte polare resta la mappa di base). Le nuvole ora sono ferme, perché sono quelle vere.
+- La ISS dove si trova adesso, con l'orbita dei prossimi 95 minuti: il browser la calcola dagli elementi orbitali di CelesTrak (satellite.js). Toccandola si leggono quota, velocità e posizione.
+- Il cielo vero: 5 044 stelle del catalogo HYG, nitide e senza scintillio, che ruotano con il tempo siderale; la via lattea è allineata al piano galattico reale.
+- Resa: bloom solo sulle vere alte luci, oceani blu profondo, nuvole più morbide, vignettatura leggera; in chiamata lo sfondo si abbassa e la chiamata si apre con il simbolo Nexus.
+- Riga dei crediti sotto l'invito (NASA, HYG, CelesTrak).
+- La ronda del lunedì ora aggiorna anche nuvole e ISS (`strumenti/terra/`).
+- Punteggio 50 (+4).
