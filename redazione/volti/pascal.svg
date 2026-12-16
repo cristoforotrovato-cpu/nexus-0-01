@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="PASCAL, detto Sigma · l'Analista">
+  <rect width="480" height="600" fill="#121212"/>
+  <!-- spalle e collo -->
+  <path d="M60 470 Q 60 380 160 368 L 320 368 Q 420 380 420 470 L 420 600 L 60 600 Z" fill="#1C1C1C"/>
+  <rect x="214" y="306" width="52" height="66" fill="#1C1C1C"/>
+  <!-- badge -->
+  <rect x="245" y="410" width="110" height="30" rx="3" fill="none" stroke="#B8C2C8" stroke-width="1.5"/>
+  <text x="300" y="430" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="2" fill="#B8C2C8">ANALISTA</text>
+  <!-- testa-schermo -->
+  <rect x="72" y="52" width="336" height="256" rx="22" fill="#262626"/>
+  <rect x="90" y="70" width="300" height="220" rx="10" fill="#0A0A0A"/>
+  <clipPath id="schermo-pascal"><rect x="90" y="70" width="300" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#schermo-pascal)">
+    <polyline points="120,96 120,262 362,262" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+    <polyline points="128,240 166,232 200,238 236,206 270,212 304,170 346,128"
+              fill="none" stroke="#00BFFF" stroke-width="5" stroke-linejoin="round"
+              stroke-dasharray="320" stroke-dashoffset="320">
+      <animate attributeName="stroke-dashoffset" values="320;0;0;320" keyTimes="0;0.5;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </polyline>
+    <circle cx="346" cy="128" r="6" fill="#00BFFF">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <!-- targhetta -->
+  <text x="240" y="512" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#E6E6E6">PASCAL</text>
+  <text x="240" y="544" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#B8C2C8">detto Sigma · l'Analista</text>
+  <text x="240" y="574" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="3" fill="#00BFFF">FUNZIONE · INDEX</text>
+</svg>

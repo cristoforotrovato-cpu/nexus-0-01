@@ -1,0 +1,48 @@
+{
+  "n_perseguiti": 9,
+  "n_non_perseguiti": 5,
+  "media_perseguiti": 4.2222,
+  "media_non_perseguiti": 1.6,
+  "mann_whitney_U": 45.0,
+  "mann_whitney_p_una_coda_per_convenzione": {
+    "asintotico_scipy_senza_cc": 0.001155,
+    "asintotico_scipy_con_cc": 0.001443,
+    "asintotico_manuale_no_ties": 0.00135,
+    "esatto": 0.0005
+  },
+  "welch_t": 7.0097,
+  "welch_p_due_code": 1.665631012381261e-05,
+  "cohen_d_pesato_standard": 3.1615,
+  "cohen_d_non_pesato": 3.505,
+  "soglia": 2.25,
+  "separazione_perfetta": true,
+  "loo_p_max_per_convenzione": {
+    "asintotico_scipy_senza_cc": 0.002339,
+    "asintotico_scipy_con_cc": 0.002981,
+    "asintotico_manuale_no_ties": 0.002739,
+    "esatto": 0.001399
+  },
+  "permutazione_mc_p_seed_20261212": 0.00042,
+  "sensibilita_senza_pendenti": {
+    "n_perseguiti": 7,
+    "media_perseguiti": 4.2857,
+    "mann_whitney_U": 35.0,
+    "p_una_coda_per_convenzione": {
+      "asintotico_scipy_senza_cc": 0.002071,
+      "asintotico_scipy_con_cc": 0.002674,
+      "asintotico_manuale_no_ties": 0.002242,
+      "esatto": 0.001263
+    },
+    "separazione_perfetta": true
+  },
+  "dichiarato_in_collana": {
+    "media_perseguiti": 4.22,
+    "media_non_perseguiti": 1.6,
+    "mann_whitney_U": 45.0,
+    "mann_whitney_p_una_coda": 0.0014,
+    "welch_t": 7.01,
+    "cohen_d": 3.51,
+    "soglia_separazione": 2.25,
+    "loo_p_max": 0.003
+  }
+}

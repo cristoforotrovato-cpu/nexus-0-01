@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="VESPER, la Regista">
+  <rect width="480" height="600" fill="#121212"/>
+  <!-- spalle e collo -->
+  <path d="M60 470 Q 60 380 160 368 L 320 368 Q 420 380 420 470 L 420 600 L 60 600 Z" fill="#1C1C1C"/>
+  <rect x="214" y="306" width="52" height="66" fill="#1C1C1C"/>
+  <!-- badge -->
+  <rect x="262" y="410" width="77" height="30" rx="3" fill="none" stroke="#B8C2C8" stroke-width="1.5"/>
+  <text x="300" y="430" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="2" fill="#B8C2C8">REGIA</text>
+  <!-- testa-schermo -->
+  <rect x="72" y="52" width="336" height="256" rx="22" fill="#262626"/>
+  <rect x="90" y="70" width="300" height="220" rx="10" fill="#0A0A0A"/>
+  <clipPath id="schermo-vesper"><rect x="90" y="70" width="300" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#schermo-vesper)">
+    <defs>
+      <linearGradient id="raggio" x1="0" x2="1">
+        <stop offset="0" stop-color="#00BFFF" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#00BFFF" stop-opacity="1"/>
+        <stop offset="1" stop-color="#00BFFF" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="alone" x="-20%" y="-400%" width="140%" height="900%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-70 0; 70 0; -70 0" dur="7s" repeatCount="indefinite"/>
+      <rect x="160" y="177" width="160" height="6" fill="url(#raggio)" filter="url(#alone)"/>
+      <rect x="170" y="179" width="140" height="2" fill="url(#raggio)"/>
+    </g>
+  </g>
+  <!-- targhetta -->
+  <text x="240" y="512" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#E6E6E6">VESPER</text>
+  <text x="240" y="544" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#B8C2C8">la Regista</text>
+  <text x="240" y="574" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="3" fill="#00BFFF">FUNZIONE · LENS</text>
+</svg>
