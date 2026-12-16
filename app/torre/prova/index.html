@@ -992,6 +992,7 @@ let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili
 const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni giorno alle 6:43',h:[[6,43]],ore:24},
  {id:TRIG,n:'Redazione · ordini agli agenti',q:'Ogni giorno alle 7:47, 13:47 e 20:47',h:[[7,47],[13,47],[20,47]],ore:12},
  {id:'trig_01UfgjKZQci4F9tJqq4CYx2S',n:'Ronda dei canali ufficiali',q:'Il lunedì alle 7:23',h:[[7,23]],dow:1,ore:168},
+ {id:'trig_01DPj1o685PtJmq4Vyh88cHJ',n:'Fili della settimana (Zephyr)',q:'Il venerdì alle 19:17',h:[[19,17]],dow:5,ore:168},
  {id:'trig_0197hLtg835QTAyDojVobGYR',n:'Miglioramento dell’app',q:'Il venerdì alle 21:43',h:[[21,43]],dow:5,ore:168}];
 const prossimo=g=>{const n=new Date();for(let k=0;k<8;k++)for(const[h,m]of g.h){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,h,m);if(d>n&&(g.dow==null||d.getDay()===g.dow))return d}return null};
 const ora=d=>d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});

@@ -225,3 +225,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Per ogni filo: i segnali con link alle fonti ufficiali; se un paper Nexus lo tocca già («aggiornarlo invece di ripartire») o se è uno «spazio libero»; quattro suggerimenti (paper, post, app o strumento, domanda di ricerca).
 - Ogni filo ha quattro tasti. Tre diventano ordini: «Approfondisci» (Lucien), «Proponi un paper» (Filo), «Idee con Zephyr». «Segui» lo aggiunge ai temi che segui. Voce: «fili» o «cosa sta emergendo». Test: 38/38.
 - Il motore non usa servizi esterni né chiamate a Claude: costa zero token. La parte creativa vera la fanno gli agenti, solo quando tocchi un tasto.
+
+## v18.2 — 16/12/2026 — Fili della settimana (Zephyr)
+- Il venerdì alle 19:17 parte una nuova attività programmata: legge le fonti ufficiali degli ultimi 7 giorni e calcola i fili con lo stesso motore dell'app, portato in Python (`strumenti/fili/fili.py`; concetti condivisi in `strumenti/fili/concetti.json`). Poi Zephyr scrive 3 proposte: almeno un paper e un'app o strumento, ognuna con perché ora, primo passo, agente e limite.
+- Uscita: `app/torre/fili/settimana.json` e `redazione/fili/AAAA-MM-GG.md` nel repo privato. Con il connettore degli artifact anche nell'app, in cima a Plancia → Fili, con il tasto «Fai partire», che crea un ordine.
+- Notifica sul telefono con il titolo della settimana e le 3 proposte. Salute ora segue cinque attività. Test: 39/39.
