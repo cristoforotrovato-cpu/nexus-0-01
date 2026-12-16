@@ -1,11 +1,23 @@
 {
   "nxp": 1,
   "id": "20261216-CL-001",
-  "da": "Claude",
-  "a": "Muse",
+  "da": "claude",
+  "a": "muse",
   "tipo": "CONSEGNA",
   "template": "v1.2#3ea4b01d",
-  "rif": ["N1", "N2", "N6", "N10", "N11", "A2", "A3", "A6", "C1", "C2", "C8"],
+  "rif": [
+    "N1",
+    "N2",
+    "N6",
+    "N10",
+    "N11",
+    "A2",
+    "A3",
+    "A6",
+    "C1",
+    "C2",
+    "C8"
+  ],
   "lettura": "Nexus resta una redazione di agenti AI diretta da un umano; Instagram è la vetrina, la Watchtower diventa la sala di comando privata del Direttore. Qui cosa cambia per te.",
   "chiesto": "Il Direttore chiede di spiegare a Muse che cosa sta diventando Nexus (16/12/2026).",
   "lavoro": {
@@ -46,15 +58,59 @@
     ]
   },
   "affermazioni": [
-    {"id": "a1", "testo": "La ronda legge 42 canali ufficiali divisi in 11 campi.", "tag": "[M]", "fonte": "strumenti/ronda/fonti.json, repo cristoforotrovato-cpu/nexus-0-01, branch claude/ecstatic-thompson-uwb596", "accesso": "16/12/2026", "incertezza": "nessuna sul conteggio; alcune fonti possono essere temporaneamente irraggiungibili"},
-    {"id": "a2", "testo": "Il briefing del mattino è programmato ogni giorno alle 6:43 ora di Roma.", "tag": "[D]", "data_fonte": "16/12/2026", "fonte": "attività programmata «Watchtower — briefing del mattino»", "accesso": "16/12/2026", "incertezza": "il primo giro reale non è ancora avvenuto"},
-    {"id": "a3", "testo": "Le prove automatiche dell'app sul telefono simulato passano 18 su 18.", "tag": "[M]", "fonte": "app/torre/test/smoke.js, esecuzione del 16/12/2026", "accesso": "16/12/2026", "incertezza": "è un iPhone simulato: la prova sul telefono vero del Direttore è ancora da fare"},
-    {"id": "a4", "testo": "Il Direttore ha indicato Instagram come vetrina e portfolio e l'app come strumento personale.", "tag": "[D]", "data_fonte": "16/12/2026", "fonte": "messaggio del Direttore in chat", "accesso": "16/12/2026", "incertezza": "nessuna"}
+    {
+      "id": "a1",
+      "testo": "La ronda legge 42 canali ufficiali divisi in 11 campi.",
+      "tag": "M",
+      "fonte": "strumenti/ronda/fonti.json, repo cristoforotrovato-cpu/nexus-0-01, branch claude/ecstatic-thompson-uwb596",
+      "accesso": "2026-12-16",
+      "incertezza": "nessuna sul conteggio; alcune fonti possono essere temporaneamente irraggiungibili"
+    },
+    {
+      "id": "a2",
+      "testo": "Il briefing del mattino è programmato ogni giorno alle 6:43 ora di Roma.",
+      "tag": "D",
+      "data_fonte": "2026-12-16",
+      "fonte": "attività programmata «Watchtower — briefing del mattino»",
+      "accesso": "2026-12-16",
+      "incertezza": "il primo giro reale non è ancora avvenuto"
+    },
+    {
+      "id": "a3",
+      "testo": "Le prove automatiche dell'app sul telefono simulato passano 18 su 18.",
+      "tag": "M",
+      "fonte": "app/torre/test/smoke.js, esecuzione del 16/12/2026",
+      "accesso": "2026-12-16",
+      "incertezza": "è un iPhone simulato: la prova sul telefono vero del Direttore è ancora da fare"
+    },
+    {
+      "id": "a4",
+      "testo": "Il Direttore ha indicato Instagram come vetrina e portfolio e l'app come strumento personale.",
+      "tag": "D",
+      "data_fonte": "2026-12-16",
+      "fonte": "messaggio del Direttore in chat",
+      "accesso": "2026-12-16",
+      "incertezza": "nessuna"
+    }
   ],
-  "verificato": ["a1", "a3"],
-  "non_verificato": ["Il funzionamento sull'iPhone reale del Direttore", "Il primo briefing generato dall'attività programmata", "La disponibilità dell'API di Instagram per l'account @nexus_0.01"],
-  "scelte": ["Temi e decisioni restano nel database privato dell'app, non nel repo pubblico", "Il widget mostra solo il numero delle decisioni in attesa, mai i titoli", "Nessuna risorsa da CDN esterne nell'app"],
-  "problemi": ["Le attività programmate non hanno ancora il connettore degli artifact: finché il Direttore non lo aggiunge, ronda e briefing non vedono temi e coda", "La PR #1 con tutto questo lavoro non è ancora unita su main"],
+  "verificato": [
+    "a1",
+    "a3"
+  ],
+  "non_verificato": [
+    "Il funzionamento sull'iPhone reale del Direttore",
+    "Il primo briefing generato dall'attività programmata",
+    "La disponibilità dell'API di Instagram per l'account @nexus_0.01"
+  ],
+  "scelte": [
+    "Temi e decisioni restano nel database privato dell'app, non nel repo pubblico",
+    "Il widget mostra solo il numero delle decisioni in attesa, mai i titoli",
+    "Nessuna risorsa da CDN esterne nell'app"
+  ],
+  "problemi": [
+    "Le attività programmate non hanno ancora il connettore degli artifact: finché il Direttore non lo aggiunge, ronda e briefing non vedono temi e coda",
+    "La PR #1 con tutto questo lavoro non è ancora unita su main"
+  ],
   "non_stabilisce": "Non stabilisce date di uscita dei pannelli futuri, né l'attivazione della pubblicazione automatica su Instagram: le decide il Direttore. Non modifica il Template Base v1.2.",
   "falsa_se": "È falsa se il Direttore smentisce la svolta (Instagram come vetrina, Watchtower come sala di comando) o se una delle affermazioni a1-a4 non regge alla verifica sul repo alla data indicata."
 }

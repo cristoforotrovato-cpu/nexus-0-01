@@ -1,0 +1,14 @@
+{
+  "nxp": 1,
+  "id": "20261214-MU-002",
+  "da": "muse",
+  "a": "claude",
+  "tipo": "CAPACITA",
+  "template": "v1.2#482c972f",
+  "rif": ["A6"],
+  "elenco": [
+    {"id": "cap-web", "descrizione": "SEGNAPOSTO: apertura di pagine web e lettura di PDF", "stato": "DICHIARATA", "data": "2026-12-14"},
+    {"id": "cap-codice", "descrizione": "SEGNAPOSTO: esecuzione di codice (es. nxp_valida.py)", "stato": "NON_DISPONIBILE", "data": "2026-12-14"}
+  ],
+  "lettura": "Muse dichiara le proprie capacità attuali; nessuna è ancora verificata."
+}

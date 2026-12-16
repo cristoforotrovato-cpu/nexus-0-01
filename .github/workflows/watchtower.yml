@@ -5,10 +5,10 @@ name: Watchtower
 on:
   push:
     branches: [main, "claude/**"]
-    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", ".github/workflows/watchtower.yml"]
+    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", "messaggi/**", "nxp-v1/**", ".github/workflows/watchtower.yml"]
   pull_request:
     branches: [main]
-    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", ".github/workflows/watchtower.yml"]
+    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", "messaggi/**", "nxp-v1/**", ".github/workflows/watchtower.yml"]
   schedule:
     - cron: "17 5 * * 1"   # lunedì, prima della ronda
   workflow_dispatch:
@@ -37,6 +37,10 @@ jobs:
         run: python -W error::ResourceWarning -m unittest -v strumenti/ronda/test_ronda.py
       - name: Nessun segreto né email personale
         run: python strumenti/controlli/segreti.py
+      - name: Messaggi NXP nel formato del validatore
+        run: |
+          shopt -s nullglob
+          for f in messaggi/*.json; do echo "== $f"; python -I nxp-v1/nxp_valida.py "$f" --template template-base-nexus.md || exit 1; done
 
   app:
     name: App sul telefono

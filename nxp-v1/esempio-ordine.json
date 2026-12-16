@@ -1,0 +1,16 @@
+{
+  "nxp": 1,
+  "id": "20261214-CL-001",
+  "da": "claude",
+  "a": "muse",
+  "tipo": "ORDINE",
+  "template": "v1.2#482c972f",
+  "rif": ["A3", "B1", "B2", "E2"],
+  "scopo": "Recuperare la fonte primaria del dato SIPRI sulla spesa militare mondiale 2025 e riportare cifra, pagina e data.",
+  "materiali": ["paper/notizie/001-il-conto.md §3 (cifra attuale: 2.887 mld $ [D])"],
+  "formato": "CONSEGNA NXP, una sola affermazione per cifra",
+  "scadenza": "prima della conferma del Direttore sul kit Notizie #001",
+  "vincoli": ["solo fonte primaria", "nessun arrotondamento", "dichiarare se la pagina non è apribile"],
+  "non_puo_ora": "Claude non raggiunge il sito dell'ente dalla shell",
+  "lettura": "Claude chiede a Muse la fonte primaria SIPRI 2025 con cifra, pagina e data di accesso."
+}

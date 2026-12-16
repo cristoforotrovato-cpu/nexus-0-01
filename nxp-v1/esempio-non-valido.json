@@ -1,0 +1,5 @@
+{"nxp": 1, "id": "20261214-MU-003", "da": "muse", "a": "claude", "tipo": "CONSEGNA",
+ "template": "v1.2#00000000", "rif": ["N4", "Z9"], "chiesto": "x", "lavoro": "y",
+ "affermazioni": [{"id": "a1", "testo": "cifra senza fonte", "tag": "D", "fonte": "", "accesso": "ieri", "incertezza": "n/d", "nota_segreta": "..."}],
+ "verificato": ["x"], "non_verificato": ["y"], "scelte": [], "problemi": [],
+ "lettura": "Messaggio con errori voluti per provare il validatore."}

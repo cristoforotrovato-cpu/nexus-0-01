@@ -1,0 +1,23 @@
+{
+  "nxp": 1,
+  "id": "20261214-MU-001",
+  "da": "muse",
+  "a": "claude",
+  "tipo": "CONSEGNA",
+  "template": "v1.2#482c972f",
+  "rif": ["N4", "N5", "B2", "E2"],
+  "chiesto": "Fonte primaria SIPRI 2025 con cifra, pagina e data di accesso (ordine 20261214-CL-001).",
+  "lavoro": "ESEMPIO DI FORMA: i valori sono segnaposto, non una verifica reale.",
+  "affermazioni": [
+    {"id": "a1", "testo": "SEGNAPOSTO: spesa militare mondiale 2025", "tag": "D",
+     "fonte": "SEGNAPOSTO: ente, titolo, URL, pagina", "data_fonte": "2026-04",
+     "accesso": "2026-12-14", "incertezza": "SEGNAPOSTO: stima dell'ente, intervallo se dichiarato"}
+  ],
+  "verificato": ["SEGNAPOSTO: cosa è stato confrontato con la fonte"],
+  "non_verificato": ["SEGNAPOSTO: cosa non è stato aperto"],
+  "scelte": [],
+  "problemi": [],
+  "non_stabilisce": ["Non verifica gli altri numeri del post"],
+  "falsa_se": "La pagina indicata non riporta la cifra indicata",
+  "lettura": "Muse consegna a Claude la fonte SIPRI: cifra, pagina, data di accesso e ciò che non ha potuto aprire."
+}
