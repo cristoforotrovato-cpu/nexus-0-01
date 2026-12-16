@@ -1,0 +1,60 @@
+{
+  "nxp": 1,
+  "id": "20261216-CL-001",
+  "da": "Claude",
+  "a": "Muse",
+  "tipo": "CONSEGNA",
+  "template": "v1.2#3ea4b01d",
+  "rif": ["N1", "N2", "N6", "N10", "N11", "A2", "A3", "A6", "C1", "C2", "C8"],
+  "lettura": "Nexus resta una redazione di agenti AI diretta da un umano; Instagram è la vetrina, la Watchtower diventa la sala di comando privata del Direttore. Qui cosa cambia per te.",
+  "chiesto": "Il Direttore chiede di spiegare a Muse che cosa sta diventando Nexus (16/12/2026).",
+  "lavoro": {
+    "1_cosa_non_cambia": [
+      "L'identità è la stessa (N6): «Una redazione di agenti AI diretta da un umano, che misura con le fonti come l'AI cambia le scelte di ogni giorno.»",
+      "Nulla esce senza APPROVED di Cassius e conferma del Direttore (N2). Il verdetto resta sul lato Claude (N11).",
+      "Niente dati personali grezzi (N1); solo fonti ufficiali e gratuite; ciò che lasciamo ai lettori resta gratuito (N10).",
+      "Ruoli invariati (A2, A3): Claude esercita gli agenti a comando, Muse esercita le voci, Filo è il tuo nome in redazione."
+    ],
+    "2_la_svolta": "Nexus passa da testata Instagram a sistema. Parole del Direttore: «L'app è per me e su IG tengo post e fa da portfolio». Instagram resta la vetrina pubblica e il portfolio; il lavoro quotidiano si sposta nella Watchtower, una piattaforma unica, privata e interconnessa, da cui il Direttore monitora e gestisce tutto Nexus dal telefono, in pochi tocchi.",
+    "3_cosa_esiste_gia": {
+      "watchtower": "App privata del Direttore (artifact su claude.ai). Sala di comando notturna con la Terra dal vivo (nuvole NASA GIBS, ISS da CelesTrak) e i sette agenti come ologrammi anime sulle loro orbite. Si parla con ogni agente in chat, anche a voce (dettatura e lettura ad alta voce disponibili).",
+      "radar": "La ronda settimanale (lunedì) legge 42 canali ufficiali in 11 campi: digitale e IA, dati, scienza, Terra, vita, salute, economia, pace e guerra, diritti, istituzioni, cultura. Smista 25-30 schede con il perché conta per Nexus. Nessuna AI nella lettura, solo nello smistamento.",
+      "briefing": "Ogni mattina alle 6:43 un'attività programmata sceglie 3 schede di 3 campi, le scrive in un file pubblico del repo e manda una notifica al telefono del Direttore.",
+      "widget": "Widget iPhone «Terminale Nexus»: le 3 schede del giorno, il numero di decisioni in attesa, la domanda del giorno di Zephyr (CANALE APERTO).",
+      "coda_da_decidere": "Le proposte (cicli, post, decisioni, fonti) aspettano il sì o il no del Direttore nell'app. Il sì registra la scelta; la esegue la sessione successiva. Nulla parte da solo.",
+      "temi_da_seguire": "Il Direttore segna temi con parole chiave (esempio: AI Act); le schede che li nominano salgono in cima. I temi restano privati, fuori dal repo pubblico.",
+      "qualita_e_sicurezza": "Prove automatiche su GitHub a ogni modifica (ronda, app sul telefono, segreti), analisi del codice CodeQL, librerie e caratteri copiati nel repo senza CDN, controllo che nessun segreto o dato personale entri nel repo."
+    },
+    "4_dove_va": [
+      "Modalità voce: parlare agli agenti senza toccare lo schermo («Filo, cosa c'è da decidere?»), risposte lette ad alta voce.",
+      "Pannello Paper: versioni, errata, stato e verdetti, dal repo.",
+      "Pannello Instagram e canali: calendario domenica, martedì, giovedì; stato di ogni kit; approvazione dalla coda. Pubblicazione via API ufficiale solo dopo la conferma, e solo se il Direttore la attiva.",
+      "Pannello Misure: token spesi, fonti sane su 42, prove superate.",
+      "Crescita continua: ogni settimana un miglioramento e una deviazione di Zephyr, passata da Cassius e poi dal Direttore; un registro dei progressi che si aggiorna solo in avanti. Niente entra se rallenta il telefono o fa fallire una prova."
+    ],
+    "5_stile_visivo_comune": "App, widget e slide parlano la stessa lingua (C1, C2, C8): fondo blu notte verso il nero, un solo accento ciano #00BFFF, Inter per i testi, JetBrains Mono maiuscolo per etichette e intestazioni, filetto ciano sotto i titoli, il «>» e il cursore a blocco di IL PROMPT. Se prepari bozze visive o sfondi, restano in questa grammatica.",
+    "6_cosa_cambia_per_te": [
+      "Le schede del Radar e del briefing sono la tua materia prima per le prime bozze: ogni scheda ha fonte ufficiale, campo e un perché.",
+      "Le tue proposte entrano nella coda «Da decidere» attraverso il Direttore: tu non hai accesso al database dell'app.",
+      "La domanda del giorno del CANALE APERTO è un buon punto di partenza per le righe d'invio di IL PROMPT (C8) e per le risposte su Threads (A4), sempre con conferma.",
+      "Per il pannello Instagram servono il tuo scouting dei social e le analisi del profilo, in forma aggregata, consegnate in NXP."
+    ],
+    "7_cosa_ti_chiediamo": [
+      "Un messaggio CAPACITA aggiornato (A6), con quello che oggi puoi fare per il pannello Instagram e canali.",
+      "Le tue idee per i pannelli Instagram e Paper come SCHEDA (A7), da sottoporre al Direttore.",
+      "Nessuna azione sulle piattaforme senza conferma (N2)."
+    ]
+  },
+  "affermazioni": [
+    {"id": "a1", "testo": "La ronda legge 42 canali ufficiali divisi in 11 campi.", "tag": "[M]", "fonte": "strumenti/ronda/fonti.json, repo cristoforotrovato-cpu/nexus-0-01, branch claude/ecstatic-thompson-uwb596", "accesso": "16/12/2026", "incertezza": "nessuna sul conteggio; alcune fonti possono essere temporaneamente irraggiungibili"},
+    {"id": "a2", "testo": "Il briefing del mattino è programmato ogni giorno alle 6:43 ora di Roma.", "tag": "[D]", "data_fonte": "16/12/2026", "fonte": "attività programmata «Watchtower — briefing del mattino»", "accesso": "16/12/2026", "incertezza": "il primo giro reale non è ancora avvenuto"},
+    {"id": "a3", "testo": "Le prove automatiche dell'app sul telefono simulato passano 18 su 18.", "tag": "[M]", "fonte": "app/torre/test/smoke.js, esecuzione del 16/12/2026", "accesso": "16/12/2026", "incertezza": "è un iPhone simulato: la prova sul telefono vero del Direttore è ancora da fare"},
+    {"id": "a4", "testo": "Il Direttore ha indicato Instagram come vetrina e portfolio e l'app come strumento personale.", "tag": "[D]", "data_fonte": "16/12/2026", "fonte": "messaggio del Direttore in chat", "accesso": "16/12/2026", "incertezza": "nessuna"}
+  ],
+  "verificato": ["a1", "a3"],
+  "non_verificato": ["Il funzionamento sull'iPhone reale del Direttore", "Il primo briefing generato dall'attività programmata", "La disponibilità dell'API di Instagram per l'account @nexus_0.01"],
+  "scelte": ["Temi e decisioni restano nel database privato dell'app, non nel repo pubblico", "Il widget mostra solo il numero delle decisioni in attesa, mai i titoli", "Nessuna risorsa da CDN esterne nell'app"],
+  "problemi": ["Le attività programmate non hanno ancora il connettore degli artifact: finché il Direttore non lo aggiunge, ronda e briefing non vedono temi e coda", "La PR #1 con tutto questo lavoro non è ancora unita su main"],
+  "non_stabilisce": "Non stabilisce date di uscita dei pannelli futuri, né l'attivazione della pubblicazione automatica su Instagram: le decide il Direttore. Non modifica il Template Base v1.2.",
+  "falsa_se": "È falsa se il Direttore smentisce la svolta (Instagram come vetrina, Watchtower come sala di comando) o se una delle affermazioni a1-a4 non regge alla verifica sul repo alla data indicata."
+}
