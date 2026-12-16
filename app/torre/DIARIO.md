@@ -186,3 +186,7 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Il Direttore ha generato con Nano Banana la versione fotografica di Vesper, fedele al canone (uniforme nera con l'oro, monocolo, caschetto, sguardo freddo), con il prompt di `IPERREALISMO.md`. Il primo tentativo aveva cambiato abiti ed espressione ed è stato scartato.
 - Nuovo `strumenti/ologrammi/prep-foto.py` (scontorno `isnet-general-use`). Ologramma, profondità, punti del viso e ritratto della scheda aggiornati; l'illustrazione resta in `prova/ritratti/anime/`.
 - Battito di ciglia e labiale di Vesper sospesi finché non arriva il foglio delle espressioni sulla foto. Test: 26/26, con il Volto di Vesper.
+
+## v16.5 — 16/12/2026 — più fluida su iPhone
+- Misura: il JavaScript pesa 2–3 ms a fotogramma; il limite è la GPU. Sotto la soglia c'erano scatti da shader compilati al volo (60 ms) e da 7 schede ridisegnate nello stesso fotogramma.
+- Ora: 60 fps (30 a riposo dopo 30 s senza tocchi in sala, per la batteria); risoluzione che scende da 2× a 1,25× se i fotogrammi calano e risale quando torna fluida, prima di spegnere il bagliore; shader compilati tutti prima del primo fotogramma; controllo errori degli shader solo con `?debug`; schede degli agenti ridisegnate una alla volta.
