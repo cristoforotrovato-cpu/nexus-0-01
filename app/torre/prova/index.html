@@ -919,7 +919,8 @@ function cardArt(a){const c=mk('article','card');c.append(mk('div','tp',a.tipo||
 function renderOrd(){const nApp=ORD.filter(x=>x.stato==='approvare').length;$('#obtn b').textContent=nApp?String(nApp):'';plaPresto();
  if(!D.classList.contains('ord'))return;const S=$('#oseg');S.textContent='';for(const[k,n]of OSEG){const b=btn(n,()=>{oVista=k;renderOrd()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===oVista);S.append(b)}
  const att=ORD.filter(x=>/^(coda|lavoro|rifare|bloccato)$/.test(x.stato)).length;$('#osub').textContent=`${att} ${att===1?'attivo':'attivi'} · ${nApp} da approvare · nulla esce senza il tuo sì`;
- const L=$('#olist');L.textContent='';const vuoto=t=>L.append(mk('div','vuoto',t));
+ const L=$('#olist');if(oVista==='nuovo'&&L.querySelector('.of'))return; // l'aggiornamento periodico non cancella un ordine che stai scrivendo
+ L.textContent='';const vuoto=t=>L.append(mk('div','vuoto',t));
  if(oVista==='nuovo'){L.append(formOrd());return}
  if(oVista==='artefatti'){if(!ART.length)vuoto('La Redazione elenca qui i tuoi artefatti di Claude.');for(const a of ART)L.append(cardArt(a));return}
  const f=oVista==='attivi'?x=>/^(coda|lavoro|rifare|bloccato)$/.test(x.stato):oVista==='approvare'?x=>x.stato==='approvare':x=>/^(approvato|fatto|scartato|annullato)$/.test(x.stato);

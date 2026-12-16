@@ -91,8 +91,8 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await p.click('#obtn'); await p.waitForTimeout(600);
     await p.click('#oseg button:first-child'); await p.waitForTimeout(300);
     await p.fill('#olist textarea', 'Ordine di prova dal pannello');
-    await p.check('#olist input[type=checkbox]'); await p.click('#olist .of .si'); await p.waitForTimeout(800);
-    await p.waitForTimeout(300);
+    await p.check('#olist input[type=checkbox]'); await p.click('#olist .of .si');
+    await p.waitForFunction(() => [...window.__db.keys()].some(k => k.startsWith('ordini/')) && window.__fired.length > 0, null, { timeout: 10000 }).catch(() => {});
     const o1 = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('ordini/')).map(([, v]) => v));
     prova('il pannello crea un ordine in coda', o1.length === 1 && o1[0].stato === 'coda' && o1[0].agente === 'lucien' && o1[0].tipo === 'ricerca');
     prova('«Esegui ora» avvia la Redazione con l’ordine', await p.evaluate(() => window.__fired.length === 1 && window.__fired[0].t === 'fire_trigger' && /^ORDINE NEXUS \{/.test(window.__fired[0].i.text)));
