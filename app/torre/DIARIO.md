@@ -266,3 +266,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - **Ascolta il briefing (AirPods)**: pulsante in Oggi e a voce «leggimi il briefing». Legge decisioni, fili, radar, uscite e banco, mai la salute.
 - **Pulizia**: ESLint (no-undef, no-unused-vars, no-redeclare…) passa senza errori né avvisi. Tolto il codice morto: il vecchio volto e la vecchia posa, mai chiamati, e 12 variabili inutili. Corretto un ciclo di «Paper» che dichiarava una variabile senza usarla. Il campo di ricerca è a 16 px, così iOS non zooma quando lo tocchi.
 - Prove: 50/50 (7 nuove).
+
+## v23 — 16/12/2026 — ordini senza rete, mappa nel tempo
+- **Ordini senza rete**: senza connessione, ordini, decisioni e idee del banco restano in coda sul telefono, nell'ordine in cui li scrivi. Partono da soli appena torna la rete (prima di ricaricare i dati, così niente si perde). Sullo stesso documento vale l'ultima scrittura. La Plancia mostra «Senza rete · N in attesa», l'ordine porta «Attende la rete». Gli ordini «subito» non avviano la Redazione finché sei offline. La salute non entra mai in coda.
+- **Mappa nel tempo**: in «Fili» c'è un cursore sugli ultimi 7 giorni (dalla storia dei fili) e il pulsante «Ripercorri la settimana». I 10 temi restano fermi al loro posto e cambia solo quanto pesano. ↑ indica un tema nuovo o in crescita sul giorno prima, ↓ uno in calo.
+- Prove: 52/52 (2 nuove). ESLint pulito.

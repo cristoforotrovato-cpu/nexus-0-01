@@ -105,7 +105,7 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 #bdots.no{animation:scuoti .4s}@keyframes scuoti{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 #bpad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 24px;margin-top:6px}#bpad button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font:400 30px var(--sans)}#bpad button:active{background:rgba(255,255,255,.3)}#bpad .vuo{visibility:hidden}
 #bdim,#bann{background:none;border:0;color:var(--cy);font:500 15px var(--sans);min-height:44px}#bdim[hidden],#bann[hidden]{display:none}
-.card.mp svg{width:100%;height:auto;display:block;margin:4px 0}.mappa text{fill:#c9dbe8;font:500 11px var(--sans);pointer-events:none}.mappa .nd{cursor:pointer;outline:none}.mappa .nd:focus-visible circle{stroke:#fff;stroke-width:2.5}
+.card.mp svg{width:100%;height:auto;display:block;margin:4px 0}.mph{display:flex;justify-content:space-between;align-items:baseline}.mpg{font:600 12px var(--mono);color:var(--cy);text-transform:uppercase;letter-spacing:.06em}.mappa .spento text{opacity:.45}.mappa text.su{fill:#ff9f0a}.mappa text.giu{fill:#8fa3b5}.mpt{display:flex;gap:10px;align-items:center;margin:0 0 8px}.mpt input{flex:1;accent-color:#00BFFF;min-height:32px}.mpt button{flex:none;min-height:36px;padding:0 12px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;font:600 13px var(--sans)}.mpt button:disabled{opacity:.45}.mappa text{fill:#c9dbe8;font:500 11px var(--sans);pointer-events:none}.mappa .nd{cursor:pointer;outline:none}.mappa .nd:focus-visible circle{stroke:#fff;stroke-width:2.5}
 #ascb{width:100%;min-height:44px;margin:0 0 12px;border-radius:14px;border:1px solid rgba(0,191,255,.45);background:rgba(0,191,255,.12);color:#fff;font:600 15px var(--sans)}
 #plist{touch-action:pan-y}#radar .hd,#dec .hd,#ord .hd,#pla .hd,#prof .hd{touch-action:none}
 #plist.va-s{animation:vaS .22s ease-out}#plist.va-d{animation:vaD .22s ease-out}@keyframes vaS{from{transform:translateX(24px);opacity:.4}}@keyframes vaD{from{transform:translateX(-24px);opacity:.4}}
@@ -281,6 +281,15 @@ function renderLog(){const h=hist[cur]||[];log.innerHTML='';for(const m of h){co
 let sample=null,tts=null,dict=null;
 const use=k=>window.claude?window.claude.use(k):Promise.resolve(null);
 use('sample').then(s=>sample=s);
+// ---- CODA SENZA RETE: ordini, decisioni e idee del banco scritti offline restano in coda su questo telefono e partono da soli
+// al ritorno della rete, nell'ordine in cui li hai scritti. Due scritture sullo stesso documento: vale l'ultima. La salute non entra mai in coda.
+let CODA=[],reteHook=null;try{CODA=JSON.parse(localStorage.getItem('nx-coda')||'[]').filter(c=>c&&c.p&&!/^salute\//.test(c.p))}catch(_){CODA=[]}
+const salvaCoda=()=>{try{localStorage.setItem('nx-coda',JSON.stringify(CODA))}catch(_){}if(reteHook)reteHook()};
+async function scrivi(db,path,dati){if(!/^salute\//.test(path)&&!navigator.onLine){CODA=CODA.filter(c=>c.p!==path);CODA.push({p:path,d:dati,t:Date.now()});salvaCoda();return'coda'}
+ await db.doc(path).set(dati);return'ok'}
+let svuota=null;
+function svuotaCoda(){if(svuota)return svuota;if(!CODA.length||!navigator.onLine)return Promise.resolve();
+ svuota=(async()=>{const db=await use('db');if(!db)return;while(CODA.length&&navigator.onLine){const c=CODA[0];try{await db.doc(c.p).set(c.d)}catch(e){break}CODA.shift();salvaCoda()}})().finally(()=>{svuota=null});return svuota}
 use('tts').then(t=>{tts=t;if(!t){$('#voce').hidden=true;return}t.onState(({state})=>{talking=state==='speaking';tag();const a=document.getElementById('ascb');if(a)a.textContent=talking?'Ferma l’ascolto':'Ascolta il briefing'})});
 {// MICROFONO, tre livelli come sul telefono: 1) dettatura di Claude (Chrome, app desktop); 2) riconoscimento vocale del sistema, se la pagina lo ha;
  // 3) su iPhone nessuno dei due: si apre la tastiera e si detta con il suo microfono; l'app riconosce il testo dettato (arriva a parole intere) e invia da sola dopo una pausa.
@@ -774,7 +783,7 @@ function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x
   const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.quando)}`;mt.append(i,sp);
   const h=document.createElement('h3');h.textContent=x.titolo;const p=document.createElement('p');p.textContent=x.testo||'';const ac=document.createElement('div');ac.className='ac';
   if(/^https:\/\//.test(x.link||'')){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Apri ↗';ac.append(a)}
-  const scegli=async(st,btn)=>{const db=await use('db');if(!db){btn.textContent='Serve l’accesso';return}const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await db.doc('decisioni/'+id).set(nuovo);Object.assign(x,nuovo);renderDec()}catch(e){btn.textContent='Riprova'}};
+  const scegli=async(st,btn)=>{const db=await use('db');if(!db){btn.textContent='Serve l’accesso';return}const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await scrivi(db,'decisioni/'+id,nuovo);Object.assign(x,nuovo);renderDec()}catch(e){btn.textContent='Riprova'}};
   if(x.stato==='attesa'){const si=document.createElement('button');si.type='button';si.className='si';si.textContent=x.si||'Sì';si.onclick=()=>scegli('si',si);const no=document.createElement('button');no.type='button';no.className='no';no.textContent=x.no||'No';no.onclick=()=>scegli('no',no);ac.append(si,no)}
   else{const st=document.createElement('span');st.className='stato';st.textContent=(x.stato==='si'?'Sì ✓':x.stato==='no'?'No':x.stato==='fatta'?'Fatto ✓':x.stato)+(x.deciso?' · '+giorno(x.deciso):'');ac.append(st);
    if(x.stato==='si'||x.stato==='no'){const u=document.createElement('button');u.type='button';u.textContent='Annulla';u.onclick=()=>scegli('attesa',u);ac.append(u)}}
@@ -794,7 +803,7 @@ const openOrd=(o,v)=>{D.classList.toggle('ord',o);$('#ord').setAttribute('aria-h
 $('#obtn').onclick=()=>openOrd(true);$('#odone').onclick=()=>openOrd(false);
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,f,c)=>{const b=mk('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
-async function salvaOrd(x,campi){const db=await use('db');if(!db)return false;const {id,...dati}=x;const nuovo={...dati,...campi,aggiornato:new Date().toISOString()};try{await db.doc('ordini/'+id).set(nuovo);Object.assign(x,nuovo);renderOrd();return true}catch(e){return false}}
+async function salvaOrd(x,campi){const db=await use('db');if(!db)return false;const {id,...dati}=x;const nuovo={...dati,...campi,aggiornato:new Date().toISOString()};try{await scrivi(db,'ordini/'+id,nuovo);Object.assign(x,nuovo);renderOrd();return true}catch(e){return false}}
 // «Esegui ora»: fa partire subito la Redazione con l'ordine nel messaggio. Al massimo una volta al minuto, per non bruciare token.
 async function eseguiOra(x){if(Date.now()-oFire<60000)return'Aspetta un minuto tra due avvii.';const mcp=await use('mcp');if(!mcp)return'Avvio diretto non disponibile qui: parte al prossimo giro.';
  let srv='Claude Code Remote';try{const l=await mcp.listTools();const s=l.servers.find(s=>(s.tools||[]).some(t=>t.name==='fire_trigger'));if(s)srv=s.server}catch(e){if(e&&e.code==='held_export')return e.message||'Avvio diretto non disponibile qui.'}
@@ -803,7 +812,7 @@ async function eseguiOra(x){if(Date.now()-oFire<60000)return'Aspetta un minuto t
  catch(e){const c=e&&e.code;return c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Serve il tuo permesso: tocca di nuovo «Esegui ora» e consenti.':c==='server_not_connected'||c==='needs_reauth'?'Claude Code non è collegato: controlla i connettori di claude.ai.':c==='blocked_by_policy'?'Avvio diretto non disponibile: parte al prossimo giro.':'Non so se è partito: resta in coda per il prossimo giro.'}}
 async function creaOrdine(agente,tipo,testo,via,subito){testo=String(testo||'').trim().slice(0,600);if(!testo||!AG[agente]||!OTIPI[tipo])return null;const db=await use('db');if(!db)return null;
  const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),q=new Date().toISOString(),x={id,agente,tipo,testo,stato:'coda',creato:q,aggiornato:q,via};
- const {id:_,...dati}=x;try{await db.doc('ordini/'+id).set(dati)}catch(e){return null}ORD.unshift(x);renderOrd();if(subito)x.msg=await eseguiOra(x);renderOrd();return x}
+ const {id:_,...dati}=x;try{if(await scrivi(db,'ordini/'+id,dati)==='coda')x.rete=1}catch(e){return null}ORD.unshift(x);renderOrd();if(subito&&!x.rete)x.msg=await eseguiOra(x);renderOrd();return x}
 function formOrd(){const c=mk('article','card of');const ta=mk('label',null,'Compito');const tp=mk('select');for(const[k,[n]]of Object.entries(OTIPI)){const o=mk('option',null,n);o.value=k;tp.append(o)}ta.append(tp);
  const la=mk('label',null,'Agente');const ag=mk('select');for(const k of NOMI){const o=mk('option',null,AG[k].n);o.value=k;ag.append(o)}la.append(ag);tp.onchange=()=>ag.value=OTIPI[tp.value][1];tp.value='ricerca';ag.value='lucien';
  const lt=mk('label',null,'Che cosa deve fare');const tx=mk('textarea');tx.maxLength=600;tx.placeholder='Es. trova i dati ufficiali più recenti sul divario retributivo in Italia';lt.append(tx);
@@ -811,7 +820,7 @@ function formOrd(){const c=mk('article','card of');const ta=mk('label',null,'Com
  const go=btn('Invia ordine',async b=>{if(!tx.value.trim()){tx.focus();return}b.disabled=true;const x=await creaOrdine(ag.value,tp.value,tx.value,'app',cb.checked);b.disabled=false;if(!x){ms.textContent='Non salvato: serve l’accesso al database.';return}tx.value='';if(!x.msg)x.msg='In coda per il prossimo giro della Redazione.';oVista='attivi';renderOrd()},'si');
  rw.append(ck,go);c.append(ta,la,lt,rw,ms);return c}
 function cardOrd(x){const c=mk('article','card'+(/^(fatto|scartato|annullato)$/.test(x.stato)?' fatta':''));const tp=mk('div','tp',(OTIPI[x.tipo]||['Ordine'])[0]);
- const mt=mk('div','mt');const i=mk('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';mt.append(i,mk('span',null,`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.creato)}`),mk('span','st '+x.stato,OST[x.stato]||x.stato));
+ const mt=mk('div','mt');const i=mk('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';mt.append(i,mk('span',null,`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.creato)}`),mk('span','st '+x.stato,OST[x.stato]||x.stato));if(CODA.some(q=>q.p==='ordini/'+x.id))mt.append(mk('span','st approvare','Attende la rete'));
  const h=mk('h3',null,x.testo);c.append(tp,mt,h);if(x.esito)c.append(mk('p',null,x.esito));if(x.msg)c.append(mk('p',null,x.msg));
  const ac=mk('div','ac');if(/^https:\/\//.test(x.link||'')){const a=mk('a',null,'Apri ↗');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';ac.append(a)}
  if(x.stato==='approvare'){ac.append(btn('Approva',b=>salvaOrd(x,{stato:'approvato'}),'si'),btn('Rifai',()=>{const n=mk('div','nota');const inp=mk('input');inp.type='text';inp.maxLength=300;inp.placeholder='Cosa cambiare';n.append(inp,btn('Invia',async()=>{if(inp.value.trim())await salvaOrd(x,{stato:'rifare',nota:inp.value.trim().slice(0,300)})}));ac.append(n);inp.focus()}),btn('Scarta',()=>salvaOrd(x,{stato:'scartato'}),'no'))}
@@ -838,7 +847,7 @@ async function loadArt(){const db=await use('db');if(!db)return;try{ART=docs(awa
 let vctx=null,vUltima=null;
 const dire=(txt,k=cur)=>{if(voce&&tts)tts.speak(txt.slice(0,1900),{voice:AG[k].voice,rate:AG[k].rate,language:'it'}).catch(()=>{})};
 const rispondi=(q,txt)=>{hist[cur]=(hist[cur]||[]).concat({role:'user',content:q},{role:'assistant',content:txt}).slice(-12);openSheet(true);renderLog();dire(txt)};
-async function decidi(x,st){const db=await use('db');if(!db)return false;const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await db.doc('decisioni/'+id).set(nuovo);Object.assign(x,nuovo);renderDec();return true}catch(e){return false}}
+async function decidi(x,st){const db=await use('db');if(!db)return false;const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await scrivi(db,'decisioni/'+id,nuovo);Object.assign(x,nuovo);renderDec();return true}catch(e){return false}}
 const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n:'la redazione'}: ${x.titolo}. Dimmi sì, no o salta.`;
 const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
 async function comando(q){
@@ -911,7 +920,7 @@ const quando=d=>{const o=new Date();o.setHours(0,0,0,0);const g=Math.round((new 
 const openPla=(o,v)=>{D.classList.toggle('pla',o);$('#pla').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec','ord');openSheet(false);if(v)pVista=v;renderPla();if(pVista==='attivita'||(pVista==='oggi'&&!SAL))statoGiri()}};
 $('#pbtn').onclick=()=>openPla(true);$('#pldone').onclick=()=>openPla(false);
 const sezT=t=>mk('div','sez',t);
-const pOrd=async(c,agente,tipo,testo)=>{const m=c.querySelector('.stato')||c.appendChild(mk('div','stato'));m.textContent='Invio…';const x=await creaOrdine(agente,tipo,testo,'plancia',false);m.textContent=x?`In coda per ${AG[agente].n} ✓ · lo segui in Ordini`:'Non salvato: serve l’accesso al database.'};
+const pOrd=async(c,agente,tipo,testo)=>{const m=c.querySelector('.stato')||c.appendChild(mk('div','stato'));m.textContent='Invio…';const x=await creaOrdine(agente,tipo,testo,'plancia',false);m.textContent=x?(x.rete?`Salvato sul telefono: parte per ${AG[agente].n} appena torna la rete`:`In coda per ${AG[agente].n} ✓ · lo segui in Ordini`):'Non salvato: serve l’accesso al database.'};
 const conNota=(ac,ph,f)=>{if(ac.querySelector('.nota'))return;const n=mk('div','nota');const inp=mk('input');inp.type='text';inp.maxLength=300;inp.placeholder=ph;n.append(inp,btn('Invia',()=>{const v=inp.value.trim();if(v){n.remove();f(v)}},'si'));ac.append(n);inp.focus()};
 async function mcpSrv(mcp,tool){try{const l=await mcp.listTools();const s=l.servers.find(s=>(s.tools||[]).some(t=>t.name===tool));if(s)return s.server}catch(e){if(e&&e.code==='held_export')throw e}return'Claude Code Remote'}
 const pj=r=>{let p=r&&r.payload!==undefined?r.payload:r;if(p&&Array.isArray(p.content)){const t=p.content.find(c=>c.type==='text');p=t?t.text:p}if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}return p};
@@ -1114,7 +1123,7 @@ const BAZ={idea:['cassius','verifica','Verifica l’idea: fonti, anteriorità, r
 let BANCO=[],bFlt='attivi';
 const ice=x=>((x.impatto||3)*(x.fiducia||3)/(x.sforzo||3));
 async function loadBanco(){const db=await use('db');if(!db)return;try{BANCO=docs(await db.collection('banco').get()).filter(x=>x&&x.titolo);plaAgg()}catch(e){}}
-async function salvaBanco(x,c){const db=await use('db');if(!db)return false;const{id,...d}=x;const n={...d,...c,aggiornato:new Date().toISOString()};try{await db.doc('banco/'+id).set(n);Object.assign(x,n);return true}catch(e){return false}}
+async function salvaBanco(x,c){const db=await use('db');if(!db)return false;const{id,...d}=x;const n={...d,...c,aggiornato:new Date().toISOString()};try{await scrivi(db,'banco/'+id,n);Object.assign(x,n);return true}catch(e){return false}}
 async function nelBanco(p){if(BANCO.some(x=>x.titolo===p.titolo))return'già';const id='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),x={id,titolo:String(p.titolo||'').slice(0,120),tipo:p.tipo||'idea',filo:p.filo||'',nota:String(p.perche||p.nota||'').slice(0,300),stadio:'idea',impatto:3,fiducia:3,sforzo:3,creato:new Date().toISOString()};
  if(!await salvaBanco(x,{}))return null;BANCO.unshift(x);return x}
 function cardBanco(x){const c=mk('article','card bn');const mt=mk('div','mt');mt.append(mk('span','st'+(x.stadio==='uscita'?' lavoro':/^(verifica|prototipo)$/.test(x.stadio)?' approvare':''),BST[x.stadio]),mk('span',null,(x.tipo||'idea')+(x.filo?' · '+x.filo:'')),mk('span','ic','ICE '+ice(x).toFixed(1).replace('.',',')));
@@ -1129,20 +1138,36 @@ function vBanco(L){const f=mk('form','of bnf');const inp=mk('input');inp.type='t
  const v=BANCO.filter(x=>bFlt==='archivio'?x.stadio==='archivio':x.stadio!=='archivio').sort((a,b)=>BORD.indexOf(b.stadio)-BORD.indexOf(a.stadio)||ice(b)-ice(a));
  if(!v.length){L.append(mk('div','vuoto',bFlt==='archivio'?'Nessuna idea archiviata.':'Il banco è vuoto. Aggiungi un’idea qui sopra, o «Metti nel banco» una proposta di Zephyr o un filo.'));return}
  for(const st of BORD){const g=v.filter(x=>x.stadio===st);if(!g.length)continue;L.append(sezT(BST[st]+' · '+g.length));for(const x of g)L.append(cardBanco(x))}if(bFlt==='archivio')for(const x of v)L.append(cardBanco(x))}
-// ---- MAPPA DEI FILI (C2): i concetti del radar come costellazione. Cerchio = segnali, linea = compaiono nella stessa notizia; arancio = incrocio già diventato filo.
-function mappaFili(){const sc=(RDR&&RDR.schede)||[];if(!sc.length||!CONC.length)return null;const n={},p={};
- for(const x of sc){const k=concettiDi(x);for(const a of k)n[a]=(n[a]||0)+1;for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const q=[k[i],k[j]].sort().join('+');p[q]=(p[q]||0)+1}}
- const top=Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,10);if(top.length<3)return null;
+// ---- MAPPA DEI FILI (C2) NEL TEMPO: i temi del radar come costellazione, giorno per giorno (ultimi 7 giorni dalla storia dei fili).
+// Cerchio = segnali, linea = compaiono nella stessa notizia; arancio = incrocio diventato filo oggi; ↑ tema nuovo o in crescita, ↓ in calo rispetto al giorno prima.
+// I 10 temi e le loro posizioni sono fissi su tutta la settimana: cambia solo quanto pesano, così l'occhio segue il movimento.
+function contiGiorno(g){const n={},p={};if(g){for(const[k,v]of Object.entries(STORIA[g]||{}))(k.includes('+')?p:n)[k]=v;return{n,p}}
+ for(const x of(RDR&&RDR.schede)||[]){const k=concettiDi(x);for(const a of k)n[a]=(n[a]||0)+1;for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const q=[k[i],k[j]].sort().join('+');p[q]=(p[q]||0)+1}}return{n,p}}
+function mappaFili(){if(!CONC.length)return null;const oggi=giornoRadar(),S=Object.keys(STORIA).filter(g=>g<oggi&&Object.keys(STORIA[g]||{}).length).sort().slice(-6).map(g=>[g,contiGiorno(g)]);
+ if((RDR&&RDR.schede||[]).length)S.push([oggi,contiGiorno(null)]);if(!S.length)return null;
+ const tot={};for(const[,c]of S)for(const[k,v]of Object.entries(c.n))if(CN[k])tot[k]=(tot[k]||0)+v;
+ const top=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,10);if(top.length<3)return null;
  const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
- const cx=180,cy=135,R=92,pos={},corto=m=>({'Sicurezza digitale':'Cyber','Stato digitale':'PA digitale','Diritto d’autore':'Copyright','Soldi e pagamenti':'Pagamenti'})[m]||m.split(' ')[0],mx=n[top[0]],fil=new Set(FILI.map(o=>o.k));
+ const cx=180,cy=135,R=92,pos={},mx=Math.max(...S.flatMap(([,c])=>top.map(k=>c.n[k]||0)),1),fil=new Set(FILI.map(o=>o.k));
+ const corto=m=>({'Sicurezza digitale':'Cyber','Stato digitale':'PA digitale','Diritto d’autore':'Copyright','Soldi e pagamenti':'Pagamenti'})[m]||m.split(' ')[0];
  top.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/top.length;pos[k]=[cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
- const s=el('svg',{viewBox:'0 0 360 270',class:'mappa',role:'group','aria-label':'Mappa dei fili'});
- for(const[q,v]of Object.entries(p)){const[a,b]=q.split('+');if(!pos[a]||!pos[b])continue;const f=fil.has(q);s.append(el('line',{x1:pos[a][0].toFixed(1),y1:pos[a][1].toFixed(1),x2:pos[b][0].toFixed(1),y2:pos[b][1].toFixed(1),stroke:f?'#ff9f0a':'#00BFFF','stroke-width':Math.min(6,.6+v*.7).toFixed(1),'stroke-opacity':f?.95:.3,'stroke-linecap':'round'}))}
- for(const k of top){const[x,y,a]=pos[k],ca=Math.cos(a),sa=Math.sin(a),r=7+13*Math.sqrt(n[k]/mx),g=el('g',{class:'nd',tabindex:0,role:'button','aria-label':`${CN[k][1]}: ${n[k]} segnali. Mostrali`});
-  g.append(el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:fil.has(k)?'#00BFFF':'#0d2a40',stroke:'#00BFFF','stroke-width':1.2}));
-  const mid=Math.abs(ca)<=.3,t=el('text',{x:(x+ca*(r+5)).toFixed(1),y:(y+sa*(r+5)+(mid?(sa>0?10:-3):4)).toFixed(1),'text-anchor':mid?'middle':ca>0?'start':'end'});t.textContent=corto(CN[k][1]);g.append(t);
-  const go=()=>{pQ='#'+CN[k][1];$('#pq').value=pQ;renderPla()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});s.append(g)}
- const c=mk('article','card mp');c.append(mk('div','tp','Mappa dei fili'),s,mk('p','ps','Cerchio: segnali del radar. Linea: insieme nella stessa notizia, arancio se è già un filo. Tocca un tema per vedere i suoi segnali.'));return c}
+ const nomeG=g=>g===oggi?'oggi':new Date(g+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+ const box=mk('div','mpv'),lab=mk('b','mpg');
+ const disegna=i=>{const[g,{n,p}]=S[i],pr=i?S[i-1][1].n:null,ogg=g===oggi;lab.textContent=nomeG(g);
+  const s=el('svg',{viewBox:'0 0 360 270',class:'mappa',role:'group','aria-label':'Mappa dei fili, '+nomeG(g)});
+  for(const[q,v]of Object.entries(p)){const[a,b]=q.split('+');if(!pos[a]||!pos[b])continue;const f=ogg&&fil.has(q);s.append(el('line',{x1:pos[a][0].toFixed(1),y1:pos[a][1].toFixed(1),x2:pos[b][0].toFixed(1),y2:pos[b][1].toFixed(1),stroke:f?'#ff9f0a':'#00BFFF','stroke-width':Math.min(6,.6+v*.7).toFixed(1),'stroke-opacity':f?.95:.3,'stroke-linecap':'round'}))}
+  for(const k of top){const v=n[k]||0,[x,y,a]=pos[k],ca=Math.cos(a),sa=Math.sin(a),r=v?7+13*Math.sqrt(v/mx):4,pv=pr?pr[k]||0:null;
+   const su=pv!==null&&v>0&&(pv===0||v>=pv*1.5),giu=pv!==null&&pv>0&&v<=pv*.5,mov=su?' ↑':giu?' ↓':'';
+   const g2=el('g',{class:'nd'+(v?'':' spento'),tabindex:0,role:'button','aria-label':`${CN[k][1]}: ${v} segnali${su?', in crescita':giu?', in calo':''}. Mostrali`});
+   g2.append(el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:ogg&&fil.has(k)?'#00BFFF':'#0d2a40',stroke:'#00BFFF','stroke-width':1.2,'stroke-opacity':v?1:.35}));
+   const mid=Math.abs(ca)<=.3,t=el('text',{x:(x+ca*(r+5)).toFixed(1),y:(y+sa*(r+5)+(mid?(sa>0?10:-3):4)).toFixed(1),'text-anchor':mid?'middle':ca>0?'start':'end'});t.textContent=corto(CN[k][1])+mov;if(mov)t.classList.add(su?'su':'giu');g2.append(t);
+   const go=()=>{pQ='#'+CN[k][1];$('#pq').value=pQ;renderPla()};g2.addEventListener('click',go);g2.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});s.append(g2)}
+  box.replaceChildren(s)};
+ const c=mk('article','card mp'),hd=mk('div','mph');hd.append(mk('div','tp','Mappa dei fili'),lab);c.append(hd,box);
+ if(S.length>1){const rg=mk('input');rg.type='range';rg.min=0;rg.max=S.length-1;rg.step=1;rg.value=S.length-1;rg.setAttribute('aria-label','Giorno della mappa');let tm=0;
+  const play=btn('Ripercorri la settimana',()=>{clearInterval(tm);let i=0;rg.value=0;disegna(0);play.disabled=true;tm=setInterval(()=>{if(!c.isConnected||++i>=S.length){clearInterval(tm);play.disabled=false;return}rg.value=i;disegna(i)},900)},'mpp');
+  rg.oninput=()=>{clearInterval(tm);play.disabled=false;disegna(+rg.value)};const bar=mk('div','mpt');bar.append(rg,play);c.append(bar)}
+ disegna(S.length-1);c.append(mk('p','ps','Cerchio: segnali del radar. Linea: insieme nella stessa notizia, arancio se oggi è già un filo. ↑ nuovo o in crescita, ↓ in calo sul giorno prima. Tocca un tema per vedere i suoi segnali.'));return c}
 // ---- GESTI (A2): trascina giù il titolo di un pannello per chiuderlo; nella Plancia scorri a destra o a sinistra per cambiare scheda.
 {let g=null;const FOGLI='#radar,#dec,#ord,#pla,#prof';
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;const hd=e.target.closest('.hd'),sh=hd&&hd.closest(FOGLI);
@@ -1161,7 +1186,9 @@ function salvaCache(){const j=JSON.stringify({RDR,DEC,ORD,ART,SETT,BANCO});if(j=
 function daCache(){try{const c=JSON.parse(localStorage.getItem('nx-cache')||'null');if(!c||!c.d)return;cacheT=c.t;const d=c.d;
   if(d.RDR&&!RDR){RDR=d.RDR;renderRadar();setPings()}if(Array.isArray(d.DEC)&&!DEC.length)DEC=d.DEC;if(Array.isArray(d.ORD)&&!ORD.length)ORD=d.ORD;if(Array.isArray(d.ART)&&!ART.length)ART=d.ART;
   if(d.SETT&&!SETT)SETT=d.SETT;if(Array.isArray(d.BANCO)&&!BANCO.length)BANCO=d.BANCO;renderDec();renderOrd();aggiornaFili()}catch(_){}}
-function aggRete(){const r=$('#rete');if(!r)return;const off=!navigator.onLine;D.classList.toggle('offline',off);r.hidden=!off;if(off)r.textContent=cacheT?'Senza rete · copia delle '+new Date(cacheT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Senza rete'}
+function aggRete(){const r=$('#rete');if(!r)return;const off=!navigator.onLine,n=CODA.length,att=n?` · ${n} in attesa`:'';D.classList.toggle('offline',off);r.hidden=!off&&!n;
+ r.textContent=off?(cacheT?'Senza rete · copia delle '+new Date(cacheT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'Senza rete')+att:n?`${n} in invio…`:''}
+reteHook=aggRete;
 addEventListener('offline',aggRete);addEventListener('online',()=>{aggRete();LOADALL()});
 // ---- ASCOLTA IL BRIEFING (AirPods, CarPlay, altoparlante): la voce di Claude legge una riga per paragrafo. La salute non viene mai letta né inviata.
 function lineeBriefing(){const n=new Date(),dec=DEC.filter(x=>x.stato==='attesa').length,app=ORD.filter(x=>x.stato==='approvare').length,L=[];const io=t=>({text:t.slice(0,1900),language:'it'});
@@ -1224,7 +1251,7 @@ function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filt
  if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;pQ='';$('#pq').value='';renderPla();if(k==='attivita'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',!pQ.trim()&&k===pVista);S.append(b)}
  const L=$('#plist');L.textContent='';L.scrollTop=0;if(pQ.trim())return vCerca(L);({oggi:vOggi,fili:vFili,banco:vBanco,paper:vPaper,studio:vStudio,incroci:vIncroci,attivita:vSalute,corpo:vCorpo})[pVista](L)}
 plaR=plaAgg;{let tq=0;$('#pq').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{pQ=e.target.value;renderPla()},180)})}const REDP=fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;caricaConc(j);aggiornaFili();renderPla()}).catch(()=>{});
-const LOADALL=()=>Promise.all([loadTorre(),loadRadar(),loadTemi(),loadDec(),loadOrd(),loadArt(),loadSett(),loadBanco()]).then(salvaCache);
+const LOADALL=()=>!navigator.onLine?Promise.resolve():svuotaCoda().then(()=>Promise.all([loadTorre(),loadRadar(),loadTemi(),loadDec(),loadOrd(),loadArt(),loadSett(),loadBanco()])).then(salvaCache);
 daCache();aggRete();if(!bloccato)LOADALL();setInterval(()=>{if(!document.hidden&&!bloccato)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!bloccato)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
 const SEQ=[['lucien','pascal'],['pascal','filo'],['filo','cassius'],['cassius','filo'],['filo','ambrose'],['ambrose','vesper'],['vesper','zephyr'],['zephyr','filo']];let si=0,pk=null,pkT=1.5;

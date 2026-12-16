@@ -164,6 +164,13 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('Fili della settimana: le proposte di Zephyr diventano ordini', ns === 2 && zs && zs.agente === 'zephyr' && zs.tipo === 'idee' && /brevetto basso/.test(an) && /Non si prende/.test(an), `${ns} proposte`);
     // Mappa dei fili (C2): un tema si tocca e mostra i suoi segnali
     const nn = await p.locator('#plist .mp .nd').count();
+    // Mappa nel tempo: il cursore porta indietro nei giorni, «Ripercorri la settimana» torna fino a oggi
+    const g0 = await p.locator('#plist .mpg').textContent();
+    await p.$eval('#plist .mpt input', e => { e.value = 0; e.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(200);
+    const g1 = await p.locator('#plist .mpg').textContent(), ng = await p.$eval('#plist .mpt input', e => +e.max + 1);
+    await p.locator('#plist .mpt button').click(); await p.waitForTimeout(900 * ng + 600);
+    const g2 = await p.locator('#plist .mpg').textContent();
+    prova('Mappa nel tempo: cursore sui giorni e «Ripercorri la settimana»', g0 === 'oggi' && g1 !== 'oggi' && g2 === 'oggi' && ng >= 2, `${ng} giorni · ${g1} → ${g2}`);
     await p.locator('#plist .mp').screenshot({ path: path.join(OUT, '14-mappa.png') });
     await p.locator('#plist .mp .nd').first().click(); await p.waitForTimeout(400);
     const pqv = await p.inputValue('#pq'), rr = await p.locator('#plist .cr').count();
@@ -240,11 +247,20 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await p.context().setOffline(true); await p.waitForTimeout(300); await p.click('#pbtn'); await p.waitForTimeout(500);
     const rete = await p.locator('#rete').textContent();
     const cache = await p.evaluate(() => localStorage.getItem('nx-cache') || '');
-    await p.context().setOffline(false); await p.waitForTimeout(300);
+    // Ordini senza rete: restano in coda sul telefono e partono al ritorno della rete
+    const nOrd = () => p.evaluate(() => [...window.__db.keys()].filter(k => k.startsWith('ordini/')).length);
+    const q0 = await nOrd();
+    await di('ordina a Lucien cerca i dati Istat sul lavoro dei giovani'); await p.waitForTimeout(300);
+    const inCoda = await p.evaluate(() => JSON.parse(localStorage.getItem('nx-coda') || '[]').length), q1 = await nOrd(), rete2 = await p.locator('#rete').textContent();
+    await p.context().setOffline(false); await p.waitForTimeout(1500);
+    await p.evaluate(() => document.body.classList.remove('open', 'incall')); await p.waitForTimeout(400);
+    const q2 = await nOrd(), dopo = await p.evaluate(() => JSON.parse(localStorage.getItem('nx-coda') || '[]').length);
+    prova('Ordini senza rete: in coda sul telefono, partono da soli al ritorno della rete', inCoda === 1 && q1 === q0 && /1 in attesa/.test(rete2) && q2 === q0 + 1 && dopo === 0, `${q0}→${q1}→${q2}, coda ${inCoda}→${dopo}`);
     prova('Senza rete: avviso e copia locale, senza dati di salute', /Senza rete/.test(rete) && cache.length > 1000 && !/"(passi|hrv|sonno)"/.test(cache), `${Math.round(cache.length / 1024)} KB`);
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);
     // Risparmio energetico manuale
+    await p.evaluate(() => document.body.classList.remove('open', 'incall')); await p.waitForTimeout(400);
     await p.click('#more'); await p.click('#eco');
     const eco = await p.waitForFunction(() => /risparmio/.test(document.getElementById('perf').textContent), null, { timeout: 15000 }).then(() => true, () => false);
     prova('risparmio energetico: si accende dal menu', eco && await p.getAttribute('#eco', 'aria-pressed') === 'true');
