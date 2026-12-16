@@ -190,3 +190,10 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 ## v16.5 — 16/12/2026 — più fluida su iPhone
 - Misura: il JavaScript pesa 2–3 ms a fotogramma; il limite è la GPU. Sotto la soglia c'erano scatti da shader compilati al volo (60 ms) e da 7 schede ridisegnate nello stesso fotogramma.
 - Ora: 60 fps (30 a riposo dopo 30 s senza tocchi in sala, per la batteria); risoluzione che scende da 2× a 1,25× se i fotogrammi calano e risale quando torna fluida, prima di spegnere il bagliore; shader compilati tutti prima del primo fotogramma; controllo errori degli shader solo con `?debug`; schede degli agenti ridisegnate una alla volta.
+
+## v17 — 16/12/2026 — ordini agli agenti e artefatti
+- Nuovo pannello **Ordini** (tasto in alto): Nuovo, Attivi, Da approvare, Archivio, Artefatti. Un ordine ha compito, agente, testo e stato; dalle schede si approva, si chiede di rifare con una nota, si scarta, si annulla.
+- La Redazione (attività programmata, 3 volte al giorno) esegue gli ordini con gli agenti e le skill del repo e riporta esito e link; «Esegui ora» la avvia subito tramite il connettore Claude Code (permesso ristretto a `fire_trigger`). Regolamento in `ORDINI.md`.
+- A voce: «ordina a Lucien…», «ordina subito a…», «ordini».
+- Artefatti: elenco dei propri artifact di Claude con il link, aggiornato dalla Redazione.
+- Sicurezza: politica minima nella pagina, limiti agli ordini, un avvio al minuto. Documenti per uno store: `STORE.md`, `NOTICE.md`, `PRIVACY.md`. Test: 29/29.

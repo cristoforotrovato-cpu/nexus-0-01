@@ -35,7 +35,9 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
     window.__detto = [];
     const TTS = { speak: async t => { window.__detto.push(String(t)); }, onState() {}, stop() {} };
-    window.claude = { use: async n => n === 'tts' ? TTS : n === 'db' ? {
+    window.__fired = [];
+    const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }] }] }), callTool: async (sv, t, i) => { window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
+    window.claude = { use: async n => n === 'tts' ? TTS : n === 'mcp' ? MCP : n === 'db' ? {
       doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
       collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
   }, DOC);
@@ -84,6 +86,17 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('una decisione si può annullare', await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa') && (await p.textContent('#dbtn b')) === '2');
     await p.click('#ddone'); await p.waitForTimeout(800);
 
+    // Ordini: dal pannello e a voce, con «Esegui ora» che avvia la Redazione.
+    await p.click('#obtn'); await p.waitForTimeout(600);
+    await p.click('#oseg button:first-child'); await p.waitForTimeout(300);
+    await p.fill('#olist textarea', 'Ordine di prova dal pannello');
+    await p.check('#olist input[type=checkbox]'); await p.click('#olist .of .si'); await p.waitForTimeout(800);
+    await p.waitForTimeout(300);
+    const o1 = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('ordini/')).map(([, v]) => v));
+    prova('il pannello crea un ordine in coda', o1.length === 1 && o1[0].stato === 'coda' && o1[0].agente === 'lucien' && o1[0].tipo === 'ricerca');
+    prova('«Esegui ora» avvia la Redazione con l’ordine', await p.evaluate(() => window.__fired.length === 1 && window.__fired[0].t === 'fire_trigger' && /^ORDINE NEXUS \{/.test(window.__fired[0].i.text)));
+    await p.screenshot({ path: path.join(OUT, '2d-ordini.png') });
+    await p.click('#odone'); await p.waitForTimeout(600);
     // Modalità voce: i comandi li capisce l'app, senza AI. Il testo è quello che detterebbe il Direttore.
     const di = async frase => { await p.fill('#t', frase); await p.press('#t', 'Enter'); await p.waitForTimeout(500); return p.evaluate(() => window.__detto.at(-1) || ''); };
     prova('«aiuto» elenca i comandi', /briefing/.test(await di('aiuto')));
@@ -91,6 +104,8 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('«cosa c\'è da decidere» legge la prima voce', /2 voci in attesa\. Prima: Decisione da Filo: Prima decisione di prova/.test(await di("Cosa c'è da decidere?")));
     prova('«sì» a voce registra la decisione', /Registrato sì/.test(await di('Sì.')) && await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'si'));
     prova('«annulla» a voce la rimette in attesa', /Annullato/.test(await di('annulla')) && await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa'));
+    prova('«ordina a Pascal…» a voce crea l’ordine', /Ordine per Pascal registrato/.test(await di('Ordina a Pascal ricalcola le quote del paper 001')) && await p.evaluate(() => [...window.__db].some(([k, v]) => k.startsWith('ordini/') && v.agente === 'pascal' && v.tipo === 'numeri' && v.via === 'voce')));
+    await p.click('#odone').catch(() => {}); await p.waitForTimeout(300);
     prova('«passami Cassius» cambia agente', /Cassius/.test(await di('Passami Cassius')) && /Cassius/.test(await p.getAttribute('#t', 'placeholder') || ''));
     await p.evaluate(() => { document.body.classList.remove('open'); }); await p.click('#cend').catch(() => {}); await p.waitForTimeout(1500);
 
