@@ -140,7 +140,11 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     // Gesti (A2): scorro a sinistra sulla Plancia e passo a «Fili»
     const asc = await p.locator('#ascb').count();
     const bx = await p.locator('#plist').boundingBox();
-    await p.mouse.move(bx.x + bx.width * .85, bx.y + 150); await p.mouse.down(); await p.mouse.move(bx.x + bx.width * .15, bx.y + 155, { steps: 2 }); await p.mouse.up(); await p.waitForTimeout(400);
+    // Gli eventi del dito sono generati nella pagina: un vero scorrimento dura ~0,2 s, la CI simulerebbe un dito lento.
+    await p.evaluate(b => { const t = document.elementFromPoint(b.x + b.width * .85, b.y + 150), o = { bubbles: true, pointerType: 'touch', isPrimary: true, pointerId: 7 };
+      t.dispatchEvent(new PointerEvent('pointerdown', { ...o, clientX: b.x + b.width * .85, clientY: b.y + 150 }));
+      t.dispatchEvent(new PointerEvent('pointerup', { ...o, clientX: b.x + b.width * .15, clientY: b.y + 155 })); }, bx);
+    await p.waitForTimeout(400);
     const selT = await p.locator('#pseg [aria-selected=true]').textContent();
     prova('Gesti: scorrere a sinistra passa alla scheda dopo; «Ascolta il briefing» in Oggi', selT === 'Fili' && asc === 1, `${selT} · asc ${asc}`);
     await p.click('#pseg button:nth-child(2)'); await p.waitForTimeout(400);
