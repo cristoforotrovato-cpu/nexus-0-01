@@ -151,3 +151,10 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - three.js 0.169.0 (con gli effetti di post-produzione) e satellite.js 5.0.0 ora stanno in `prova/lib/`, prese dai pacchetti ufficiali npm, con licenze e impronte SHA-256 (`lib/README.md`).
 - L'app non scarica più codice da CDN esterni: meno superficie d'attacco, nessuna dipendenza da jsdelivr. Prova con ogni richiesta esterna bloccata: zero richieste, zero errori.
 - Resta il riquadro rosso che mostra a schermo eventuali errori.
+
+## v15.3 — 16/12/2026 — prove automatiche su GitHub
+- A ogni push e pull request GitHub prova da solo l'app su un iPhone simulato, con la rete esterna bloccata: 10 verifiche (scena, Radar, filtri, link https, chiamate, Volto, nessun errore, nessuna richiesta esterna). Le schermate restano 14 giorni tra i risultati.
+- Prove della ronda senza rete: catalogo valido (campi, agenti, licenze, https), ogni tipo di fonte letto bene, luoghi dei terremoti, e un controllo privacy che fallisce se nel Radar finiscono nomi di autori o campi non ammessi.
+- Controllo segreti: blocca chiavi, token, password ed email personali nei file del repository.
+- Ogni lunedì, prima della ronda, un giro di salute su tutte le 42 fonti con tabella dell'esito.
+- Azioni di GitHub fissate per impronta (non per etichetta) e permessi in sola lettura: difesa dagli attacchi alla catena di fornitura.

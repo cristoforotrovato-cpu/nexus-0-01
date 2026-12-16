@@ -32,7 +32,9 @@ def fonti():
     sost = {"{DA}": (oggi - timedelta(days=FRESCO)).isoformat(), "{DA7}": (oggi - timedelta(days=7)).isoformat(),
             "{OGGI}": oggi.isoformat(), "{ANNO}": str(oggi.year)}
     out = []
-    for f in json.load(open(CATALOGO)):
+    with open(CATALOGO) as fc:
+        catalogo = json.load(fc)
+    for f in catalogo:
         for k, v in sost.items():
             f["url"] = f["url"].replace(k, v)
         f["filtro"] = FILTRI.get(f["filtro"], f["filtro"])
@@ -162,7 +164,10 @@ def leggi(tipo, url):
 
 
 def main():
-    visti = set(open(VISTI).read().split()) if os.path.exists(VISTI) else set()
+    visti = set()
+    if os.path.exists(VISTI):
+        with open(VISTI) as fv:
+            visti = set(fv.read().split())
     nuovi, esiti = [], {}
     limite = (datetime.now(timezone.utc) - timedelta(days=FRESCO)).date().isoformat()
     for fo in fonti():
@@ -192,7 +197,8 @@ def main():
             if n >= MAX:
                 break
         esiti[nome] = n
-    json.dump({"giro": datetime.now(timezone.utc).isoformat(timespec="minutes"), "esiti": esiti, "nuovi": nuovi}, open(OUT, "w"), ensure_ascii=False, indent=1)
+    with open(OUT, "w") as fo:
+        json.dump({"giro": datetime.now(timezone.utc).isoformat(timespec="minutes"), "esiti": esiti, "nuovi": nuovi}, fo, ensure_ascii=False, indent=1)
     if "--segna" in sys.argv:
         with open(VISTI, "a") as f:
             f.writelines(x["id"] + "\n" for x in nuovi)

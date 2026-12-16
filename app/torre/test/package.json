@@ -1,0 +1,7 @@
+{
+  "name": "watchtower-test",
+  "private": true,
+  "description": "Prova automatica della Watchtower: apre l'app come su un iPhone e controlla che tutto funzioni.",
+  "scripts": { "test": "node smoke.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
