@@ -10,12 +10,9 @@
 - **Permessi minimi**: l'app può solo avviare la Redazione (`fire_trigger`), non creare o cancellare attività; nessun accesso a posta, file o account.
 - **Difese nel codice**: testi esterni scritti solo come testo, link solo `https://`, politica minima di sicurezza nella pagina, ordini a elenco chiuso e limitati.
 
-## Il punto debole vero: il repo pubblico
-`cristoforotrovato-cpu/nexus-0-01` è pubblico: chiunque vede codice, diario, ricerche, struttura della redazione e orari delle attività. Tre strade, da decidere:
-1. **Repo privato** (gratuito su GitHub): massima riservatezza. Va cambiato il widget, che oggi legge il briefing dall'indirizzo pubblico del repo.
-2. **Due repo**: uno privato (app, redazione, ordini, diario) e uno pubblico solo con ciò che serve al portfolio (paper e caroselli approvati).
-3. Lasciarlo pubblico e accettare che la struttura sia visibile.
-Consiglio la 2: la Watchtower diventa invisibile e il portfolio resta in vetrina.
+## Repo diviso (16/12/2026)
+- **`nexus-watchtower`, privato**: tutta la storia, l'app, la Redazione, gli ordini, il diario, gli strumenti della ronda e degli ologrammi, i messaggi. Qui lavorano le attività programmate.
+- **`nexus-0-01`, vetrina pubblica**: storia nuova e pulita (nessun commit passato), solo paper, ricerche, kit, pipeline, brand, manuale, schede e programmi degli agenti, più `briefing/oggi.json` per il widget. Ci arriva solo ciò che il Direttore approva.
 
 ## Altri passi da fare da GitHub (tuoi)
 Passkey o 2FA sull'account, «Keep my email private», secret scanning e push protection, regole sul branch main, cancellazione del vecchio tag `verifica-rcd-v1.0`.

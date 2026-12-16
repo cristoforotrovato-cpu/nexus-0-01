@@ -202,3 +202,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Microfono a tre livelli: dettatura di Claude (Chrome, app desktop), riconoscimento vocale del sistema se la pagina lo ha, altrimenti (iPhone) tastiera con il suo microfono e invio automatico quando smetti di parlare. Stati visibili: rosso che pulsa quando ascolta, ciano quando aspetta la tastiera, fumetto con l'istruzione.
 - Barra in alto unica, a capsula di vetro; badge con significato (grigio per le novità del Radar, ciano per le decisioni, arancio per gli ordini da approvare); badge vuoti nascosti; sottotitolo su una riga; ogni tasto risponde al tocco; anelli di focus per la tastiera.
 - Riservatezza: noindex, no-referrer, link senza referrer; Cassaforte con backup cifrato e ripristino. `SICUREZZA.md`. Test: 31/31.
+
+## 16/12/2026 — repo diviso
+- Il repo storico è diventato **`nexus-watchtower`**, privato (rinominato dal Direttore): storia completa, PR #1, app, Redazione, ordini, diario.
+- Nuova vetrina **`nexus-0-01`** con una storia di un solo commit: paper, ricerche, kit, pipeline, brand, manuale, schede, programmi degli agenti, metodo sui dati ufficiali, `briefing/oggi.json`. Tolti i riferimenti alla Watchtower e il nome del profilo personale nell'archivio.
+- Attività programmate (ronda, briefing, Redazione, miglioramento del venerdì) spostate sul repo privato; il briefing copia anche `briefing/oggi.json` nella vetrina; il widget lo legge da lì.

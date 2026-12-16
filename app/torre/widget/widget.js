@@ -1,6 +1,6 @@
 // Watchtower · Briefing, in the Nexus house style: night-blue ground, 1 cyan accent, mono labels, a terminal prompt.
 // Data: a public JSON in the Nexus repo, written each morning by a scheduled task (3 picks, the count read, the queue count, a daily question).
-const URL_DATI = "https://raw.githubusercontent.com/cristoforotrovato-cpu/nexus-0-01/refs/heads/claude/ecstatic-thompson-uwb596/app/torre/briefing/oggi.json";
+const URL_DATI = "https://raw.githubusercontent.com/cristoforotrovato-cpu/nexus-0-01/main/briefing/oggi.json";
 const APP = "https://claude.ai/artifact/TMFtEqr5JAXMf6RD9xU9bj";
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const CYAN = "#00BFFF", INK = "#E8F4FA", GRAY = "#9FB4C2", NIGHT = "#0B1E2F", DEEP = "#000910";
