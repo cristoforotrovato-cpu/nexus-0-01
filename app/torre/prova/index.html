@@ -129,6 +129,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div id="log" aria-live="polite"></div>
 <form id="f"><textarea id="t" rows="1" placeholder="Scrivi a Filo" aria-label="Messaggio"></textarea><button id="mic" class="round" type="button" hidden aria-pressed="false" aria-label="Detta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send" class="round" type="submit" aria-label="Invia" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
 </div>
+<script>(()=>{const show=m=>{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a0b0b;color:#ffd7d7;font:12px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).append(d)}d.textContent+=m+'\n'};addEventListener('error',e=>show('Errore: '+(e.message||(e.target&&(e.target.src||e.target.href))||'risorsa')+(e.lineno?' (riga '+e.lineno+')':'')),true);addEventListener('unhandledrejection',e=>show('Errore: '+(e.reason&&e.reason.message||e.reason)));setTimeout(()=>{if(!window.__ok)show('La scena non è partita entro 15 s.')},15000)})()</script>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <script type="module">
@@ -786,7 +787,7 @@ new ResizeObserver(size).observe(cv);size();
 let panT=1,low=0,last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){
- requestAnimationFrame(loop);
+ requestAnimationFrame(loop);window.__ok=1;
  const d=(now-last)/1000;last=now;acc+=d;if(acc<1/31)return;const dt=Math.min(acc,.1);acc=0;
  const t0=performance.now();T+=dt;
  if(giro&&!drag)az+=dt*.15;
