@@ -1,4 +1,4 @@
 # Alternativa per Python >= 3.12, dove scipy 1.11.4 non si installa.
 # Verifica generale del 14/12/2026: con scipy 1.18.1 i risultati coincidono con risultati_verifica.json,
 # salvo l'ultima cifra decimale di welch_p_due_code.
-scipy>=1.13
+scipy>=1.18.1
