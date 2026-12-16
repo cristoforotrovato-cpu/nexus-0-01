@@ -33,7 +33,9 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
       ['decisioni/prova1', { tipo: 'decisione', agente: 'filo', titolo: 'Prima decisione di prova', testo: 'Testo', quando: '2026-12-16T08:00:00Z', stato: 'attesa' }],
       ['decisioni/prova2', { tipo: 'ciclo', agente: 'zephyr', titolo: 'Seconda proposta di prova', testo: 'Testo', quando: '2026-12-16T07:00:00Z', stato: 'attesa' }]]);
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
-    window.claude = { use: async n => n === 'db' ? {
+    window.__detto = [];
+    const TTS = { speak: async t => { window.__detto.push(String(t)); }, onState() {}, stop() {} };
+    window.claude = { use: async n => n === 'tts' ? TTS : n === 'db' ? {
       doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
       collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
   }, DOC);
@@ -81,6 +83,16 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await p.locator('#dlist .card.fatta button').first().click(); await p.waitForTimeout(400);
     prova('una decisione si può annullare', await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa') && (await p.textContent('#dbtn b')) === '2');
     await p.click('#ddone'); await p.waitForTimeout(800);
+
+    // Modalità voce: i comandi li capisce l'app, senza AI. Il testo è quello che detterebbe il Direttore.
+    const di = async frase => { await p.fill('#t', frase); await p.press('#t', 'Enter'); await p.waitForTimeout(500); return p.evaluate(() => window.__detto.at(-1) || ''); };
+    prova('«aiuto» elenca i comandi', /briefing/.test(await di('aiuto')));
+    prova('«briefing» legge 3 segnali', /^3 segnali dal Radar/.test(await di('Briefing')));
+    prova('«cosa c\'è da decidere» legge la prima voce', /2 voci in attesa\. Prima: Decisione da Filo: Prima decisione di prova/.test(await di("Cosa c'è da decidere?")));
+    prova('«sì» a voce registra la decisione', /Registrato sì/.test(await di('Sì.')) && await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'si'));
+    prova('«annulla» a voce la rimette in attesa', /Annullato/.test(await di('annulla')) && await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa'));
+    prova('«passami Cassius» cambia agente', /Cassius/.test(await di('Passami Cassius')) && /Cassius/.test(await p.getAttribute('#t', 'placeholder') || ''));
+    await p.evaluate(() => { document.body.classList.remove('open'); }); await p.click('#cend').catch(() => {}); await p.waitForTimeout(1500);
 
     for (const id of ['cassius', 'lucien']) {
       await p.click(`[data-a=${id}]`); await p.waitForTimeout(3000);

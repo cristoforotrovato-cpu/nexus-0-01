@@ -176,3 +176,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 ## v16.1–16.2 — 16/12/2026 — stile Nexus su widget e app
 - Widget «Terminale Nexus»: blu notte, solo ciano, etichette mono, `>` e cursore a blocco; mostra la coda (solo il numero) e la domanda del giorno di Zephyr (CANALE APERTO). Il briefing scrive i campi `attesa` e `domanda`.
 - App: Inter e JetBrains Mono copiati nel repo (OFL, nessuna CDN); intestazioni mono maiuscole con filetto ciano; il ciano è l'unico accento (bottoni, interruttori, Sì, temi). I colori dei campi restano solo come segni nel Radar. Prove: 18/18.
+
+## v16.3 — 16/12/2026 — modalità voce
+- Microfono sempre visibile. Nel browser e nell'app desktop detta e invia da solo dopo una pausa; su iPhone apre la tastiera per dettare col suo microfono.
+- Comandi capiti dall'app, senza AI e senza token: «aiuto», «briefing», «cosa c'è da decidere» poi «sì», «no», «salta», «annulla»; «passami Cassius»; «Cassius, …» per parlare a un agente; «apri il radar», «apri la coda», «chiudi»; «basta». Le risposte sono lette ad alta voce con la voce dell'agente. Un sì a voce registra la scelta e si può annullare; nulla parte da solo.
+- Prove: 24/24 (6 nuove per la voce).

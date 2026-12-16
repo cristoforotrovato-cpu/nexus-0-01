@@ -131,7 +131,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div class="it">Ruota la sala<button id="giro" class="sw" type="button" aria-pressed="false" aria-label="Ruota la sala"></button></div>
 <div class="it">Alta qualità<button id="q" class="sw" type="button" aria-pressed="true" aria-label="Alta qualità"></button></div>
 <div class="it">Prestazioni<span id="perf">—</span></div>
-<p class="note">Agenti AI: rispondono con il tuo piano Claude. Consigliano, non avviano cicli e non pubblicano. Su iPhone, per dettare usa il microfono della tastiera.</p>
+<p class="note">Agenti AI: rispondono con il tuo piano Claude. Consigliano, non avviano cicli e non pubblicano. Modalità voce: tocca il microfono e parla (su iPhone con il microfono della tastiera). Di' «aiuto» per i comandi: briefing, coda, sì/no, passami un agente.</p>
 </div>
 <section id="radar" class="glass" aria-label="Radar" aria-hidden="true"><div class="hd"><h2>Radar</h2><button id="rdone" type="button">Fine</button></div>
 <div id="rsub">Nessuna ronda ancora.</div>
@@ -143,7 +143,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div id="dock"><div id="ags" class="glass" role="group" aria-label="Agenti"></div></div>
 <div id="sheet" class="glass"><button id="grab" type="button" aria-label="Mostra la conversazione"></button>
 <div id="log" aria-live="polite"></div>
-<form id="f"><textarea id="t" rows="1" placeholder="Scrivi a Filo" aria-label="Messaggio"></textarea><button id="mic" class="round" type="button" hidden aria-pressed="false" aria-label="Detta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send" class="round" type="submit" aria-label="Invia" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+<form id="f"><textarea id="t" rows="1" placeholder="Scrivi a Filo" aria-label="Messaggio"></textarea><button id="mic" class="round" type="button" aria-pressed="false" aria-label="Parla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send" class="round" type="submit" aria-label="Invia" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
 </div>
 <script>(()=>{const show=m=>{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a0b0b;color:#ffd7d7;font:12px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).append(d)}d.textContent+=m+'\n'};addEventListener('error',e=>show('Errore: '+(e.message||(e.target&&(e.target.src||e.target.href))||'risorsa')+(e.lineno?' (riga '+e.lineno+')':'')),true);addEventListener('unhandledrejection',e=>show('Errore: '+(e.reason&&e.reason.message||e.reason)));setTimeout(()=>{if(!window.__ok)show('La scena non è partita entro 15 s.')},15000)})()</script>
 <script src="lib/satellite.min.js"></script>
@@ -205,17 +205,25 @@ let sample=null,tts=null,dict=null;
 const use=k=>window.claude?window.claude.use(k):Promise.resolve(null);
 use('sample').then(s=>sample=s);
 use('tts').then(t=>{tts=t;if(!t){$('#voce').hidden=true;return}t.onState(({state})=>{talking=state==='speaking';tag()})});
-use('dictation').then(d=>{dict=d;if(!d)return;const m=$('#mic');m.hidden=false;let on=false;
- d.onFinal(({text})=>{$('#t').value+=(($('#t').value?' ':'')+text)});
- d.onState(({state})=>{on=state==='listening';m.setAttribute('aria-pressed',on)});
- m.onclick=()=>{on?d.stop().catch(()=>{}):d.start().catch(()=>{})}});
+{const m=$('#mic');m.hidden=false;let on=false,tm=0;
+ m.onclick=()=>{if(!dict){const t=$('#t');t.placeholder='Detta con il microfono della tastiera';openSheet(true);t.focus();return}
+  if(on){dict.stop().catch(()=>{});return}if(tts)tts.stop();dict.start().catch(()=>{})};
+ use('dictation').then(d=>{dict=d;if(!d)return;
+  const invia=()=>{clearTimeout(tm);tm=setTimeout(()=>{d.stop().catch(()=>{}).finally(()=>{if($('#t').value.trim())$('#f').requestSubmit()})},1400)};
+  d.onPartial(()=>clearTimeout(tm));
+  d.onFinal(({text})=>{$('#t').value+=(($('#t').value?' ':'')+text);invia()});
+  d.onState(({state})=>{on=state==='listening';m.setAttribute('aria-pressed',on)})})}
 
+let comandoV=null;
 let n=0;
 $('#f').onsubmit=async e=>{
  e.preventDefault();const q=$('#t').value.trim();if(!q)return;
+ if(comandoV&&await comandoV(q)){$('#t').value='';return}
+ {const q2=$('#t').value.trim();if(q2&&q2!==q){$('#t').value=q2}}
+ const qq=$('#t').value.trim()||q;
  if(!sample){alertLine('La chat non è disponibile in questa vista.');return}
  $('#t').value='';$('#send').disabled=true;$('#t').style.height='';openSheet(true);if(pick&&mode==='sala')pick(cur);const a=AG[cur],k=cur;
- const h=hist[k]=(hist[k]||[]).concat({role:'user',content:q}).slice(-12);
+ const h=hist[k]=(hist[k]||[]).concat({role:'user',content:qq}).slice(-12);
  renderLog();
  const d=document.createElement('div');d.className='m ag';d.textContent='…';log.append(d);
  const msgs=h.slice();msgs[0]={role:'user',content:`${a.p}\n${REGOLE}\n\nIl Direttore: ${msgs[0].content}`};
@@ -804,6 +812,39 @@ function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x
  for(const x of att)L.append(card(x));const fatte=DEC.filter(x=>x.stato!=='attesa').slice(0,10);if(fatte.length){const h=document.createElement('h4');h.textContent='Decise';L.append(h);for(const x of fatte)L.append(card(x))}}
 async function loadDec(){const db=await use('db');if(!db)return;try{const q=await db.collection('decisioni').get();DEC=q.docs.map(d=>({id:d.id,...(typeof d.data==='function'?d.data():d.data)})).filter(x=>x&&x.titolo).sort((a,b)=>String(b.quando||'').localeCompare(String(a.quando||'')));renderDec()}catch(e){}}
 renderDec();
+// ---- MODALITÀ VOCE: comandi capiti dall'app, senza AI e senza token. Il resto va all'agente.
+// Su iPhone si detta con il microfono della tastiera; nel browser e nell'app desktop il microfono dell'app invia da solo dopo una pausa.
+let vctx=null,vUltima=null;
+const dire=(txt,k=cur)=>{if(voce&&tts)tts.speak(txt.slice(0,1900),{voice:AG[k].voice,rate:AG[k].rate,language:'it'}).catch(()=>{})};
+const rispondi=(q,txt)=>{const h=hist[cur]=(hist[cur]||[]).concat({role:'user',content:q},{role:'assistant',content:txt}).slice(-12);openSheet(true);renderLog();dire(txt)};
+async function decidi(x,st){const db=await use('db');if(!db)return false;const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await db.doc('decisioni/'+id).set(nuovo);Object.assign(x,nuovo);renderDec();return true}catch(e){return false}}
+const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n:'la redazione'}: ${x.titolo}. Dimmi sì, no o salta.`;
+const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
+const NOMI=Object.keys(AG);
+async function comando(q){
+ const t=norm(q).replace(/[.,;:!?«»"'’]/g,' ').replace(/\s+/g,' ').trim();
+ if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
+ if(/^(basta|stop|silenzio|zitto)$/.test(t)){if(tts)tts.stop();vctx=null;return true}
+ if(/^apri( il)? radar/.test(t)){openRadar(true);rispondi(q,'Apro il Radar.');return true}
+ if(/^apri( la)? (coda|decision)/.test(t)){openDec(true);rispondi(q,'Apro la coda da decidere.');return true}
+ if(/^(chiudi|torna)/.test(t)){openRadar(false);openDec(false);openProf(false);rispondi(q,'Fatto.');return true}
+ if(/(da decidere|in coda|la coda|decisioni)/.test(t)){const att=DEC.filter(x=>x.stato==='attesa');if(!att.length){vctx=null;rispondi(q,'Niente da decidere: la coda è vuota.');return true}
+  vctx=att[0];rispondi(q,(att.length===1?'Una voce in attesa. ':att.length+' voci in attesa. Prima: ')+leggiVoce(att[0]));return true}
+ if(vctx&&/^(si|ok|approva|avvia|confermo)\b/.test(t)){const x=vctx;if(!await decidi(x,'si')){rispondi(q,'Non riesco a salvare: serve l\'accesso al database.');return true}vUltima=x;const n=prossima();vctx=n;rispondi(q,`Registrato sì: ${x.titolo}. Nulla parte da solo: lo esegue la prossima sessione.`+(n?' Prossima. '+leggiVoce(n):' Coda finita.'));return true}
+ if(vctx&&/^(no|scarta|rifiuta)\b/.test(t)){const x=vctx;if(!await decidi(x,'no')){rispondi(q,'Non riesco a salvare: serve l\'accesso al database.');return true}vUltima=x;const n=prossima();vctx=n;rispondi(q,`Registrato no: ${x.titolo}.`+(n?' Prossima. '+leggiVoce(n):' Coda finita.'));return true}
+ if(vctx&&/^(salta|dopo|passa)\b/.test(t)){const n=prossima(vctx);vctx=n;rispondi(q,n?leggiVoce(n):'Non ce ne sono altre. Le voci saltate restano in coda.');return true}
+ if(/^annulla/.test(t)&&vUltima){const x=vUltima;vUltima=null;if(await decidi(x,'attesa')){vctx=x;rispondi(q,`Annullato: ${x.titolo} torna in attesa.`)}return true}
+ if(/(briefing|novita|cosa c e oggi|notizie|segnali)/.test(t)&&!/\b(perche|spiega|approfond)/.test(t)){const sc=((RDR&&RDR.schede)||[]).map((x,i)=>[x,i]).sort((a,b)=>(temiDi(b[0]).length>0)-(temiDi(a[0]).length>0)||a[1]-b[1]).map(a=>a[0]).slice(0,3);
+  if(!sc.length){rispondi(q,'La ronda non ha ancora portato schede.');return true}
+  rispondi(q,`${sc.length===1?'Un segnale':sc.length+' segnali'} dal Radar. `+sc.map((x,i)=>`${i+1}. ${CAMPI[campo(x)][0]}: ${x.perche}`).join(' ')+' Per i dettagli apri il Radar.');return true}
+ const m=t.match(/^(?:passami|chiama|parla con|voglio)\s+(\w+)(.*)$/)||t.match(/^(\w+)\s*(.*)$/);
+ if(m&&NOMI.includes(m[1])&&(m[0].startsWith('passami')||m[0].startsWith('chiama')||m[0].startsWith('parla')||m[0].startsWith('voglio')||/^(\w+)[,\s]/.test(norm(q).trim())||!m[2].trim())){
+  const k=m[1],resto=q.replace(new RegExp('^.*?'+k+'[,:]?\\s*','i'),'').trim();if(k!==cur){const b=$('#ags').querySelector(`[data-a="${k}"]`);if(b)b.click()}
+  if(!resto||m[0].startsWith('passami')||m[0].startsWith('chiama')||m[0].startsWith('parla')){rispondi(q,`Eccomi, sono ${AG[k].n}. Dimmi.`);return true}
+  $('#t').value=resto;return false}
+ return false}
+
+comandoV=comando;
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
