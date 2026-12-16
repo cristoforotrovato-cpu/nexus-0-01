@@ -218,3 +218,10 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Prestazioni: fino a 120 fotogrammi mentre tocchi, dove lo schermo e il sistema lo permettono (nella vista web di iPhone il sistema di solito si ferma a 60); 20 fotogrammi sotto un pannello aperto, perché lì la sala si vede sfocata; Basso consumo di iOS riconosciuto da solo (30 fps e risoluzione ridotta); interruttore «Risparmio energetico» nel menu.
 - Voce: «oggi», «paper», «studio», «salute».
 - Permesso in più all'app: leggere lo stato delle attività programmate (`list_triggers`). Test: 37/37.
+
+## v18.1 — 16/12/2026 — Fili: dagli incroci alle idee
+- Nuova vista **Fili** nella Plancia (e i due più forti in «Oggi»). Un motore locale e gratuito legge ogni scheda del radar e riconosce 19 concetti in italiano e in inglese (IA, privacy, minori, lavoro, clima, regole, sovranità tecnologica…). Trova i temi che tornano su più fonti e più campi e gli incroci tra due concetti.
+- **Ricorrenze**: ogni giorno l'app salva nel suo database privato (`torre/storia`, 30 giorni) quante volte compare ogni concetto. Così un filo risulta «nuovo», «in crescita» o «ricorrente».
+- Per ogni filo: i segnali con link alle fonti ufficiali; se un paper Nexus lo tocca già («aggiornarlo invece di ripartire») o se è uno «spazio libero»; quattro suggerimenti (paper, post, app o strumento, domanda di ricerca).
+- Ogni filo ha quattro tasti. Tre diventano ordini: «Approfondisci» (Lucien), «Proponi un paper» (Filo), «Idee con Zephyr». «Segui» lo aggiunge ai temi che segui. Voce: «fili» o «cosa sta emergendo». Test: 38/38.
+- Il motore non usa servizi esterni né chiamate a Claude: costa zero token. La parte creativa vera la fanno gli agenti, solo quando tocchi un tasto.

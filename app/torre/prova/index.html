@@ -94,7 +94,7 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 #prole{padding:2px 16px 10px;color:var(--mut);font-size:15px}
 #ptxt{font-size:15px;line-height:1.45;color:#d7e6f2;margin:14px 4px 0}
 #dsub,#osub{padding:2px 16px 12px;color:var(--mut);font-size:13px}
-#oseg,#pseg{flex:none;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}#oseg button,#pseg button{flex:none;min-height:36px;border:0;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}#oseg button[aria-selected=true],#pseg button[aria-selected=true]{background:var(--cy);color:var(--on)}
+#pseg{gap:6px!important}#pseg button{padding:0 11px!important}#oseg,#pseg{flex:none;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}#oseg button,#pseg button{flex:none;min-height:36px;border:0;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}#oseg button[aria-selected=true],#pseg button[aria-selected=true]{background:var(--cy);color:var(--on)}
 #olist,#plist{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:10px;align-content:start}
 .of{display:grid;gap:10px}.of label{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:grid;gap:6px}.of select,.of textarea,.of input[type=text]{font:16px var(--sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(0,191,255,.35);border-radius:10px;padding:10px;width:100%;box-sizing:border-box}.of textarea{min-height:96px;resize:vertical}.of .rw{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.of .chk{display:flex;gap:8px;align-items:center;text-transform:none;font:15px var(--sans);color:#fff;letter-spacing:0}.of .chk input{width:22px;height:22px;accent-color:var(--cy)}
 .st{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.12)}.st.approvare{background:#ff9f0a;color:#1a0f00}.st.lavoro{background:var(--cy);color:var(--on)}.st.bloccato{background:#ff453a;color:#fff}
@@ -112,6 +112,9 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 #temi input{flex:1;min-width:0;min-height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;font-size:15px}
 #temi form button{min-height:34px;border-radius:999px;border:0;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
 .card .tt{display:inline-block;margin-left:6px;color:var(--cy);font-weight:600}
+.filo .sg{display:grid;gap:1px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:14px;min-height:0;background:none;border-radius:0}.filo .sg b{font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.idee{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,191,255,.08)}.idea{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:14px;line-height:1.35;color:#d7e6f2}.idea b{font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}
+.card.tap{cursor:pointer}.card.tap:active{transform:scale(.98)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;min-height:76px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}.tile b{font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}.tile.cy b{color:var(--cy)}.tile.or b{color:#ff9f0a}
 .salve{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px 0}.benv{margin:0 4px 4px;font-size:22px;font-weight:600}
 .sez{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 4px 0}
@@ -840,7 +843,7 @@ function renderRadar(){const L=$('#rlist');L.textContent='';const sc=(RDR&&RDR.s
   const b=document.createElement('button');b.type='button';const on=RICH.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'In coda ✓':'Approfondisci';
   b.onclick=async()=>{if(RICH.has(x.id))return;const db=await use('db');if(!db){b.textContent='Serve l’accesso';return}try{await db.doc('richieste/'+x.id).set({titolo:x.titolo,link:x.link,fonte:x.fonte,agente:x.agente,quando:new Date().toISOString(),stato:'da fare'});RICH.add(x.id);b.setAttribute('aria-pressed',true);b.textContent='In coda ✓'}catch(e){b.textContent='Riprova'}};
   ac.append(b);c.append(cp,mt,h,pp,ac);L.append(c)}}
-async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings()}}catch(e){}}
+async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings();await loadStoria();await salvaStoria();aggiornaFili()}}catch(e){}}
 // TEMI DA SEGUIRE: privati, nel database dell'app (torre/temi). Un tema è un nome e, dopo le virgole, altre parole che lo indicano.
 let TEMI=[],temiJ='[]';
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -933,11 +936,12 @@ const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n
 const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
 async function comando(q){
  const t=norm(q).replace(/[.,;:!?«»"'’]/g,' ').replace(/\s+/g,' ').trim();
- if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «paper», «studio», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
+ if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «fili» (cosa sta emergendo), «paper», «studio», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
  if(/^(basta|stop|silenzio|zitto)$/.test(t)){if(tts)tts.stop();vctx=null;return true}
  {const o=t.match(/^(?:ordina|ordine)( subito)?(?: a| per)? (\w+)\s+(.+)$/);if(o&&NOMI.includes(o[2])){const k=o[2],testo=q.replace(new RegExp('^.*?'+k+'[,:]?\\s*','i'),'').trim();const tipo=(Object.entries(OTIPI).find(([,v])=>v[1]===k)||['libero'])[0];const x=await creaOrdine(k,tipo,testo,'voce',!!o[1]);rispondi(q,x?`Ordine per ${AG[k].n} registrato: ${OTIPI[tipo][0].toLowerCase()}. `+(x.msg||'Lo esegue la Redazione al prossimo giro.'):'Non riesco a salvare l\'ordine: serve l\'accesso al database.');return true}}
  if(/^(ordini|a che punto|stato ordini)/.test(t)){const a=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,p=ORD.filter(x=>x.stato==='approvare').length;openOrd(true,p?'approvare':'attivi');rispondi(q,`${a} ordini in corso, ${p} da approvare.`);return true}
  if(/^(oggi|plancia|apri( la)? plancia)$/.test(t)){openPla(true,'oggi');rispondi(q,'Ecco la plancia di oggi.');return true}
+ if(/^(fili|i fili|cosa (sta emergendo|emerge)|che fili ci sono)/.test(t)){openPla(true,'fili');rispondi(q,FILI.length?`${FILI.length} fili. Il più forte: ${FILI[0].nome}, ${FILI[0].fonti.length} fonti${FILI[0].trend?', '+FILI[0].trend:''}. Poi ${FILI.slice(1,3).map(o=>o.nome).join(' e ')||'nient’altro'}.`:'Nessun incrocio forte per ora.');return true}
  if(/^(apri )?(i )?paper$/.test(t)){openPla(true,'paper');rispondi(q,'Apro i paper.');return true}
  if(/^(apri )?(lo )?(studio|caroselli|calendario)$/.test(t)){openPla(true,'studio');rispondi(q,'Apro lo studio.');return true}
  if(/^(salute|stato (delle )?attivita|apri( la)? salute)$/.test(t)){openPla(true,'salute');rispondi(q,'Controllo le attività programmate.');return true}
@@ -983,7 +987,7 @@ comandoV=comando;
    for(const [k,v] of Object.entries(dati||{})){if(!COLL.includes(k.split('/')[0])||k.split('/').length!==2||!v||typeof v!=='object')continue;try{await db.doc(k).set(v);n++}catch(e){}}
    $('#vpw').value='';msg(`Ripristinati ${n} documenti.`);LOADALL()}catch(e){msg('File non valido o frase sbagliata.')}};}
 // ---- PLANCIA: Oggi · Paper · Studio · Salute ----
-let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['paper','Paper'],['studio','Studio'],['salute','Salute']];
+let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili','Fili'],['paper','Paper'],['studio','Studio'],['salute','Salute']];
 const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni giorno alle 6:43',h:[[6,43]],ore:24},
  {id:TRIG,n:'Redazione · ordini agli agenti',q:'Ogni giorno alle 7:47, 13:47 e 20:47',h:[[7,47],[13,47],[20,47]],ore:12},
  {id:'trig_01UfgjKZQci4F9tJqq4CYx2S',n:'Ronda dei canali ufficiali',q:'Il lunedì alle 7:23',h:[[7,23]],dow:1,ore:168},
@@ -1012,6 +1016,7 @@ function uscite(){const o=new Date();o.setHours(0,0,0,0);const L=[...((RED&&RED.
 function vOggi(L){const n=new Date();L.append(mk('div','salve',n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})),mk('h3','benv',n.getHours()<13?'Buongiorno, Direttore.':n.getHours()<19?'Buon pomeriggio, Direttore.':'Buonasera, Direttore.'));
  const dec=DEC.filter(x=>x.stato==='attesa').length,app=ORD.filter(x=>x.stato==='approvare').length,lav=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,rad=((RDR&&RDR.schede)||[]).length;
  const g=mk('div','tiles');g.append(tile(dec,'da decidere',()=>openDec(true),dec?'cy':''),tile(app,'da approvare',()=>openOrd(true,'approvare'),app?'or':''),tile(lav,'al lavoro',()=>openOrd(true,'attivi')),tile(rad,'dal radar',()=>openRadar(true)));L.append(g);
+ L.append(sezT('Fili di oggi'));if(!FILI.length)L.append(mk('div','vuoto','Nessun incrocio forte per ora.'));for(const o of FILI.slice(0,2)){const k=cardFilo(o,false);k.classList.add('tap');k.tabIndex=0;k.setAttribute('role','button');k.onclick=()=>{pVista='fili';renderPla()};L.append(k)}
  L.append(sezT('Prossime uscite'));const u=uscite();if(!u.length)L.append(mk('div','vuoto','Nessuna uscita in calendario.'));for(const x of u.slice(0,3)){const r=mk('div','riga');r.append(mk('b',null,quando(x.d)),mk('span',null,x.t));L.append(r)}
  L.append(sezT('Dal radar'));const sc=((RDR&&RDR.schede)||[]).slice(0,3);if(!sc.length)L.append(mk('div','vuoto','Il briefing arriva alle 6:43.'));
  for(const x of sc){const a=mk('a','riga');if(/^https:\/\//.test(x.link||'')){a.href=x.link;a.target='_blank';a.rel='noopener noreferrer'}const i=mk('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';a.append(i,mk('span',null,x.perche||x.titolo));L.append(a)}
@@ -1040,12 +1045,76 @@ function vSalute(L){const r0=mk('div','rw');r0.append(mk('span','note',salMsg||(
  for(const g of GIRI){const c=mk('article','card'),s=salute(g),d=prossimo(g);c.append(mk('h3',null,g.n));const mt=mk('div','mt');mt.append(mk('span',null,g.q));if(s)mt.append(mk('span','st'+(s[0]==='ok'?' lavoro':s[0]==='pausa'?'':' bloccato'),s[1]));c.append(mt);
   if(d)c.append(mk('p',null,'Prossimo: '+quando(d)+' alle '+ora(d)));const ac=mk('div','ac');ac.append(btn('Rilancia ora',b=>rilancia(g,b)));c.append(ac);L.append(c)}
  L.append(mk('p','note','Rilanciare un’attività consuma token del tuo piano: chiedo sempre una conferma.'))}
+// ---- FILI: incroci tra fonti. Motore locale, gratuito: concetti IT/EN, co-occorrenze tra fonti e campi, ricorrenze nei giorni ----
+const CONC=[['ia','IA',/\b(ia|llms?|intelligenza artificiale|artificial intelligence|machine learning|chatbots?|genai|generativ\w*|language models?|modelli linguistici|algoritm\w*|algorithm\w*)\b/,'un assistente che spiega in parole semplici cosa fa un sistema di IA e quali regole lo toccano'],
+ ['privacy','Privacy',/\b(privacy|dati personali|data protection|gdpr|garante|surveillance|sorveglian\w*|tracciament\w*|tracking)\b/,'un controllo privacy: incolli un’app o un servizio e vedi quali dati chiede'],
+ ['minori','Minori e scuola',/\b(bambin\w*|minori|children|child|kids|giocattol\w*|toys?|scuol\w*|schools?|student\w*|giovan\w*|youth|teen\w*)\b/,'una guida per famiglie e scuole che si aggiorna con le nuove regole'],
+ ['lavoro','Lavoro',/\b(lavor\w*|jobs?|employ\w*|occupazion\w*|workers?|salar\w*|wages?|skills?|competenz\w*)\b/,'un osservatorio sul lavoro che confronta i dati Italia e UE'],
+ ['clima','Clima',/\b(clima\w*|climate|warming|riscaldamento|emission\w*|emission|carbon\w*|co2|heat\w*|caldo|alluvion\w*|floods?|drought|siccit\w*|hotter)\b/,'un cruscotto locale: cosa cambia nella tua regione, con i dati ufficiali'],
+ ['energia','Energia',/\b(energ\w*|elettric\w*|electric\w*|rinnovabil\w*|renewabl\w*|nuclear\w*|nucleare)\b/,'un calcolatore di costi ed emissioni dell’energia per famiglie'],
+ ['salute','Salute',/\b(salute|health\w*|medic\w*|patients?|pazient\w*|clinic\w*|diseases?|malatti\w*|vaccin\w*|ospedal\w*|hospitals?|cancer|tumor\w*)\b/,'una scheda che separa le prove solide dalle promesse sui temi di salute'],
+ ['regole','Regole',/\b(act|regolament\w*|regulation\w*|legge|leggi|laws?|direttiv\w*|directives?|bans?|divieto|rules|compliance|governance|consultazion\w*|call for evidence|designates?)\b/,'un tracciatore delle regole UE: cosa entra in vigore, quando, per chi'],
+ ['sicurezza','Sicurezza digitale',/\b(cyber\w*|security|sicurezza|ransomware|frod\w*|fraud\w*|scams?|truff\w*|attacc\w*|attacks?)\b/,'un allenatore anti-truffa con esempi reali e verificati'],
+ ['mercati','Piattaforme e mercati',/\b(cloud|digital markets|antitrust|concorrenza|competition|big tech|platforms?|piattaform\w*|gatekeepers?)\b/,'una mappa di chi controlla le piattaforme che usi ogni giorno'],
+ ['sovranita','Sovranità tecnologica',/\b(sovran\w*|sovereign\w*|chips?|semicondutt\w*|semiconductor\w*|quantum|quantistic\w*|strategic autonomy)\b/,'un indice della dipendenza tecnologica europea, aggiornato'],
+ ['soldi','Soldi e pagamenti',/\b(pagament\w*|payments?|euro digitale|digital euro|banc\w*|banks?|financ\w*|finanz\w*|crypto\w*|cripto\w*|fees?|commission\w* nascost\w*|prezz\w*|prices?)\b/,'un rivelatore di costi nascosti nei pagamenti'],
+ ['informazione','Informazione',/\b(disinformazion\w*|misinformation|disinformation|fake|deepfakes?|nudif\w*|giornalis\w*|journalis\w*|media)\b/,'un verificatore di immagini e notizie con le fonti ufficiali'],
+ ['pa','Stato digitale',/\b(e-government|pubblica amministrazione|public administration|it-wallet|wallet|identita digitale|spid|servizi pubblici|public services)\b/,'una guida ai servizi pubblici digitali che si aggiorna da sola'],
+ ['copyright','Diritto d’autore',/\b(copyright|diritto d.autore|infringement|plagi\w*|licenz\w*|licens\w*)\b/,'un controllo delle licenze per chi pubblica contenuti'],
+ ['pace','Pace e sicurezza',/\b(pace|peace|guerr\w*|wars?|conflict\w*|conflitt\w*|military|militar\w*|difesa|defen[cs]e|armi|weapons?|nazioni unite|united nations)\b/,'una cronologia verificata dei fatti, fonte per fonte'],
+ ['migrazione','Migrazioni',/\b(migra\w*|refugees?|rifugiat\w*|asilo|asylum)\b/,'una mappa dei dati ufficiali sulle migrazioni, senza slogan'],
+ ['divari','Divari',/\b(disuguaglian\w*|inequalit\w*|povert\w*|poverty|divari\w*|gaps?|gender|discrimin\w*)\b/,'un misuratore di divari tra territori e gruppi, con i dati Istat ed Eurostat'],
+ ['dati','Dati e misure',/\b(dataset\w*|statistic\w*|istat|eurostat|open data|dati aperti|survey|indagin\w*|classific\w*|ranking|index|indice)\b/,'un cruscotto che rifà i conti delle notizie con i dati aperti']];
+const FCAMPO=x=>x.campo||x.canale||'altro';
+const concettiDi=x=>{const o=x.titolo+' '+(x.perche||''),t=' '+norm(o)+' ';return CONC.filter(c=>c[2].test(t)||c[0]==='ia'&&/\bAI\b/.test(o)).map(c=>c[0])};
+const CN=Object.fromEntries(CONC.map(c=>[c[0],c]));
+let STORIA={},FILI=[];
+const giornoRadar=()=>{const r=String((RDR&&RDR.giro)||''),m=r.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;if(/^\d{4}-\d{2}-\d{2}/.test(r))return r.slice(0,10);const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function calcolaFili(schede,storia,temi,paper){const M=new Map();const tag=schede.map(x=>({x,c:concettiDi(x)}));
+ const add=(k,x)=>{let e=M.get(k);if(!e)M.set(k,e={k,s:[]});e.s.push(x)};
+ for(const{x,c}of tag){for(const a of c)add(a,x);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)add([c[i],c[j]].sort().join('+'),x)}
+ const oggi=giornoRadar(),prima=Object.keys(storia).filter(g=>g<oggi).sort().reverse().slice(0,7);
+ const out=[];for(const e of M.values()){const ks=e.k.split('+'),f=new Set(e.s.map(x=>x.fonte)),cm=new Set(e.s.map(FCAMPO));
+  if(ks.length===2?e.s.length<2:f.size<3)continue;
+  const visti=prima.filter(g=>(storia[g]||{})[e.k]).length,ieri=prima[0]?((storia[prima[0]]||{})[e.k]||0):0;
+  const trend=!prima.length?'':visti===0?'nuovo':e.s.length>ieri*1.5&&ieri>0?'in crescita':visti>=4?'ricorrente':'';
+  const tm=(temi||[]).filter(t=>e.s.some(x=>temiDi(x).includes(t.nome))).map(t=>t.nome);
+  const sc=(f.size*2+cm.size*1.5+e.s.length*.5+(trend==='nuovo'?2:trend==='in crescita'?1.5:trend==='ricorrente'?1:0)+(tm.length?2:0))*(ks.length===2?1:.7);
+  const cop=(paper||[]).find(p=>ks.every(k=>CN[k][2].test(' '+norm(p.titolo)+' '))||ks.some(k=>CN[k][2].test(' '+norm(p.titolo)+' '))&&ks.length===1);
+  out.push({k:e.k,ks,nome:ks.map(k=>CN[k][1]).join(' × '),s:e.s,fonti:[...f],campi:[...cm],trend,visti,temi:tm,sc,cop:cop?cop.titolo:null})}
+ out.sort((a,b)=>b.sc-a.sc);const fin=[];for(const o of out){if(fin.some(g=>o.s.every(x=>g.s.includes(x))&&g.ks.length>=o.ks.length))continue;fin.push(o);if(fin.length>=7)break}return fin}
+function idee(o){const[a,b]=o.ks.map(k=>CN[k]),n=o.fonti.length,c=o.campi.length,lab=o.nome;
+ return[['Paper',`${lab}: che cosa dicono insieme ${n} fonti ufficiali. Mappa delle fonti primarie, numeri confrontabili Italia/UE, ipotesi da firmare prima dei dati, cosa ancora non sappiamo.`],
+  ['Post',`Carosello «il filo che lega»: ${o.s.slice(0,3).map(x=>(x.perche||x.titolo).replace(/[.\s]+$/,'')).join(' / ')}. Un numero verificato in copertina, il collegamento nella slide 2.`],
+  ['App',`${b?'Per '+b[1].toLowerCase()+': ':''}${a[3]}.`],
+  ['Domanda',b?`Che cosa lega «${a[1]}» e «${b[1]}» in ${n} fonti proprio adesso? Chi ne è toccato e che cosa manca nei dati?`:`Perché «${a[1]}» torna in ${c} ${c===1?'campo':'campi'} diversi proprio adesso? Che cosa lo spiega e chi ne è toccato?`]]}
+function ctxFilo(o){return `Filo «${o.nome}» (${o.s.length} segnali, ${o.fonti.length} fonti: ${o.fonti.slice(0,5).join('; ')}). Segnali: ${o.s.slice(0,5).map(x=>`${x.titolo} <${x.link}>`).join(' | ')}`.slice(0,520)}
+async function salvaStoria(){const sc=(RDR&&RDR.schede)||[];if(!sc.length)return;const g=giornoRadar();const c={};
+ for(const x of sc){const k=concettiDi(x);for(const a of k)c[a]=(c[a]||0)+1;for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const p=[k[i],k[j]].sort().join('+');c[p]=(c[p]||0)+1}}
+ STORIA[g]=c;const ks=Object.keys(STORIA).sort();while(ks.length>30)delete STORIA[ks.shift()];
+ const db=await use('db');if(db)try{await db.doc('torre/storia').set({giorni:STORIA,aggiornato:new Date().toISOString()})}catch(e){}}
+async function loadStoria(){const db=await use('db');if(db)try{const sn=await db.doc('torre/storia').get();if(sn.exists&&sn.data().giorni)STORIA=sn.data().giorni}catch(e){}}
+function aggiornaFili(){FILI=calcolaFili((RDR&&RDR.schede)||[],STORIA,TEMI,RED&&RED.paper);plaAgg()}
+window.__fili=()=>FILI;
+function cardFilo(o,pieno){const c=mk('article','card filo');const mt=mk('div','mt');mt.append(mk('span',null,`${o.s.length} segnali · ${o.fonti.length} fonti · ${o.campi.length} ${o.campi.length===1?'campo':'campi'}`));
+ if(o.trend)mt.append(mk('span','st'+(o.trend==='nuovo'?' lavoro':o.trend==='in crescita'?' approvare':''),o.trend));for(const t of o.temi)mt.append(mk('span','st',t));
+ c.append(mk('div','tp',o.cop?'Già toccato da un paper':'Spazio libero per Nexus'),mk('h3',null,o.nome),mt);if(!pieno)return c;
+ for(const x of o.s.slice(0,3)){const a=mk('a','sg');if(/^https:\/\//.test(x.link||'')){a.href=x.link;a.target='_blank';a.rel='noopener noreferrer'}a.append(mk('b',null,x.fonte),mk('span',null,x.perche||x.titolo));c.append(a)}
+ if(o.cop)c.append(mk('p','er','Paper vicino: «'+o.cop+'». Si può aggiornare invece di ripartire.'));
+ const il=mk('div','idee');for(const[t,s]of idee(o)){const r=mk('div','idea');r.append(mk('b',null,t),mk('span',null,s));il.append(r)}c.append(il);
+ const cx=ctxFilo(o),ac=mk('div','ac');ac.append(btn('Approfondisci',()=>pOrd(c,'lucien','ricerca',`Approfondisci alle fonti primarie. ${cx}`),'si'),
+  btn('Proponi un paper',()=>pOrd(c,'filo','paper',`Proponi la scaletta di un paper. ${cx}`)),
+  btn('Idee con Zephyr',()=>pOrd(c,'zephyr','idee',`Tre idee fuori dagli schemi ma applicabili (un post, un paper, uno strumento o un'app) da questo incrocio. ${cx}`)));
+ if(!o.temi.length)ac.append(btn('Segui',b=>{if(TEMI.some(t=>t.nome===o.nome))return;salvaTemi([...TEMI,{nome:o.nome,parole:[...new Set(o.ks.map(k=>CN[k][1]))]}]);b.textContent='Seguito ✓';b.disabled=true}));
+ c.append(ac);return c}
+function vFili(L){L.append(mk('p','note','Temi che tornano su più fonti e più campi del radar, con quanto ricorrono nei giorni. Ogni filo suggerisce un paper, un post, uno strumento e una domanda: decidi tu cosa diventa un ordine.'));
+ if(!FILI.length){L.append(mk('div','vuoto',(RDR&&RDR.schede||[]).length?'Nessun incrocio abbastanza forte oggi.':'I fili arrivano con il briefing delle 6:43.'));return}for(const o of FILI)L.append(cardFilo(o,true))}
 function plaBadge(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):''}
 function plaAgg(){plaBadge();if(D.classList.contains('pla')&&pVista==='oggi')renderPla()}
 function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):'';
  if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='salute'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
- const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,paper:vPaper,studio:vStudio,salute:vSalute})[pVista](L)}
-plaR=plaAgg;fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;renderPla()}).catch(()=>{});
+ const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,salute:vSalute})[pVista](L)}
+plaR=plaAgg;fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;aggiornaFili();renderPla()}).catch(()=>{});
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});

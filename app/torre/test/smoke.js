@@ -29,7 +29,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
   p.on('console', m => { if (m.type() === 'error') errori.push(m.text()); });
   // Database finto in memoria: il Radar di esempio, 2 decisioni in attesa, nessun tema. Ricorda le scritture.
   await p.addInitScript(d => {
-    const M = window.__db = new Map([['torre/radar', d],
+    const M = window.__db = new Map([['torre/radar', d], ['torre/storia', { giorni: { '2026-12-10': { ia: 3, regole: 2, 'ia+regole': 2 }, '2026-12-11': { ia: 4, regole: 1, 'ia+regole': 1 } } }],
       ['decisioni/prova1', { tipo: 'decisione', agente: 'filo', titolo: 'Prima decisione di prova', testo: 'Testo', quando: '2026-12-16T08:00:00Z', stato: 'attesa' }],
       ['decisioni/prova2', { tipo: 'ciclo', agente: 'zephyr', titolo: 'Seconda proposta di prova', testo: 'Testo', quando: '2026-12-16T07:00:00Z', stato: 'attesa' }]]);
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
@@ -132,13 +132,22 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('la plancia «Oggi» mostra cosa ti aspetta', await p.evaluate(() => document.body.classList.contains('pla')) && dd === '2', `da decidere ${dd}`);
     await p.screenshot({ path: path.join(OUT, '5-plancia-oggi.png') });
     await p.click('#pseg button:nth-child(2)'); await p.waitForTimeout(400);
+    const fili = await p.evaluate(() => window.__fili().map(o => `${o.nome} [${o.fonti.length}f ${o.s.length}s ${o.trend}]`));
+    console.log('     fili: ' + fili.join(' · '));
+    const nf = await p.locator('#plist .filo').count();
+    await p.locator('#plist .filo').first().locator('button', { hasText: 'Approfondisci' }).click(); await p.waitForTimeout(500);
+    const fo = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.agente === 'lucien' && v.via === 'plancia'));
+    const st = await p.evaluate(() => Object.keys((window.__db.get('torre/storia') || {}).giorni || {}).length);
+    prova('Fili: incroci tra fonti, idee e ordine a Lucien con i link', nf >= 3 && fo && /https:\/\//.test(fo.testo) && st === 3, `${nf} fili, storia ${st} giorni`);
+    await p.screenshot({ path: path.join(OUT, '9-plancia-fili.png') });
+    await p.click('#pseg button:nth-child(3)'); await p.waitForTimeout(400);
     const np = await p.locator('#plist article').count();
     const o0 = await p.evaluate(() => [...window.__db.keys()].filter(k => k.startsWith('ordini/')).length);
     await p.locator('#plist article').first().locator('button', { hasText: 'Fai verificare' }).click(); await p.waitForTimeout(500);
-    const ov = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('ordini/')).map(([, v]) => v).find(v => v.via === 'plancia'));
+    const ov = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('ordini/')).map(([, v]) => v).find(v => v.via === 'plancia' && v.agente === 'cassius'));
     prova('Paper: le schede e «Fai verificare» manda l’ordine a Cassius', np >= 3 && ov && ov.agente === 'cassius' && /paper\//.test(ov.testo), `${np} schede`);
     await p.screenshot({ path: path.join(OUT, '6-plancia-paper.png') });
-    await p.click('#pseg button:nth-child(3)'); await p.waitForTimeout(1200);
+    await p.click('#pseg button:nth-child(4)'); await p.waitForTimeout(1200);
     const imgs = await p.evaluate(() => [...document.querySelectorAll('#plist .sv img')].length);
     await p.evaluate(() => { const v = document.querySelector('#plist .sv'); v.scrollLeft = v.clientWidth * 2; }); await p.waitForTimeout(500);
     const sn = await p.locator('#plist .sn').first().textContent();
@@ -147,7 +156,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const nv = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.agente === 'vesper' && v.via === 'plancia'));
     prova('Studio: le slide scorrono e la nota va a Vesper', imgs >= 7 && /^3\//.test(sn) && nv && /slide 3/.test(nv.testo), sn);
     await p.screenshot({ path: path.join(OUT, '7-plancia-studio.png') });
-    await p.click('#pseg button:nth-child(4)'); await p.waitForTimeout(800);
+    await p.click('#pseg button:nth-child(5)'); await p.waitForTimeout(800);
     const sal = await p.locator('#plist').textContent();
     const rb = p.locator('#plist article').first().locator('.ac button').first();
     await rb.click(); const n1 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length); await rb.click(); await p.waitForTimeout(300);
