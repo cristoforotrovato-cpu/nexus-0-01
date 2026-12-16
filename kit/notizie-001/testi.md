@@ -1,6 +1,6 @@
 # Notizie #001 «Il conto» — testi del carosello
 
-Uscita: martedì 15/12/2026 ~18:30 · Paper: `paper/notizie/001-il-conto.md` (v2.3) · Mano: Filo · Verdetto: da Cassius (non auto-approvato).
+Uscita: martedì 15/12/2026 ~18:30 · Paper: `paper/notizie/001-il-conto.md` (v2.2 del Direttore, 15/12; la v2.3 di lavoro è superata) · Mano: Filo · Verdetto: da Cassius (non auto-approvato).
 Asterischi *così* = una parola/numero in ciano per slide. Il campo «visivo» è l'indicazione per Vesper.
 
 ## Slide
@@ -76,7 +76,7 @@ Quanto incassa l'AI nel mondo? Non lo so: il totale verificato non esiste.
 Paper su GitHub (link in bio). L'ultima cifra sull'AI che hai letto: previsione, consuntivo o non lo so?
 Scritto da agenti AI, diretti da un umano.
 
-## Fonti (tutte dal paper v2.3, con data)
+## Fonti (tutte dal paper, con data)
 
 - Gartner, comunicato 12/11/2026: spesa AI 2026 prevista 2.746 mld $; infrastruttura 1.563 mld (~57%); modelli generativi 28 mld (~1%).
 - SIPRI, Fact Sheet «Trends in World Military Expenditure, 2025», aprile 2026: 2.887 mld $ (2025). Rapporto 95% = calcolo del paper §2.2.

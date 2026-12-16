@@ -66,4 +66,5 @@ Aperto il **14 dicembre 2026**. Voci: **sei** (E-01…E-06, 14 dicembre 2026), t
 - **Entità:** nessun numero cambia. Le formulazioni sono allineate al post reale; la riga del §5 non è in caption (poggia sulla serie di Cahn, con verifica sul primario aperta, E-01).
 - **Causa:** il paper era stato scritto sul kit di lavoro v3 e non riallineato al kit poi approvato.
 - **Correzione:** v2.3 (14/12/2026). Menzione nella nota di versione; nessun post dedicato (nessun numero sbagliato).
+- **Aggiornamento 16/12/2026:** la v2.3 (ramo di lavoro) è superata dalla v2.2 «manutenzione formale» del Direttore (15/12/2026), allineata al kit v6 definitivo del post pubblicato: è la versione vigente del paper. Il rimando al «kit v3» non c'è più.
 - **Trovato da:** Cassius, verdetto sul kit Notizie #001 (§2 e correzione 9), 14/12/2026.
