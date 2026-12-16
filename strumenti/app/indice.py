@@ -113,7 +113,7 @@ def main():
     c = caroselli()
     cal = sorted(({'data': x['uscita'], 'titolo': x['post'], 'paper': x['id']} for x in p if x['uscita'] and x['post']), key=lambda x: x['data'])
     conc = json.loads((R / 'strumenti/fili/concetti.json').read_text())
-    j = {'generato': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'programmi': progs, 'paper': p, 'caroselli': c, 'calendario': cal, 'concetti': conc}
+    j = {'programmi': progs, 'paper': p, 'caroselli': c, 'calendario': cal, 'concetti': conc}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'redazione.json').write_text(json.dumps(j, ensure_ascii=False, separators=(',', ':')))
     print(f"paper {len(p)} · caroselli {len(c)} · uscite {len(cal)}")

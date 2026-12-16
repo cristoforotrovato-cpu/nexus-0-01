@@ -121,6 +121,8 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 .tile.met{cursor:default;gap:4px}.tile.met b{font-size:22px}.tile.met small{font-size:11px;color:var(--mut)}.spk{width:100%;height:32px;display:block;margin-top:4px}
 .ac.pad{display:flex;gap:8px;flex-wrap:wrap}.ac.pad button{min-height:40px;border-radius:12px;padding:0 14px;border:0;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}.ac.pad button.si{background:var(--cy);color:var(--on)}
 details.guida{border-radius:14px;background:rgba(255,255,255,.05);padding:0 14px}details.guida summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}details.guida p{font-size:13px;color:#c9dbe8;margin:0 0 8px;line-height:1.4}
+.xsel{display:grid;gap:8px}.xsel label{display:flex;align-items:center;gap:8px}.xsel i{width:12px;height:12px;border-radius:50%;flex:none}.xa i{background:#00bfff}.xb i{background:#ff9f0a}.xs{flex:1;min-width:0;font:15px var(--sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(0,191,255,.35);border-radius:10px;padding:9px}
+.x2{width:100%;height:170px;display:block}.xdt{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}.xrow{display:flex;gap:12px;align-items:center;margin-top:8px}.xd{width:120px;height:120px;flex:none;border-radius:12px;background:rgba(0,0,0,.25)}.xtx{flex:1;min-width:0}.xr{font:600 24px var(--sans);color:var(--cy)}.xtx p{margin:4px 0 0}.xb2{width:100%;border:0;cursor:pointer;text-align:left}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;min-height:76px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}.tile b{font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}.tile.cy b{color:var(--cy)}.tile.or b{color:#ff9f0a}
 .salve{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px 0}.benv{margin:0 4px 4px;font-size:22px;font-weight:600}
 .sez{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 4px 0}
@@ -943,7 +945,7 @@ const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n
 const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
 async function comando(q){
  const t=norm(q).replace(/[.,;:!?«»"'’]/g,' ').replace(/\s+/g,' ').trim();
- if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «fili» (cosa sta emergendo), «paper», «studio», «attività», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
+ if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «fili» (cosa sta emergendo), «paper», «studio», «incroci», «attività», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
  if(/^(basta|stop|silenzio|zitto)$/.test(t)){if(tts)tts.stop();vctx=null;return true}
  {const o=t.match(/^(?:ordina|ordine)( subito)?(?: a| per)? (\w+)\s+(.+)$/);if(o&&NOMI.includes(o[2])){const k=o[2],testo=q.replace(new RegExp('^.*?'+k+'[,:]?\\s*','i'),'').trim();const tipo=(Object.entries(OTIPI).find(([,v])=>v[1]===k)||['libero'])[0];const x=await creaOrdine(k,tipo,testo,'voce',!!o[1]);rispondi(q,x?`Ordine per ${AG[k].n} registrato: ${OTIPI[tipo][0].toLowerCase()}. `+(x.msg||'Lo esegue la Redazione al prossimo giro.'):'Non riesco a salvare l\'ordine: serve l\'accesso al database.');return true}}
  if(/^(ordini|a che punto|stato ordini)/.test(t)){const a=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,p=ORD.filter(x=>x.stato==='approvare').length;openOrd(true,p?'approvare':'attivi');rispondi(q,`${a} ordini in corso, ${p} da approvare.`);return true}
@@ -951,6 +953,7 @@ async function comando(q){
  if(/^(fili|i fili|cosa (sta emergendo|emerge)|che fili ci sono)/.test(t)){openPla(true,'fili');rispondi(q,FILI.length?`${FILI.length} fili. Il più forte: ${FILI[0].nome}, ${FILI[0].fonti.length} fonti${FILI[0].trend?', '+FILI[0].trend:''}. Poi ${FILI.slice(1,3).map(o=>o.nome).join(' e ')||'nient’altro'}.`:'Nessun incrocio forte per ora.');return true}
  if(/^(apri )?(i )?paper$/.test(t)){openPla(true,'paper');rispondi(q,'Apro i paper.');return true}
  if(/^(apri )?(lo )?(studio|caroselli|calendario)$/.test(t)){openPla(true,'studio');rispondi(q,'Apro lo studio.');return true}
+ if(/^(incroci|incrocia|confronta)/.test(t)){openPla(true,'incroci');rispondi(q,'Apro gli incroci: scegli due serie.');return true}
  if(/^(attivita|stato (delle )?attivita|apri( le)? attivita)$/.test(t)){openPla(true,'attivita');rispondi(q,'Controllo le attività programmate.');return true}
  if(/^(salute|i miei dati|come sto|apri( la)? salute)$/.test(t)){openPla(true,'corpo');rispondi(q,'Ecco i tuoi dati di salute. Restano solo qui, e non sono un parere medico.');return true}
  if(/^apri( il)? radar/.test(t)){openRadar(true);rispondi(q,'Apro il Radar.');return true}
@@ -995,7 +998,7 @@ comandoV=comando;
    for(const [k,v] of Object.entries(dati||{})){if(!COLL.includes(k.split('/')[0])||k.split('/').length!==2||!v||typeof v!=='object')continue;try{await db.doc(k).set(v);n++}catch(e){}}
    $('#vpw').value='';msg(`Ripristinati ${n} documenti.`);LOADALL()}catch(e){msg('File non valido o frase sbagliata.')}};}
 // ---- PLANCIA: Oggi · Paper · Studio · Salute ----
-let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili','Fili'],['paper','Paper'],['studio','Studio'],['attivita','Attività'],['corpo','Salute']];
+let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili','Fili'],['paper','Paper'],['studio','Studio'],['incroci','Incroci'],['attivita','Attività'],['corpo','Salute']];
 const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni giorno alle 6:43',h:[[6,43]],ore:24},
  {id:TRIG,n:'Redazione · ordini agli agenti',q:'Ogni giorno alle 7:47, 13:47 e 20:47',h:[[7,47],[13,47],[20,47]],ore:12},
  {id:'trig_01UfgjKZQci4F9tJqq4CYx2S',n:'Ronda dei canali ufficiali',q:'Il lunedì alle 7:23',h:[[7,23]],dow:1,ore:168},
@@ -1082,6 +1085,7 @@ function idee(o){const[a,b]=o.ks.map(k=>CN[k]),n=o.fonti.length,c=o.campi.length
 function ctxFilo(o){return `Filo «${o.nome}» (${o.s.length} segnali, ${o.fonti.length} fonti: ${o.fonti.slice(0,5).join('; ')}). Segnali: ${o.s.slice(0,5).map(x=>`${x.titolo} <${x.link}>`).join(' | ')}`.slice(0,520)}
 async function salvaStoria(){const sc=(RDR&&RDR.schede)||[];if(!sc.length||!CONC.length)return;const g=giornoRadar();const c={};
  for(const x of sc){const k=concettiDi(x);for(const a of k)c[a]=(c[a]||0)+1;for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const p=[k[i],k[j]].sort().join('+');c[p]=(c[p]||0)+1}}
+ if(JSON.stringify(STORIA[g]||{})===JSON.stringify(c))return; // niente scritture inutili: il radar si ricarica ogni minuto
  STORIA[g]=c;const ks=Object.keys(STORIA).sort();while(ks.length>30)delete STORIA[ks.shift()];
  const db=await use('db');if(db)try{await db.doc('torre/storia').set({giorni:STORIA,aggiornato:new Date().toISOString()})}catch(e){}}
 async function loadStoria(){const db=await use('db');if(db)try{const sn=await db.doc('torre/storia').get();if(sn.exists&&sn.data().giorni)STORIA=sn.data().giorni}catch(e){}}
@@ -1119,7 +1123,7 @@ const MIS=[['passi','Passi','',0,100000,0],['riposo','Battito a riposo','bpm',25
 const ALIAS={data:'data',date:'data',giorno:'data',passi:'passi',steps:'passi',step_count:'passi',riposo:'riposo',resting_hr:'riposo',resting_heart_rate:'riposo',frequenza_riposo:'riposo',hrv:'hrv',heart_rate_variability:'hrv',sonno:'sonno',sleep:'sonno',sleep_hours:'sonno',ore_sonno:'sonno',kcal:'kcal',active_energy:'kcal',energia_attiva:'kcal',calorie:'kcal',esercizio:'esercizio',exercise:'esercizio',exercise_minutes:'esercizio',minuti_esercizio:'esercizio'};
 let CORPO=null,cRange=30;
 const isoG=v=>{const s=String(v||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return null};
-const numIt=v=>{if(typeof v==='number')return v;const s=String(v??'').trim().replace(/\s/g,'');if(!s)return NaN;return Number(/,\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''))};
+const numIt=v=>{if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return NaN;if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(/,\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''))};
 function righeSalute(testo){const t=String(testo||'').trim();if(!t)return[];let o=[];
  try{const j=JSON.parse(t);o=Array.isArray(j)?j:(j&&Array.isArray(j.giorni)?j.giorni:[j])}catch(e){
   const ll=t.split(/\r?\n/).filter(Boolean);if(ll.every(l=>/^\s*\{/.test(l))){for(const l of ll)try{o.push(JSON.parse(l))}catch(_){}}
@@ -1148,14 +1152,51 @@ function vCorpo(L){if(!CORPO){L.append(mk('div','vuoto','Leggo i tuoi dati…'))
   const ul=Object.keys(CORPO).sort().pop();L.append(mk('p','note',`Ultimo giorno importato: ${quando(ul)} · ${ok} giorni in archivio.`))}
  const ac=mk('div','ac pad'),inp=mk('input');inp.type='file';inp.accept='.json,.jsonl,.csv,.txt,application/json,text/csv,text/plain';inp.multiple=true;inp.hidden=true;const ms=mk('div','note');
  inp.onchange=()=>{if(inp.files.length)importaCorpo([...inp.files],t=>ms.textContent=t);inp.value=''};ac.append(btn('Importa dati',()=>inp.click(),'si'),inp);
- ac.append(btn('Cancella tutto',async b=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Conferma: cancella i dati salute';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Cancella tutto'}},4000);return}const db=await use('db');if(!db)return;for(const d of Object.keys(CORPO)){try{await db.doc('salute/'+d).delete()}catch(e){}}CORPO={};renderPla()},'no'));L.append(ac,ms);
+ ac.append(btn('Cancella tutto',async b=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Conferma: cancella i dati salute';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Cancella tutto'}},4000);return}const db=await use('db');if(!db)return;for(const d of Object.keys(CORPO)){try{await db.doc('salute/'+d).delete()}catch(e){}}CORPO={};renderPla()},'no'));ac.append(btn('Esporta CSV',async()=>{const dl=await use('downloads');if(!dl){ms.textContent='Salvataggio dei file non disponibile qui.';return}const ks=Object.keys(CORPO).sort(),rig=['data,'+MIS.map(m=>m[0]).join(',')].concat(ks.map(d=>d+','+MIS.map(m=>CORPO[d][m[0]]??'').join(',')));try{await dl.save({filename:'salute-'+isoD(new Date())+'.csv',data:rig.join('\n')+'\n'});ms.textContent='Esportato: mettilo in grezzi/ del repo nexus-salute.'}catch(e){ms.textContent='Esportazione annullata.'}}));
+ L.append(ac,ms);
  const h=mk('details','guida');h.append(mk('summary',null,'Collegare l’Apple Watch (Comandi rapidi, gratis)'));
  for(const p of['1. Apri Comandi rapidi → Nuovo comando, chiamalo «Nexus Salute».','2. Aggiungi «Trova campioni salute»: Tipo Passi, Data di inizio oggi, Raggruppa per Giorno. Poi «Calcola statistiche»: Somma. Ripeti per Energia attiva (Somma), Minuti di esercizio (Somma), Frequenza cardiaca a riposo (Media), Variabilità della frequenza cardiaca (Media), Analisi del sonno della notte (Somma della durata, in ore).','3. Aggiungi «Dizionario» con le chiavi data (Data attuale, formato AAAA-MM-GG), passi, kcal, esercizio, riposo, hrv, sonno, ognuna col suo risultato.','4. Aggiungi «Aggiungi al file di testo»: il Dizionario, nel file iCloud Drive/Nexus/salute.jsonl, a capo dopo ogni voce.','5. In Automazione: Ora del giorno 23:30, ogni giorno, Esegui subito → «Nexus Salute».','6. Quando vuoi aggiornare la Watchtower: Importa dati → scegli salute.jsonl. I giorni già presenti si aggiornano, non si duplicano.','Accetto anche JSON, righe JSON o CSV con intestazione: data, passi, riposo, hrv, sonno, kcal, esercizio.'])h.append(mk('p',null,p));L.append(h)}
+// ---- INCROCI: due serie giornaliere qualsiasi sullo stesso tempo, con il loro legame (r di Pearson). Tutto calcolato qui, nulla esce.
+let xA='corpo:sonno',xB='corpo:hrv',xR=90;
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const contaPer=(arr,campo,filtro)=>{const m={};for(const x of arr){if(filtro&&!filtro(x))continue;const g=String(x[campo]||'').slice(0,10);if(g)m[g]=(m[g]||0)+1}return m};
+function serieTutte(){const S=[];
+ for(const[k,n,u]of MIS)S.push({id:'corpo:'+k,n,u,g:'Salute',priv:true,v:g=>CORPO&&CORPO[g]&&CORPO[g][k]!=null?CORPO[g][k]:null});
+ const st=Object.keys(STORIA);if(st.length){S.push({id:'radar:tot',n:'Segnali del radar',u:'',g:'Radar',v:g=>STORIA[g]?Object.entries(STORIA[g]).filter(([k])=>!k.includes('+')).reduce((a,[,x])=>a+x,0):null});
+  for(const c of CONC)S.push({id:'radar:'+c[0],n:'Radar · '+c[1],u:'segnali',g:'Radar',v:g=>STORIA[g]?(STORIA[g][c[0]]||0):null})}
+ const oc=contaPer(ORD,'creato'),of=contaPer(ORD,'aggiornato',x=>/^(fatto|approvato)$/.test(x.stato)),dd=contaPer(DEC,'deciso');
+ S.push({id:'red:ordini',n:'Ordini dati',u:'',g:'Redazione',v:g=>oc[g]||0},{id:'red:fatti',n:'Ordini chiusi',u:'',g:'Redazione',v:g=>of[g]||0},{id:'red:decisioni',n:'Decisioni prese',u:'',g:'Redazione',v:g=>dd[g]||0});
+ return S}
+function corr(a,b){const p=[];for(let i=0;i<a.length;i++)if(a[i]!=null&&b[i]!=null)p.push([a[i],b[i]]);const n=p.length;if(n<14)return[null,n];
+ const mx=p.reduce((s,q)=>s+q[0],0)/n,my=p.reduce((s,q)=>s+q[1],0)/n;let sxy=0,sx=0,sy=0;for(const[x,y]of p){sxy+=(x-mx)*(y-my);sx+=(x-mx)**2;sy+=(y-my)**2}return[sx&&sy?sxy/Math.sqrt(sx*sy):null,n]}
+const giudizio=r=>r==null?'Servono almeno 14 giorni con entrambi i dati.':Math.abs(r)<.2?'Nessun legame visibile.':`${Math.abs(r)>=.6?'Legame forte':Math.abs(r)>=.4?'Legame moderato':'Legame debole'}: ${r>0?'salgono e scendono insieme':'quando una sale, l’altra scende'}.`;
+function grafico2(gg,a,b){const ns='http://www.w3.org/2000/svg',W=340,H=170,P=10,s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.classList.add('x2');s.setAttribute('role','img');
+ const linea=(v,col)=>{const ok=v.filter(x=>x!=null);if(ok.length<2)return;const lo=Math.min(...ok),hi=Math.max(...ok),r=hi-lo||1;let d='',su=false;v.forEach((y,i)=>{if(y==null){su=false;return}const X=P+i*(W-2*P)/Math.max(1,v.length-1),Y=H-P-(y-lo)/r*(H-2*P);d+=(su?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1);su=true});const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width','2');p.setAttribute('stroke-linejoin','round');p.setAttribute('vector-effect','non-scaling-stroke');s.append(p)};
+ linea(a,'#00bfff');linea(b,'#ff9f0a');s.setAttribute('aria-label','Andamento delle due serie negli ultimi '+gg.length+' giorni');return s}
+function dispersione(a,b){const ns='http://www.w3.org/2000/svg',W=160,H=160,P=10,s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.classList.add('xd');s.setAttribute('aria-hidden','true');
+ const p=a.map((x,i)=>[x,b[i]]).filter(q=>q[0]!=null&&q[1]!=null);if(p.length<2)return s;const ax=p.map(q=>q[0]),by=p.map(q=>q[1]),x0=Math.min(...ax),x1=Math.max(...ax)||1,y0=Math.min(...by),y1=Math.max(...by)||1;
+ for(const[x,y]of p){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',(P+(x-x0)/((x1-x0)||1)*(W-2*P)).toFixed(1));c.setAttribute('cy',(H-P-(y-y0)/((y1-y0)||1)*(H-2*P)).toFixed(1));c.setAttribute('r','3');c.setAttribute('fill','rgba(0,191,255,.7)');s.append(c)}return s}
+function migliori(S,gg){const V=S.map(x=>({x,v:gg.map(x.v)})).filter(o=>o.v.filter(y=>y!=null&&y!==0).length>=10),out=[];
+ for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){if(V[i].x.g===V[j].x.g&&V[i].x.g==='Radar')continue;const[r,n]=corr(V[i].v,V[j].v);if(r!=null&&Math.abs(r)>=.4)out.push({a:V[i].x,b:V[j].x,r,n})}
+ return out.sort((p,q)=>Math.abs(q.r)-Math.abs(p.r)).slice(0,4)}
+function vIncroci(L){if(!CORPO){L.append(mk('div','vuoto','Preparo le serie…'));loadCorpo().then(renderPla);return}
+ const S=serieTutte(),by=Object.fromEntries(S.map(x=>[x.id,x])),gg=ultimi(xR).map(d=>d);
+ L.append(mk('p','note','Scegli due serie: le vedi sullo stesso tempo, ognuna con la sua scala, e il loro legame. Tutto calcolato qui: i dati di salute non escono dall’app.'));
+ const sel=(v,f)=>{const s=mk('select','xs');let g0='';let og=null;for(const x of S){if(x.g!==g0){og=mk('optgroup');og.label=x.g;s.append(og);g0=x.g}const o=mk('option',null,x.n);o.value=x.id;og.append(o)}s.value=by[v]?v:S[0].id;s.onchange=()=>f(s.value);return s};
+ const rw=mk('div','xsel');const la=mk('label','xa'),lb=mk('label','xb');la.append(mk('i'),sel(xA,v=>{xA=v;renderPla()}));lb.append(mk('i'),sel(xB,v=>{xB=v;renderPla()}));rw.append(la,lb);L.append(rw);
+ const R=mk('div','rng');for(const k of[30,90]){const b=btn(k+' giorni',()=>{xR=k;renderPla()});b.setAttribute('aria-pressed',k===xR);R.append(b)}L.append(R);
+ const A=by[xA]||S[0],B=by[xB]||S[1];let va=gg.map(A.v),vb=gg.map(B.v);const i0=va.findIndex((x,i)=>x!=null||vb[i]!=null);const gv=i0>0?gg.slice(i0):gg;if(i0>0){va=va.slice(i0);vb=vb.slice(i0)}const[r,n]=corr(va,vb);
+ const c=mk('article','card xc');c.append(grafico2(gv,va,vb));if(gv.length){const dt=mk('div','xdt');dt.append(mk('span',null,giorno(gv[0])),mk('span',null,giorno(gv[gv.length-1])));c.append(dt)}const fo=mk('div','xrow');fo.append(dispersione(va,vb));const tx=mk('div','xtx');
+ tx.append(mk('b','xr',r==null?'—':'r = '+r.toFixed(2).replace('.',',')),mk('p',null,giudizio(r)),mk('p','ps',`${n} giorni con entrambi i dati. Correlazione non vuol dire causa.`));
+ if(r!=null&&Math.abs(r)>=.4){if(A.priv||B.priv)tx.append(mk('p','ps','Per capirlo davvero: cambia una cosa sola per due settimane e guarda se l’altra la segue.'));else tx.append(btn('Fai verificare a Pascal',()=>pOrd(c,'pascal','numeri',`Verifica se il legame tra «${A.n}» e «${B.n}» negli ultimi ${xR} giorni (r = ${r.toFixed(2)}, ${n} giorni) regge: rumore, effetto calendario, terza variabile. Dati: database della Watchtower.`),'si'))}
+ fo.append(tx);c.append(fo);L.append(c);
+ const m=migliori(S,gg);L.append(sezT('Incroci più forti · '+xR+' giorni'));if(!m.length)L.append(mk('div','vuoto','Ancora nessun legame chiaro: servono più giorni di dati.'));
+ for(const o of m){const b=btn('',()=>{xA=o.a.id;xB=o.b.id;renderPla();$('#plist').scrollTop=0},'riga xb2');b.append(mk('b',null,(o.r>0?'+':'')+o.r.toFixed(2).replace('.',',')),mk('span',null,`${o.a.n} × ${o.b.n}`));L.append(b)}}
 function plaBadge(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):''}
 function plaAgg(){plaBadge();if(D.classList.contains('pla')&&pVista==='oggi')renderPla()}
 function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):'';
  if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='attivita'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
- const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,attivita:vSalute,corpo:vCorpo})[pVista](L)}
+ const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,incroci:vIncroci,attivita:vSalute,corpo:vCorpo})[pVista](L)}
 plaR=plaAgg;const REDP=fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;caricaConc(j);aggiornaFili();renderPla()}).catch(()=>{});
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt();loadSett()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});

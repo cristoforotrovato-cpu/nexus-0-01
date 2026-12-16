@@ -162,7 +162,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const nv = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.agente === 'vesper' && v.via === 'plancia'));
     prova('Studio: le slide scorrono e la nota va a Vesper', imgs >= 7 && /^3\//.test(sn) && nv && /slide 3/.test(nv.testo), sn);
     await p.screenshot({ path: path.join(OUT, '7-plancia-studio.png') });
-    await p.click('#pseg button:nth-child(5)'); await p.waitForTimeout(800);
+    await p.click('#pseg button:nth-child(6)'); await p.waitForTimeout(800);
     const sal = await p.locator('#plist').textContent();
     const rb = p.locator('#plist article').first().locator('.ac button').first();
     await rb.click(); const n1 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length); await rb.click(); await p.waitForTimeout(300);
@@ -170,7 +170,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('Salute: stato delle attività e rilancio con conferma', /non riuscito/.test(sal) && /Regolare/.test(sal) && n2 === n1 + 1, `fire ${n1}→${n2}`);
     await p.screenshot({ path: path.join(OUT, '8-plancia-attivita.png') });
     // Salute personale: import dal Comando rapido (righe JSON e CSV), grafici, nessun dato fuori dal database privato
-    await p.click('#pseg button:nth-child(6)'); await p.waitForTimeout(600);
+    await p.click('#pseg button:nth-child(7)'); await p.waitForTimeout(600);
     const gg = k => { const d = new Date(Date.now() - k * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
     const jl = [0, 1, 2].map(k => JSON.stringify({ data: gg(k), passi: 8000 + k * 500, riposo: 58 + k, hrv: 45, sonno: '7,2', kcal: 520, esercizio: 34 })).join('\n');
     await p.setInputFiles('#plist input[type=file]', { name: 'salute.jsonl', mimeType: 'text/plain', buffer: Buffer.from(jl) }); await p.waitForTimeout(800);
@@ -180,6 +180,14 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const big = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('salute/')).some(([, v]) => v.passi > 100000));
     prova('Salute: importa righe JSON e CSV, scarta i valori impossibili, mostra le medie', sk.length === 5 && tl === 6 && !big, `${sk.length} giorni, ${tl} misure`);
     await p.screenshot({ path: path.join(OUT, '10-plancia-salute.png') });
+    // Incroci: 30 giorni sintetici con sonno e variabilità legati
+    const jl30 = Array.from({ length: 30 }, (_, k) => { const so = 6 + (k * 37 % 11) / 4; return JSON.stringify({ data: gg(k), sonno: so, hrv: Math.round(20 + so * 5), passi: 7000 + (k * 53 % 17) * 200 }); }).join('\n');
+    await p.setInputFiles('#plist input[type=file]', { name: 'mese.jsonl', mimeType: 'text/plain', buffer: Buffer.from(jl30) }); await p.waitForTimeout(1200);
+    await p.click('#pseg button:nth-child(5)'); await p.waitForTimeout(800);
+    const xr = await p.locator('#plist .xr').textContent();
+    const forti = await p.locator('#plist .xb2').count();
+    prova('Incroci: grafico di due serie, legame e incroci più forti', /r = (0,9|1,00)/.test(xr) && forti >= 1 && await p.locator('#plist svg.x2 path').count() === 2, `${xr}, ${forti} incroci`);
+    await p.screenshot({ path: path.join(OUT, '11-plancia-incroci.png') });
     await p.click('#pldone'); await p.waitForTimeout(400);
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);

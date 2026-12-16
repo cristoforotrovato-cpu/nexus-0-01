@@ -35,6 +35,13 @@ jobs:
           python-version: "3.12"
       - name: Prove della ronda (senza rete)
         run: python -W error::ResourceWarning -m unittest -v strumenti/ronda/test_ronda.py
+      - name: Prove del motore dei Fili
+        run: python -m unittest -v strumenti/fili/test_fili.py
+      - name: Indice della Redazione aggiornato (riproducibile)
+        run: |
+          pip install --quiet pillow==11.0.0
+          python strumenti/app/indice.py
+          git diff --exit-code app/torre/prova/dati/redazione.json || { echo "::error::Rigenera l'indice: python3 strumenti/app/indice.py"; exit 1; }
       - name: Nessun segreto né email personale
         run: python strumenti/controlli/segreti.py
       - name: Messaggi NXP nel formato del validatore
