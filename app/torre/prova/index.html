@@ -6,6 +6,8 @@
 <title>Watchtower 3D — prova</title>
 <meta name="claude:search" content="Sala di comando olografica in 3D con sette agenti dallo stile anime, seduti in semicerchio alle loro postazioni attorno a un nucleo luminoso. Si tocca un agente per vederlo da vicino, se ne cambia lo stato e ci si parla in chat, con risposta scritta e letta a voce; archi di luce mostrano i passaggi di lavoro. Tema notte con griglie e pannelli ciano.">
 <meta name="theme-color" content="#04080d">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:"Inter";src:url(lib/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(lib/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(lib/fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(lib/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(lib/fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -122,6 +124,30 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 #hint small{display:block;font-size:12px;opacity:.7;margin-top:4px}
 #hint{position:fixed;top:calc(env(safe-area-inset-top) + 84px);left:0;right:0;text-align:center;color:var(--mut);font-size:13px;transition:opacity .4s;pointer-events:none}body.incall #hint{opacity:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v17.1 — rifinitura: barra unica in alto, badge con significato, tocco che risponde, microfono con stati chiari */
+#hb{gap:2px;padding:3px;border-radius:25px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--hair);pointer-events:auto}
+#hb .round{width:42px;height:42px;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#hb .round svg{width:21px;height:21px}
+#hb b:empty{display:none}
+#rbtn b{background:rgba(255,255,255,.24)!important;color:#fff!important}
+#obtn b{background:#ff9f0a;color:#1a0f00}
+#rbtn b,#dbtn b,#obtn b{top:1px;right:1px;box-shadow:0 0 0 2px rgba(6,12,20,.9)}
+header>div:first-child{flex:0 0 0;min-width:0;overflow:visible}#tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content;max-width:calc(100vw - 32px);pointer-events:auto}
+#hint small{font-size:11px;opacity:.5}
+button{-webkit-tap-highlight-color:transparent;transition:transform .18s var(--ease),background-color .2s,opacity .2s}
+button:active:not(:disabled){transform:scale(.94)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button,button:active{transition:none;transform:none}}
+#mic{position:relative}
+#mic.ascolta{background:#ff453a;color:#fff}
+#mic.ascolta::after,#mic.tastiera::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:onda 1.4s ease-out infinite;pointer-events:none}
+#mic.tastiera{background:rgba(0,191,255,.18);color:var(--cy)}
+@keyframes onda{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.vb{display:flex;gap:6px}.vb button,.vpan button{border:0;border-radius:10px;min-height:34px;padding:0 10px;background:rgba(255,255,255,.12);color:#fff;font:600 13px var(--sans);cursor:pointer}.vpan{display:grid;gap:8px;padding:4px 16px 10px}.vpan input{font:16px var(--sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(0,191,255,.35);border-radius:10px;padding:9px}.vpan #vgo{background:var(--cy);color:var(--on)}
+#vbol{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%) translateY(8px);background:rgba(8,14,22,.92);border:.5px solid rgba(0,191,255,.45);color:#fff;font-size:14px;border-radius:14px;padding:10px 14px;max-width:min(86vw,420px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:9}
+#vbol.on{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
@@ -130,13 +156,15 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="dbtn" class="round glass" type="button" aria-label="Da decidere: le proposte che aspettano il tuo sì"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b></b></button><button id="obtn" class="round glass" type="button" aria-label="Ordini agli agenti e artefatti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15l3 3-3 3"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
 <div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
 <div id="call" class="glass" role="group" aria-label="Chiamata in corso"><i></i><span id="cname">Filo</span><span id="ctime">00:00</span><button id="cvolto" type="button" aria-pressed="false">Volto</button><button id="cend" type="button" aria-label="Termina la chiamata"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button></div>
-<div id="hint">Tocca un satellite o un nome per chiamare un agente<small id="cred">Terra: NASA Blue Marble · Stelle: catalogo HYG</small></div>
+<div id="vbol" role="status" aria-live="polite"></div><div id="hint">Tocca un satellite o un nome per chiamare un agente<small id="cred">Terra: NASA Blue Marble · Stelle: catalogo HYG</small></div>
 <div id="menu" class="glass" role="menu">
 <div class="cap">Stato dell'agente (anteprima)</div><div id="sts" role="group" aria-label="Stato"></div>
 <div class="it">Voce<button id="voce" class="sw" type="button" aria-pressed="true" aria-label="Voce"></button></div>
 <div class="it">Ruota la sala<button id="giro" class="sw" type="button" aria-pressed="false" aria-label="Ruota la sala"></button></div>
 <div class="it">Alta qualità<button id="q" class="sw" type="button" aria-pressed="true" aria-label="Alta qualità"></button></div>
 <div class="it">Prestazioni<span id="perf">—</span></div>
+<div class="it">Cassaforte<span class="vb"><button id="vsalva" type="button">Backup cifrato</button><button id="vapri" type="button">Ripristina</button></span></div>
+<div id="vpan" class="vpan" hidden><input id="vpw" type="password" autocomplete="new-password" placeholder="Frase segreta (almeno 12 caratteri)" aria-label="Frase segreta"><input id="vfile" type="file" accept="application/json,.json" hidden><button id="vgo" type="button">Cifra e salva</button><div id="vmsg" class="note" role="status"></div></div>
 <p class="note">Agenti AI: rispondono con il tuo piano Claude. Consigliano, non avviano cicli e non pubblicano. Modalità voce: tocca il microfono e parla (su iPhone con il microfono della tastiera). Di' «aiuto» per i comandi: briefing, coda, sì/no, passami un agente.</p>
 </div>
 <section id="radar" class="glass" aria-label="Radar" aria-hidden="true"><div class="hd"><h2>Radar</h2><button id="rdone" type="button">Fine</button></div>
@@ -212,14 +240,30 @@ let sample=null,tts=null,dict=null;
 const use=k=>window.claude?window.claude.use(k):Promise.resolve(null);
 use('sample').then(s=>sample=s);
 use('tts').then(t=>{tts=t;if(!t){$('#voce').hidden=true;return}t.onState(({state})=>{talking=state==='speaking';tag()})});
-{const m=$('#mic');m.hidden=false;let on=false,tm=0;
- m.onclick=()=>{if(!dict){const t=$('#t');t.placeholder='Detta con il microfono della tastiera';openSheet(true);t.focus();return}
-  if(on){dict.stop().catch(()=>{});return}if(tts)tts.stop();dict.start().catch(()=>{})};
+{// MICROFONO, tre livelli come sul telefono: 1) dettatura di Claude (Chrome, app desktop); 2) riconoscimento vocale del sistema, se la pagina lo ha;
+ // 3) su iPhone nessuno dei due: si apre la tastiera e si detta con il suo microfono; l'app riconosce il testo dettato (arriva a parole intere) e invia da sola dopo una pausa.
+ const m=$('#mic'),t=$('#t');m.hidden=false;let on=false,tm=0,modo='',SR=null,bolT=0;
+ const bol=(x,ms=3200)=>{const b=$('#vbol');b.textContent=x;b.classList.add('on');clearTimeout(bolT);if(ms)bolT=setTimeout(()=>b.classList.remove('on'),ms)};
+ const stato=x=>{modo=x;m.classList.toggle('ascolta',x==='ascolta');m.classList.toggle('tastiera',x==='tastiera');m.setAttribute('aria-pressed',!!x);m.setAttribute('aria-label',x==='ascolta'?'Sto ascoltando: tocca per fermare':x==='tastiera'?'Detta con la tastiera: tocca per annullare':'Parla')};
+ const invia=(ms=1400)=>{clearTimeout(tm);tm=setTimeout(()=>{if(t.value.trim())$('#f').requestSubmit();if(modo==='tastiera'){stato('');t.blur()}},ms)};
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ function viaSistema(){try{SR=new Rec();SR.lang='it-IT';SR.interimResults=true;SR.continuous=false;let base=t.value;
+  SR.onresult=e=>{let fin='',par='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript):(par+=r[0].transcript));t.value=(base?base+' ':'')+(fin||par);if(fin)invia()};
+  SR.onerror=e=>{stato('');SR=null;if(e.error==='not-allowed'||e.error==='service-not-allowed'){Rec.negato=true;viaTastiera()}else if(e.error!=='aborted'&&e.error!=='no-speech')bol('Non ho sentito: riprova.')};
+  SR.onend=()=>{if(modo==='ascolta')stato('')};SR.start();stato('ascolta');bol('Ti ascolto…',1800);return true}catch(e){SR=null;return false}}
+ function viaTastiera(){openSheet(true);t.focus();stato('tastiera');bol('Tocca 🎙 sulla tastiera e parla: invio io quando ti fermi.',5200)}
+ m.onclick=()=>{if(tts)tts.stop();
+  if(modo==='ascolta'){if(dict)dict.stop().catch(()=>{});if(SR)SR.stop();return}
+  if(modo==='tastiera'){stato('');clearTimeout(tm);$('#vbol').classList.remove('on');return}
+  if(dict){dict.start().catch(e=>{stato('');if(e&&e.code==='not_granted')bol('Microfono negato: scrivi o usa la tastiera.');else viaTastiera()});return}
+  if(Rec&&!Rec.negato&&viaSistema())return;viaTastiera()};
+ // Dettatura della tastiera: il testo arriva a blocchi di parole; la digitazione a una lettera per volta.
+ t.addEventListener('input',e=>{if(modo!=='tastiera')return;const n=(e.data||'').trim().length;if(/Dictation|Replacement/.test(e.inputType)||n>=3)invia(1800);else clearTimeout(tm)});
+ t.addEventListener('blur',()=>{if(modo==='tastiera'&&!t.value.trim())setTimeout(()=>{if(document.activeElement!==t)stato('')},300)});
  use('dictation').then(d=>{dict=d;if(!d)return;
-  const invia=()=>{clearTimeout(tm);tm=setTimeout(()=>{d.stop().catch(()=>{}).finally(()=>{if($('#t').value.trim())$('#f').requestSubmit()})},1400)};
   d.onPartial(()=>clearTimeout(tm));
-  d.onFinal(({text})=>{$('#t').value+=(($('#t').value?' ':'')+text);invia()});
-  d.onState(({state})=>{on=state==='listening';m.setAttribute('aria-pressed',on)})})}
+  d.onFinal(({text})=>{t.value+=((t.value?' ':'')+text);invia()});
+  d.onState(({state})=>{on=state==='listening';stato(on?'ascolta':'');if(on)bol('Ti ascolto…',1800)})})}
 
 let comandoV=null;
 let n=0;
@@ -781,7 +825,7 @@ function renderRadar(){const L=$('#rlist');L.textContent='';const sc=(RDR&&RDR.s
  const v=sc.filter(x=>!rflt||(rflt==='★'?temiDi(x).length>0:campo(x)===rflt)).map((x,i)=>[x,i]).sort((a,b)=>(temiDi(b[0]).length>0)-(temiDi(a[0]).length>0)||a[1]-b[1]).map(a=>a[0]);if(!v.length){const d=document.createElement('div');d.className='vuoto';d.textContent=RDR?'Niente in questa sezione.':'La prima ronda non è ancora arrivata.';L.append(d);return}
  for(const x of v){const c=document.createElement('article');c.className='card';const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:''} · ${x.fonte} · ${String(x.data).split('-').reverse().join('/')}`;mt.append(i,sp);const cp=document.createElement('div');cp.className='cp';cp.style.setProperty('--k',CAMPI[campo(x)][1]);cp.textContent=CAMPI[campo(x)][0];
   const h=document.createElement('h3');h.textContent=x.titolo;{const tt=temiDi(x);if(tt.length){const sp=document.createElement('span');sp.className='tt';sp.textContent='★ '+tt.join(', ');h.append(sp)}}const pp=document.createElement('p');pp.textContent=x.perche;const ac=document.createElement('div');ac.className='ac';
-  if(/^https:\/\//.test(x.link)){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Apri la fonte ↗';ac.append(a)}
+  if(/^https:\/\//.test(x.link)){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Apri la fonte ↗';ac.append(a)}
   const b=document.createElement('button');b.type='button';const on=RICH.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'In coda ✓':'Approfondisci';
   b.onclick=async()=>{if(RICH.has(x.id))return;const db=await use('db');if(!db){b.textContent='Serve l’accesso';return}try{await db.doc('richieste/'+x.id).set({titolo:x.titolo,link:x.link,fonte:x.fonte,agente:x.agente,quando:new Date().toISOString(),stato:'da fare'});RICH.add(x.id);b.setAttribute('aria-pressed',true);b.textContent='In coda ✓'}catch(e){b.textContent='Riprova'}};
   ac.append(b);c.append(cp,mt,h,pp,ac);L.append(c)}}
@@ -809,7 +853,7 @@ function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x
  const card=x=>{const c=document.createElement('article');c.className='card'+(x.stato==='attesa'?'':' fatta');const tp=document.createElement('div');tp.className='tp';tp.textContent=TIPI[x.tipo]||'Proposta';
   const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.quando)}`;mt.append(i,sp);
   const h=document.createElement('h3');h.textContent=x.titolo;const p=document.createElement('p');p.textContent=x.testo||'';const ac=document.createElement('div');ac.className='ac';
-  if(/^https:\/\//.test(x.link||'')){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Apri ↗';ac.append(a)}
+  if(/^https:\/\//.test(x.link||'')){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Apri ↗';ac.append(a)}
   const scegli=async(st,btn)=>{const db=await use('db');if(!db){btn.textContent='Serve l’accesso';return}const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await db.doc('decisioni/'+id).set(nuovo);Object.assign(x,nuovo);renderDec()}catch(e){btn.textContent='Riprova'}};
   if(x.stato==='attesa'){const si=document.createElement('button');si.type='button';si.className='si';si.textContent=x.si||'Sì';si.onclick=()=>scegli('si',si);const no=document.createElement('button');no.type='button';no.className='no';no.textContent=x.no||'No';no.onclick=()=>scegli('no',no);ac.append(si,no)}
   else{const st=document.createElement('span');st.className='stato';st.textContent=(x.stato==='si'?'Sì ✓':x.stato==='no'?'No':x.stato==='fatta'?'Fatto ✓':x.stato)+(x.deciso?' · '+giorno(x.deciso):'');ac.append(st);
@@ -849,13 +893,13 @@ function formOrd(){const c=mk('article','card of');const ta=mk('label',null,'Com
 function cardOrd(x){const c=mk('article','card'+(/^(fatto|scartato|annullato)$/.test(x.stato)?' fatta':''));const tp=mk('div','tp',(OTIPI[x.tipo]||['Ordine'])[0]);
  const mt=mk('div','mt');const i=mk('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';mt.append(i,mk('span',null,`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.creato)}`),mk('span','st '+x.stato,OST[x.stato]||x.stato));
  const h=mk('h3',null,x.testo);c.append(tp,mt,h);if(x.esito)c.append(mk('p',null,x.esito));if(x.msg)c.append(mk('p',null,x.msg));
- const ac=mk('div','ac');if(/^https:\/\//.test(x.link||'')){const a=mk('a',null,'Apri ↗');a.href=x.link;a.target='_blank';a.rel='noopener';ac.append(a)}
+ const ac=mk('div','ac');if(/^https:\/\//.test(x.link||'')){const a=mk('a',null,'Apri ↗');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';ac.append(a)}
  if(x.stato==='approvare'){ac.append(btn('Approva',b=>salvaOrd(x,{stato:'approvato'}),'si'),btn('Rifai',()=>{const n=mk('div','nota');const inp=mk('input');inp.type='text';inp.maxLength=300;inp.placeholder='Cosa cambiare';n.append(inp,btn('Invia',async()=>{if(inp.value.trim())await salvaOrd(x,{stato:'rifare',nota:inp.value.trim().slice(0,300)})}));ac.append(n);inp.focus()}),btn('Scarta',()=>salvaOrd(x,{stato:'scartato'}),'no'))}
  if(x.stato==='coda'||x.stato==='rifare'){ac.append(btn('Esegui ora',async b=>{b.disabled=true;x.msg=await eseguiOra(x);renderOrd()},'si'),btn('Annulla',()=>salvaOrd(x,{stato:'annullato'}),'no'))}
  if(x.stato==='bloccato')ac.append(btn('Rimetti in coda',()=>salvaOrd(x,{stato:'coda'})));
  if(ac.childNodes.length)c.append(ac);return c}
 function cardArt(a){const c=mk('article','card');c.append(mk('div','tp',a.tipo||'artefatto'),mk('h3',null,a.titolo||'Senza titolo'));const mt=mk('div','mt');mt.append(mk('span',null,'Aggiornato '+giorno(a.aggiornato)));c.append(mt);
- if(/^https:\/\/claude\.ai\//.test(a.url||'')){const ac=mk('div','ac'),l=mk('a',null,'Apri ↗');l.href=a.url;l.target='_blank';l.rel='noopener';ac.append(l);c.append(ac)}return c}
+ if(/^https:\/\/claude\.ai\//.test(a.url||'')){const ac=mk('div','ac'),l=mk('a',null,'Apri ↗');l.href=a.url;l.target='_blank';l.rel='noopener noreferrer';ac.append(l);c.append(ac)}return c}
 function renderOrd(){const nApp=ORD.filter(x=>x.stato==='approvare').length;$('#obtn b').textContent=nApp?String(nApp):'';
  if(!D.classList.contains('ord'))return;const S=$('#oseg');S.textContent='';for(const[k,n]of OSEG){const b=btn(n,()=>{oVista=k;renderOrd()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===oVista);S.append(b)}
  const att=ORD.filter(x=>/^(coda|lavoro|rifare|bloccato)$/.test(x.stato)).length;$('#osub').textContent=`${att} ${att===1?'attivo':'attivi'} · ${nApp} da approvare · nulla esce senza il tuo sì`;
@@ -902,6 +946,27 @@ async function comando(q){
  return false}
 
 comandoV=comando;
+// CASSAFORTE: backup dell'intero database cifrato sul dispositivo (AES-GCM 256, chiave da PBKDF2-SHA256, 310 000 giri).
+// La frase segreta non lascia mai il telefono e non viene salvata: senza di lei il file è illeggibile, anche per Claude e per chi lo trova.
+{const COLL=['torre','decisioni','ordini','artefatti','richieste'];let vModo='salva';const msg=x=>$('#vmsg').textContent=x;
+ const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const chiave=async(pw,salt,it)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const apri=m=>{vModo=m;$('#vpan').hidden=false;$('#vgo').textContent=m==='salva'?'Cifra e salva':'Scegli il file e decifra';$('#vpw').value='';msg('');$('#vpw').focus()};
+ $('#vsalva').onclick=()=>apri('salva');$('#vapri').onclick=()=>apri('apri');
+ $('#vgo').onclick=async()=>{const pw=$('#vpw').value;if(pw.length<12){msg('Serve una frase di almeno 12 caratteri.');return}if(!crypto.subtle){msg('Cifratura non disponibile qui.');return}
+  if(vModo==='apri'){$('#vfile').click();return}
+  const db=await use('db'),dl=await use('downloads');if(!db||!dl){msg(!db?'Serve l’accesso al database.':'Salvataggio dei file non disponibile qui.');return}
+  msg('Cifro…');try{const dati={};for(const c of COLL){try{const q=await db.collection(c).get();for(const d of q.docs)dati[c+'/'+d.id]=typeof d.data==='function'?d.data():d.data}catch(e){}}
+   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=310000;
+   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiave(pw,salt,it),new TextEncoder().encode(JSON.stringify({quando:new Date().toISOString(),dati})));
+   const f={formato:'nexus-cassaforte',v:1,kdf:'PBKDF2-SHA256',giri:it,salt:b64(salt),iv:b64(iv),dati:b64(ct)};$('#vpw').value='';
+   await dl.save({filename:'nexus-cassaforte-'+new Date().toISOString().slice(0,10)+'.json',data:JSON.stringify(f)});msg(`Salvati ${Object.keys(dati).length} documenti, cifrati. Conserva il file e la frase in due posti diversi.`)}catch(e){msg('Salvataggio annullato o non riuscito.')}};
+ $('#vfile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const pw=$('#vpw').value;msg('Decifro…');
+  try{const f=JSON.parse(await file.text());if(f.formato!=='nexus-cassaforte'||f.v!==1)throw 0;const giri=Math.min(2e6,Math.max(1e5,+f.giri||310000));
+   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(f.iv)},await chiave(pw,ub(f.salt),giri),ub(f.dati));const {dati}=JSON.parse(new TextDecoder().decode(pt));
+   const db=await use('db');if(!db){msg('Serve l’accesso al database.');return}let n=0;
+   for(const [k,v] of Object.entries(dati||{})){if(!COLL.includes(k.split('/')[0])||k.split('/').length!==2||!v||typeof v!=='object')continue;try{await db.doc(k).set(v);n++}catch(e){}}
+   $('#vpw').value='';msg(`Ripristinati ${n} documenti.`);LOADALL()}catch(e){msg('File non valido o frase sbagliata.')}};}
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});

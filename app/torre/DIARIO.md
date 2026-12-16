@@ -197,3 +197,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - A voce: «ordina a Lucien…», «ordina subito a…», «ordini».
 - Artefatti: elenco dei propri artifact di Claude con il link, aggiornato dalla Redazione.
 - Sicurezza: politica minima nella pagina, limiti agli ordini, un avvio al minuto. Documenti per uno store: `STORE.md`, `NOTICE.md`, `PRIVACY.md`. Test: 29/29.
+
+## v17.1 — 16/12/2026 — microfono vero, barra unica, cassaforte
+- Microfono a tre livelli: dettatura di Claude (Chrome, app desktop), riconoscimento vocale del sistema se la pagina lo ha, altrimenti (iPhone) tastiera con il suo microfono e invio automatico quando smetti di parlare. Stati visibili: rosso che pulsa quando ascolta, ciano quando aspetta la tastiera, fumetto con l'istruzione.
+- Barra in alto unica, a capsula di vetro; badge con significato (grigio per le novità del Radar, ciano per le decisioni, arancio per gli ordini da approvare); badge vuoti nascosti; sottotitolo su una riga; ogni tasto risponde al tocco; anelli di focus per la tastiera.
+- Riservatezza: noindex, no-referrer, link senza referrer; Cassaforte con backup cifrato e ripristino. `SICUREZZA.md`. Test: 31/31.

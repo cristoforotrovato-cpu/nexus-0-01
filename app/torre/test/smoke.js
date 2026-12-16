@@ -35,9 +35,10 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
     window.__detto = [];
     const TTS = { speak: async t => { window.__detto.push(String(t)); }, onState() {}, stop() {} };
+    delete window.webkitSpeechRecognition; delete window.SpeechRecognition; // come su iPhone: nessun riconoscimento vocale nella pagina
     window.__fired = [];
     const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }] }] }), callTool: async (sv, t, i) => { window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
-    window.claude = { use: async n => n === 'tts' ? TTS : n === 'mcp' ? MCP : n === 'db' ? {
+    window.claude = { use: async n => n === 'tts' ? TTS : n === 'mcp' ? MCP : n === 'downloads' ? { save: async f => { window.__saved = f; } } : n === 'db' ? {
       doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
       collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
   }, DOC);
@@ -97,6 +98,15 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('«Esegui ora» avvia la Redazione con l’ordine', await p.evaluate(() => window.__fired.length === 1 && window.__fired[0].t === 'fire_trigger' && /^ORDINE NEXUS \{/.test(window.__fired[0].i.text)));
     await p.screenshot({ path: path.join(OUT, '2d-ordini.png') });
     await p.click('#odone'); await p.waitForTimeout(600);
+    // Cassaforte: il backup esce cifrato e si riapre solo con la frase giusta.
+    await p.evaluate(() => document.getElementById('vsalva').click());
+    await p.fill('#vpw', 'frase di prova lunga'); await p.evaluate(() => document.getElementById('vgo').click()); await p.waitForTimeout(2500);
+    const cas = await p.evaluate(async () => { const f = JSON.parse(window.__saved.data); const ub = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+      const k = async pw => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: ub(f.salt), iterations: f.giri }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const ok = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(f.iv) }, await k('frase di prova lunga'), ub(f.dati))));
+      let sbagliata = false; try { await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(f.iv) }, await k('frase sbagliata!!'), ub(f.dati)); } catch (e) { sbagliata = true; }
+      return { chiaro: /ordini|Ordine di prova/.test(window.__saved.data), n: Object.keys(ok.dati).filter(x => x.startsWith('ordini/')).length, sbagliata }; });
+    prova('cassaforte: backup cifrato, leggibile solo con la frase', !cas.chiaro && cas.n === 1 && cas.sbagliata, JSON.stringify(cas));
     // Modalità voce: i comandi li capisce l'app, senza AI. Il testo è quello che detterebbe il Direttore.
     const di = async frase => { await p.fill('#t', frase); await p.press('#t', 'Enter'); await p.waitForTimeout(500); return p.evaluate(() => window.__detto.at(-1) || ''); };
     prova('«aiuto» elenca i comandi', /briefing/.test(await di('aiuto')));
@@ -106,6 +116,12 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('«annulla» a voce la rimette in attesa', /Annullato/.test(await di('annulla')) && await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa'));
     prova('«ordina a Pascal…» a voce crea l’ordine', /Ordine per Pascal registrato/.test(await di('Ordina a Pascal ricalcola le quote del paper 001')) && await p.evaluate(() => [...window.__db].some(([k, v]) => k.startsWith('ordini/') && v.agente === 'pascal' && v.tipo === 'numeri' && v.via === 'voce')));
     await p.click('#odone').catch(() => {}); await p.waitForTimeout(300);
+    // Microfono su iPhone: apre la tastiera, riconosce il testo dettato (parole intere) e invia da solo dopo la pausa.
+    await p.click('#mic'); await p.waitForTimeout(300);
+    const tast = await p.evaluate(() => document.getElementById('mic').classList.contains('tastiera'));
+    await p.evaluate(() => { const t = document.getElementById('t'); t.value = 'briefing'; t.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: 'briefing' })); });
+    await p.waitForTimeout(2600);
+    prova('microfono: tastiera e invio automatico dopo la dettatura', tast && /^3 segnali dal Radar/.test(await p.evaluate(() => window.__detto.at(-1) || '')) && await p.evaluate(() => !document.getElementById('mic').classList.contains('tastiera')));
     prova('«passami Cassius» cambia agente', /Cassius/.test(await di('Passami Cassius')) && /Cassius/.test(await p.getAttribute('#t', 'placeholder') || ''));
     await p.evaluate(() => { document.body.classList.remove('open'); }); await p.click('#cend').catch(() => {}); await p.waitForTimeout(1500);
 
