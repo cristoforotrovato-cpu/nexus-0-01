@@ -248,3 +248,10 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Salute: «Esporta CSV» per il repo privato; «12.345» all'italiana ora è letto come dodicimila.
 - Revisione: lo storico dei Fili si scrive solo se è cambiato (prima: una scrittura al minuto).
 - Riproducibilità: prove del motore dei Fili (anche lo stesso risultato dell'app), indice senza orario e controllato in CI, `strumenti/README.md` con i moduli riusabili, `strumenti/rifai.sh` per rifare e verificare tutto. Test: 41/41 + 11.
+
+## v21 — 16/12/2026 — Cerca ovunque, Banco delle opportunità
+- **Cerca ovunque**: campo in cima alla Plancia (e a voce «cerca …»). Cerca in un colpo radar, fili, banco, ordini, decisioni, paper, slide e artefatti. Parole in qualsiasi ordine, tutto in locale, niente rete. Tocca un risultato e ti porta dove sta.
+- **Banco delle opportunità** (tab «Banco», a voce «banco»): le idee scelte (proposte di Zephyr, fili o scritte a mano) avanzano per stadi Idea → Verifica → Prototipo → Uscita. Punteggio ICE (impatto × fiducia ÷ sforzo) regolabile. A ogni stadio c'è l'ordine giusto: Cassius verifica, Zephyr fa il prototipo, Filo prepara l'uscita. Si salva nel database privato `banco/`.
+- Pulsanti «Nel banco» sulle proposte della settimana e sui fili.
+- Prove: 43/43 (2 nuove: banco, ricerca).
+- Prossima mossa: nuove fonti ufficiali gratuite da verificare una per una (C3), mappa dei fili (C2).
