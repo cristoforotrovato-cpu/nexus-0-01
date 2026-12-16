@@ -172,3 +172,7 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 ## 16/12/2026 — controllo di sicurezza di tutte le repo
 - Nessun segreto e nessun dato personale di terzi nella storia di nexus-0-01, P-contro-NP e divario-retributivo-di-genere; il materiale sul lavoro è solo aggregato.
 - Aggiunti: analisi del codice CodeQL (`.github/workflows/codeql.yml`), Dependabot, `SECURITY.md` con la segnalazione privata, regole `.gitignore` per i segreti, `persist-credentials: false` nelle prove.
+
+## v16.1–16.2 — 16/12/2026 — stile Nexus su widget e app
+- Widget «Terminale Nexus»: blu notte, solo ciano, etichette mono, `>` e cursore a blocco; mostra la coda (solo il numero) e la domanda del giorno di Zephyr (CANALE APERTO). Il briefing scrive i campi `attesa` e `domanda`.
+- App: Inter e JetBrains Mono copiati nel repo (OFL, nessuna CDN); intestazioni mono maiuscole con filetto ciano; il ciano è l'unico accento (bottoni, interruttori, Sì, temi). I colori dei campi restano solo come segni nel Radar. Prove: 18/18.
