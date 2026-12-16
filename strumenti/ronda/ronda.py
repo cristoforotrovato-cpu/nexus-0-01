@@ -4,6 +4,7 @@
 Nessuna AI qui dentro, quindi zero token. Uso:
   python3 strumenti/ronda/ronda.py            -> scrive radar.json con i nuovi elementi
   python3 strumenti/ronda/ronda.py --segna    -> come sopra e li segna come visti
+  python3 strumenti/ronda/ronda.py --giorni 2 --out /tmp/oggi.json   -> solo gli ultimi 2 giorni (briefing del mattino)
 Le fonti stanno in fonti.json (42 canali ufficiali, gratuiti, senza chiavi), divise per campo.
 Solo fonti istituzionali o di ricerca; si salvano titolo, link e data, mai i testi ne i nomi delle persone.
 """
@@ -163,7 +164,18 @@ def leggi(tipo, url):
     return []
 
 
+def opzioni():
+    """--giorni N: solo le novita degli ultimi N giorni (briefing). --out FILE: dove scrivere."""
+    global FRESCO, OUT
+    a = sys.argv
+    if "--giorni" in a:
+        FRESCO = max(1, int(a[a.index("--giorni") + 1]))
+    if "--out" in a:
+        OUT = os.path.abspath(a[a.index("--out") + 1])
+
+
 def main():
+    opzioni()
     visti = set()
     if os.path.exists(VISTI):
         with open(VISTI) as fv:

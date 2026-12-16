@@ -5,10 +5,10 @@ name: Watchtower
 on:
   push:
     branches: [main, "claude/**"]
-    paths: ["app/torre/**", "strumenti/**", ".github/workflows/watchtower.yml"]
+    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", ".github/workflows/watchtower.yml"]
   pull_request:
     branches: [main]
-    paths: ["app/torre/**", "strumenti/**", ".github/workflows/watchtower.yml"]
+    paths: ["app/torre/**", "!app/torre/briefing/**", "!app/torre/widget/**", "strumenti/**", ".github/workflows/watchtower.yml"]
   schedule:
     - cron: "17 5 * * 1"   # lunedì, prima della ronda
   workflow_dispatch:

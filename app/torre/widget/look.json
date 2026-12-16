@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "use": "office",
+  "core": "this morning's 3 Radar picks: field, real title, source, each opens its link; how many cards wait in the Radar",
+  "asked": "Nexus style: dark space, cyan accent, clean like Apple",
+  "theme": false,
+  "build": "digest",
+  "things": ["radar sweep", "watchtower beacon", "field color chips", "globe ping", "press wire ticker", "orbit ring"],
+  "ideas": [
+    {"name": "Radar sweep", "body": "dark ground, a cyan quarter-circle sweep in the corner with 1 dot per pick in its field color", "holds": "count of picks in the sweep, rows of title and source beside", "detail": "no grid lines, no glow", "own": false, "ground": "#0B1520 #13202C #00BFFF #E8F4FA; dark twin #0B1520", "type": "default", "rows": "field dot, 2-line title, source in gray", "fit": 4, "calm": false},
+    {"name": "Field tags", "body": "dark ground, each row led by a short color bar of its field, uppercase field word above the title", "holds": "header says 3 da leggere and Radar count; rows carry field, title, source", "detail": "no icons per row", "own": false, "ground": "#0B1520 #16242F #64D2FF #F2F6FA; dark twin #0B1520", "type": "default", "rows": "4 pt color bar, field in caps 13, title 15 two lines, source 13 gray", "fit": 5, "calm": false},
+    {"name": "Globe ping", "body": "a flat cyan circle as a globe at the left with pings at places of the picks", "holds": "pings show where, count inside the globe", "detail": "no continents drawn", "own": false, "ground": "#07111A #0E1C27 #00BFFF #FFFFFF; dark twin #07111A", "type": "rounded", "rows": "title and source, ping color", "fit": 3, "calm": false},
+    {"name": "White briefing card", "body": "white card, black ink, gray meta, cyan only on the field word", "holds": "rows of title and source, count in header", "detail": "no shapes", "own": false, "ground": "#FFFFFF #F2F4F7 #0A84FF #111111; dark twin #1C1C1E", "type": "default", "rows": "field word, title, source", "fit": 4, "calm": true}
+  ]
+}

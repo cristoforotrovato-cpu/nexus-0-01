@@ -158,3 +158,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Controllo segreti: blocca chiavi, token, password ed email personali nei file del repository.
 - Ogni lunedì, prima della ronda, un giro di salute su tutte le 42 fonti con tabella dell'esito.
 - Azioni di GitHub fissate per impronta (non per etichetta) e permessi in sola lettura: difesa dagli attacchi alla catena di fornitura.
+
+## v15.4 — 16/12/2026 — briefing del mattino e widget iPhone
+- Widget «Watchtower Briefing» (artifact privato): le 3 schede del giorno con il colore del campo e la fonte; ogni scheda apre la fonte ufficiale. Il formato grande aggiunge le novità del giorno per campo. Anche sulla schermata di blocco.
+- Ogni mattina alle 6:43 un'attività programmata legge le novità degli ultimi 2 giorni (`ronda.py --giorni 2`), sceglie 3 schede di campi diversi, scrive `app/torre/briefing/oggi.json`, fa push e manda una notifica al telefono.
+- Il widget legge quel file pubblico ogni ora circa: non serve il connettore degli artifact.
