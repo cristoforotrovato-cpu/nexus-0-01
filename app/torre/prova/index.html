@@ -115,6 +115,7 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 .filo .sg{display:grid;gap:1px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:14px;min-height:0;background:none;border-radius:0}.filo .sg b{font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .idee{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,191,255,.08)}.idea{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:14px;line-height:1.35;color:#d7e6f2}.idea b{font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}
 .card.tap{cursor:pointer}.card.tap:active{transform:scale(.98)}
+.sett .prop{border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:10px}.sett .prop>b{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}.sett h4{margin:4px 0;font-size:15px;font-weight:600}.sett .ps{font-size:13px;color:var(--mut)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;min-height:76px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}.tile b{font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}.tile.cy b{color:var(--cy)}.tile.or b{color:#ff9f0a}
 .salve{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px 0}.benv{margin:0 4px 4px;font-size:22px;font-weight:600}
 .sez{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 4px 0}
@@ -843,7 +844,7 @@ function renderRadar(){const L=$('#rlist');L.textContent='';const sc=(RDR&&RDR.s
   const b=document.createElement('button');b.type='button';const on=RICH.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'In coda ✓':'Approfondisci';
   b.onclick=async()=>{if(RICH.has(x.id))return;const db=await use('db');if(!db){b.textContent='Serve l’accesso';return}try{await db.doc('richieste/'+x.id).set({titolo:x.titolo,link:x.link,fonte:x.fonte,agente:x.agente,quando:new Date().toISOString(),stato:'da fare'});RICH.add(x.id);b.setAttribute('aria-pressed',true);b.textContent='In coda ✓'}catch(e){b.textContent='Riprova'}};
   ac.append(b);c.append(cp,mt,h,pp,ac);L.append(c)}}
-async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings();await loadStoria();await salvaStoria();aggiornaFili()}}catch(e){}}
+async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings();await REDP;await loadStoria();await salvaStoria();aggiornaFili()}}catch(e){}}
 // TEMI DA SEGUIRE: privati, nel database dell'app (torre/temi). Un tema è un nome e, dopo le virgole, altre parole che lo indicano.
 let TEMI=[],temiJ='[]';
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1046,28 +1047,10 @@ function vSalute(L){const r0=mk('div','rw');r0.append(mk('span','note',salMsg||(
   if(d)c.append(mk('p',null,'Prossimo: '+quando(d)+' alle '+ora(d)));const ac=mk('div','ac');ac.append(btn('Rilancia ora',b=>rilancia(g,b)));c.append(ac);L.append(c)}
  L.append(mk('p','note','Rilanciare un’attività consuma token del tuo piano: chiedo sempre una conferma.'))}
 // ---- FILI: incroci tra fonti. Motore locale, gratuito: concetti IT/EN, co-occorrenze tra fonti e campi, ricorrenze nei giorni ----
-const CONC=[['ia','IA',/\b(ia|llms?|intelligenza artificiale|artificial intelligence|machine learning|chatbots?|genai|generativ\w*|language models?|modelli linguistici|algoritm\w*|algorithm\w*)\b/,'un assistente che spiega in parole semplici cosa fa un sistema di IA e quali regole lo toccano'],
- ['privacy','Privacy',/\b(privacy|dati personali|data protection|gdpr|garante|surveillance|sorveglian\w*|tracciament\w*|tracking)\b/,'un controllo privacy: incolli un’app o un servizio e vedi quali dati chiede'],
- ['minori','Minori e scuola',/\b(bambin\w*|minori|children|child|kids|giocattol\w*|toys?|scuol\w*|schools?|student\w*|giovan\w*|youth|teen\w*)\b/,'una guida per famiglie e scuole che si aggiorna con le nuove regole'],
- ['lavoro','Lavoro',/\b(lavor\w*|jobs?|employ\w*|occupazion\w*|workers?|salar\w*|wages?|skills?|competenz\w*)\b/,'un osservatorio sul lavoro che confronta i dati Italia e UE'],
- ['clima','Clima',/\b(clima\w*|climate|warming|riscaldamento|emission\w*|emission|carbon\w*|co2|heat\w*|caldo|alluvion\w*|floods?|drought|siccit\w*|hotter)\b/,'un cruscotto locale: cosa cambia nella tua regione, con i dati ufficiali'],
- ['energia','Energia',/\b(energ\w*|elettric\w*|electric\w*|rinnovabil\w*|renewabl\w*|nuclear\w*|nucleare)\b/,'un calcolatore di costi ed emissioni dell’energia per famiglie'],
- ['salute','Salute',/\b(salute|health\w*|medic\w*|patients?|pazient\w*|clinic\w*|diseases?|malatti\w*|vaccin\w*|ospedal\w*|hospitals?|cancer|tumor\w*)\b/,'una scheda che separa le prove solide dalle promesse sui temi di salute'],
- ['regole','Regole',/\b(act|regolament\w*|regulation\w*|legge|leggi|laws?|direttiv\w*|directives?|bans?|divieto|rules|compliance|governance|consultazion\w*|call for evidence|designates?)\b/,'un tracciatore delle regole UE: cosa entra in vigore, quando, per chi'],
- ['sicurezza','Sicurezza digitale',/\b(cyber\w*|security|sicurezza|ransomware|frod\w*|fraud\w*|scams?|truff\w*|attacc\w*|attacks?)\b/,'un allenatore anti-truffa con esempi reali e verificati'],
- ['mercati','Piattaforme e mercati',/\b(cloud|digital markets|antitrust|concorrenza|competition|big tech|platforms?|piattaform\w*|gatekeepers?)\b/,'una mappa di chi controlla le piattaforme che usi ogni giorno'],
- ['sovranita','Sovranità tecnologica',/\b(sovran\w*|sovereign\w*|chips?|semicondutt\w*|semiconductor\w*|quantum|quantistic\w*|strategic autonomy)\b/,'un indice della dipendenza tecnologica europea, aggiornato'],
- ['soldi','Soldi e pagamenti',/\b(pagament\w*|payments?|euro digitale|digital euro|banc\w*|banks?|financ\w*|finanz\w*|crypto\w*|cripto\w*|fees?|commission\w* nascost\w*|prezz\w*|prices?)\b/,'un rivelatore di costi nascosti nei pagamenti'],
- ['informazione','Informazione',/\b(disinformazion\w*|misinformation|disinformation|fake|deepfakes?|nudif\w*|giornalis\w*|journalis\w*|media)\b/,'un verificatore di immagini e notizie con le fonti ufficiali'],
- ['pa','Stato digitale',/\b(e-government|pubblica amministrazione|public administration|it-wallet|wallet|identita digitale|spid|servizi pubblici|public services)\b/,'una guida ai servizi pubblici digitali che si aggiorna da sola'],
- ['copyright','Diritto d’autore',/\b(copyright|diritto d.autore|infringement|plagi\w*|licenz\w*|licens\w*)\b/,'un controllo delle licenze per chi pubblica contenuti'],
- ['pace','Pace e sicurezza',/\b(pace|peace|guerr\w*|wars?|conflict\w*|conflitt\w*|military|militar\w*|difesa|defen[cs]e|armi|weapons?|nazioni unite|united nations)\b/,'una cronologia verificata dei fatti, fonte per fonte'],
- ['migrazione','Migrazioni',/\b(migra\w*|refugees?|rifugiat\w*|asilo|asylum)\b/,'una mappa dei dati ufficiali sulle migrazioni, senza slogan'],
- ['divari','Divari',/\b(disuguaglian\w*|inequalit\w*|povert\w*|poverty|divari\w*|gaps?|gender|discrimin\w*)\b/,'un misuratore di divari tra territori e gruppi, con i dati Istat ed Eurostat'],
- ['dati','Dati e misure',/\b(dataset\w*|statistic\w*|istat|eurostat|open data|dati aperti|survey|indagin\w*|classific\w*|ranking|index|indice)\b/,'un cruscotto che rifà i conti delle notizie con i dati aperti']];
+// i concetti stanno in strumenti/fili/concetti.json (gli stessi del giro settimanale) e arrivano con dati/redazione.json
+let CONC=[],CN={};const caricaConc=j=>{try{CONC=((j&&j.concetti)||[]).map(c=>[c.id,c.nome,new RegExp(c.re),c.app]);CN=Object.fromEntries(CONC.map(c=>[c[0],c]))}catch(e){CONC=[];CN={}}};
 const FCAMPO=x=>x.campo||x.canale||'altro';
 const concettiDi=x=>{const o=x.titolo+' '+(x.perche||''),t=' '+norm(o)+' ';return CONC.filter(c=>c[2].test(t)||c[0]==='ia'&&/\bAI\b/.test(o)).map(c=>c[0])};
-const CN=Object.fromEntries(CONC.map(c=>[c[0],c]));
 let STORIA={},FILI=[];
 const giornoRadar=()=>{const r=String((RDR&&RDR.giro)||''),m=r.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;if(/^\d{4}-\d{2}-\d{2}/.test(r))return r.slice(0,10);const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function calcolaFili(schede,storia,temi,paper){const M=new Map();const tag=schede.map(x=>({x,c:concettiDi(x)}));
@@ -1089,7 +1072,7 @@ function idee(o){const[a,b]=o.ks.map(k=>CN[k]),n=o.fonti.length,c=o.campi.length
   ['App',`${b?'Per '+b[1].toLowerCase()+': ':''}${a[3]}.`],
   ['Domanda',b?`Che cosa lega «${a[1]}» e «${b[1]}» in ${n} fonti proprio adesso? Chi ne è toccato e che cosa manca nei dati?`:`Perché «${a[1]}» torna in ${c} ${c===1?'campo':'campi'} diversi proprio adesso? Che cosa lo spiega e chi ne è toccato?`]]}
 function ctxFilo(o){return `Filo «${o.nome}» (${o.s.length} segnali, ${o.fonti.length} fonti: ${o.fonti.slice(0,5).join('; ')}). Segnali: ${o.s.slice(0,5).map(x=>`${x.titolo} <${x.link}>`).join(' | ')}`.slice(0,520)}
-async function salvaStoria(){const sc=(RDR&&RDR.schede)||[];if(!sc.length)return;const g=giornoRadar();const c={};
+async function salvaStoria(){const sc=(RDR&&RDR.schede)||[];if(!sc.length||!CONC.length)return;const g=giornoRadar();const c={};
  for(const x of sc){const k=concettiDi(x);for(const a of k)c[a]=(c[a]||0)+1;for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const p=[k[i],k[j]].sort().join('+');c[p]=(c[p]||0)+1}}
  STORIA[g]=c;const ks=Object.keys(STORIA).sort();while(ks.length>30)delete STORIA[ks.shift()];
  const db=await use('db');if(db)try{await db.doc('torre/storia').set({giorni:STORIA,aggiornato:new Date().toISOString()})}catch(e){}}
@@ -1107,15 +1090,23 @@ function cardFilo(o,pieno){const c=mk('article','card filo');const mt=mk('div','
   btn('Idee con Zephyr',()=>pOrd(c,'zephyr','idee',`Tre idee fuori dagli schemi ma applicabili (un post, un paper, uno strumento o un'app) da questo incrocio. ${cx}`)));
  if(!o.temi.length)ac.append(btn('Segui',b=>{if(TEMI.some(t=>t.nome===o.nome))return;salvaTemi([...TEMI,{nome:o.nome,parole:[...new Set(o.ks.map(k=>CN[k][1]))]}]);b.textContent='Seguito ✓';b.disabled=true}));
  c.append(ac);return c}
+// FILI DELLA SETTIMANA: li scrive il giro del venerdì (Zephyr) in torre/fili-settimana; qui diventano ordini solo col tuo tocco
+let SETT=null;const PTIPO={paper:['filo','paper'],post:['filo','post'],carosello:['vesper','carosello'],app:['zephyr','idee'],strumento:['zephyr','idee'],ricerca:['lucien','ricerca']};
+async function loadSett(){const db=await use('db');if(!db)return;try{const sn=await db.doc('torre/fili-settimana').get();if(sn.exists){SETT=sn.data();plaAgg();if(D.classList.contains('pla')&&pVista==='fili')renderPla()}}catch(e){}}
+function cardSett(){const c=mk('article','card sett');c.append(mk('div','tp','Zephyr · fili della settimana'),mk('h3',null,SETT.titolo||'Tre progetti dalla settimana'));const mt=mk('div','mt');mt.append(mk('span',null,`${(SETT.fili||[]).length} fili · ${SETT.letti||0} segnali letti · ${giorno(SETT.generato)}`));c.append(mt);
+ for(const x of(SETT.proposte||[]).slice(0,5)){const r=mk('div','prop');const tp=String(x.tipo||'').toLowerCase(),[ag,ti]=PTIPO[tp]||['zephyr','idee'],agente=AG[x.agente]?x.agente:ag;
+  r.append(mk('b',null,(x.tipo||'idea')+(x.filo?' · '+x.filo:'')),mk('h4',null,x.titolo||''),mk('p',null,x.perche||''));if(x.passo)r.append(mk('p','ps','Primo passo: '+x.passo));if(x.limite)r.append(mk('p','er','Limite: '+x.limite));
+  const ac=mk('div','ac');ac.append(btn(x.avviato?'Già partito ✓':'Fai partire',async b=>{if(x.avviato)return;b.disabled=true;const o=await creaOrdine(agente,ti,`Proposta di Zephyr (fili della settimana): ${x.titolo}. ${x.perche||''} Primo passo: ${x.passo||'da definire'}.`.slice(0,600),'zephyr-settimana',false);b.textContent=o?`In coda per ${AG[agente].n} ✓`:'Non salvato';if(o){x.avviato=true;const db=await use('db');if(db)try{await db.doc('torre/fili-settimana').set(SETT)}catch(e){}}},'si'));r.append(ac);c.append(r)}
+ return c}
 function vFili(L){L.append(mk('p','note','Temi che tornano su più fonti e più campi del radar, con quanto ricorrono nei giorni. Ogni filo suggerisce un paper, un post, uno strumento e una domanda: decidi tu cosa diventa un ordine.'));
- if(!FILI.length){L.append(mk('div','vuoto',(RDR&&RDR.schede||[]).length?'Nessun incrocio abbastanza forte oggi.':'I fili arrivano con il briefing delle 6:43.'));return}for(const o of FILI)L.append(cardFilo(o,true))}
+ if(SETT&&(SETT.proposte||[]).length)L.append(cardSett());if(!FILI.length){L.append(mk('div','vuoto',(RDR&&RDR.schede||[]).length?'Nessun incrocio abbastanza forte oggi.':'I fili arrivano con il briefing delle 6:43.'));return}for(const o of FILI)L.append(cardFilo(o,true))}
 function plaBadge(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):''}
 function plaAgg(){plaBadge();if(D.classList.contains('pla')&&pVista==='oggi')renderPla()}
 function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):'';
  if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='salute'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
  const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,salute:vSalute})[pVista](L)}
-plaR=plaAgg;fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;aggiornaFili();renderPla()}).catch(()=>{});
-const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt()};
+plaR=plaAgg;const REDP=fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;caricaConc(j);aggiornaFili();renderPla()}).catch(()=>{});
+const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt();loadSett()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
 const SEQ=[['lucien','pascal'],['pascal','filo'],['filo','cassius'],['cassius','filo'],['filo','ambrose'],['ambrose','vesper'],['vesper','zephyr'],['zephyr','filo']];let si=0,pk=null,pkT=1.5;

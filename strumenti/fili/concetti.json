@@ -1,0 +1,116 @@
+[
+ {
+  "id": "ia",
+  "nome": "IA",
+  "re": "\\b(ia|llms?|intelligenza artificiale|artificial intelligence|machine learning|chatbots?|genai|generativ\\w*|language models?|modelli linguistici|algoritm\\w*|algorithm\\w*)\\b",
+  "app": "un assistente che spiega in parole semplici cosa fa un sistema di IA e quali regole lo toccano"
+ },
+ {
+  "id": "privacy",
+  "nome": "Privacy",
+  "re": "\\b(privacy|dati personali|data protection|gdpr|garante|surveillance|sorveglian\\w*|tracciament\\w*|tracking)\\b",
+  "app": "un controllo privacy: incolli un’app o un servizio e vedi quali dati chiede"
+ },
+ {
+  "id": "minori",
+  "nome": "Minori e scuola",
+  "re": "\\b(bambin\\w*|minori|children|child|kids|giocattol\\w*|toys?|scuol\\w*|schools?|student\\w*|giovan\\w*|youth|teen\\w*)\\b",
+  "app": "una guida per famiglie e scuole che si aggiorna con le nuove regole"
+ },
+ {
+  "id": "lavoro",
+  "nome": "Lavoro",
+  "re": "\\b(lavor\\w*|jobs?|employ\\w*|occupazion\\w*|workers?|salar\\w*|wages?|skills?|competenz\\w*)\\b",
+  "app": "un osservatorio sul lavoro che confronta i dati Italia e UE"
+ },
+ {
+  "id": "clima",
+  "nome": "Clima",
+  "re": "\\b(clima\\w*|climate|warming|riscaldamento|emission\\w*|emission|carbon\\w*|co2|heat\\w*|caldo|alluvion\\w*|floods?|drought|siccit\\w*|hotter)\\b",
+  "app": "un cruscotto locale: cosa cambia nella tua regione, con i dati ufficiali"
+ },
+ {
+  "id": "energia",
+  "nome": "Energia",
+  "re": "\\b(energ\\w*|elettric\\w*|electric\\w*|rinnovabil\\w*|renewabl\\w*|nuclear\\w*|nucleare)\\b",
+  "app": "un calcolatore di costi ed emissioni dell’energia per famiglie"
+ },
+ {
+  "id": "salute",
+  "nome": "Salute",
+  "re": "\\b(salute|health\\w*|medic\\w*|patients?|pazient\\w*|clinic\\w*|diseases?|malatti\\w*|vaccin\\w*|ospedal\\w*|hospitals?|cancer|tumor\\w*)\\b",
+  "app": "una scheda che separa le prove solide dalle promesse sui temi di salute"
+ },
+ {
+  "id": "regole",
+  "nome": "Regole",
+  "re": "\\b(act|regolament\\w*|regulation\\w*|legge|leggi|laws?|direttiv\\w*|directives?|bans?|divieto|rules|compliance|governance|consultazion\\w*|call for evidence|designates?)\\b",
+  "app": "un tracciatore delle regole UE: cosa entra in vigore, quando, per chi"
+ },
+ {
+  "id": "sicurezza",
+  "nome": "Sicurezza digitale",
+  "re": "\\b(cyber\\w*|security|sicurezza|ransomware|frod\\w*|fraud\\w*|scams?|truff\\w*|attacc\\w*|attacks?)\\b",
+  "app": "un allenatore anti-truffa con esempi reali e verificati"
+ },
+ {
+  "id": "mercati",
+  "nome": "Piattaforme e mercati",
+  "re": "\\b(cloud|digital markets|antitrust|concorrenza|competition|big tech|platforms?|piattaform\\w*|gatekeepers?)\\b",
+  "app": "una mappa di chi controlla le piattaforme che usi ogni giorno"
+ },
+ {
+  "id": "sovranita",
+  "nome": "Sovranità tecnologica",
+  "re": "\\b(sovran\\w*|sovereign\\w*|chips?|semicondutt\\w*|semiconductor\\w*|quantum|quantistic\\w*|strategic autonomy)\\b",
+  "app": "un indice della dipendenza tecnologica europea, aggiornato"
+ },
+ {
+  "id": "soldi",
+  "nome": "Soldi e pagamenti",
+  "re": "\\b(pagament\\w*|payments?|euro digitale|digital euro|banc\\w*|banks?|financ\\w*|finanz\\w*|crypto\\w*|cripto\\w*|fees?|commission\\w* nascost\\w*|prezz\\w*|prices?)\\b",
+  "app": "un rivelatore di costi nascosti nei pagamenti"
+ },
+ {
+  "id": "informazione",
+  "nome": "Informazione",
+  "re": "\\b(disinformazion\\w*|misinformation|disinformation|fake|deepfakes?|nudif\\w*|giornalis\\w*|journalis\\w*|media)\\b",
+  "app": "un verificatore di immagini e notizie con le fonti ufficiali"
+ },
+ {
+  "id": "pa",
+  "nome": "Stato digitale",
+  "re": "\\b(e-government|pubblica amministrazione|public administration|it-wallet|wallet|identita digitale|spid|servizi pubblici|public services)\\b",
+  "app": "una guida ai servizi pubblici digitali che si aggiorna da sola"
+ },
+ {
+  "id": "copyright",
+  "nome": "Diritto d’autore",
+  "re": "\\b(copyright|diritto d.autore|infringement|plagi\\w*|licenz\\w*|licens\\w*)\\b",
+  "app": "un controllo delle licenze per chi pubblica contenuti"
+ },
+ {
+  "id": "pace",
+  "nome": "Pace e sicurezza",
+  "re": "\\b(pace|peace|guerr\\w*|wars?|conflict\\w*|conflitt\\w*|military|militar\\w*|difesa|defen[cs]e|armi|weapons?|nazioni unite|united nations)\\b",
+  "app": "una cronologia verificata dei fatti, fonte per fonte"
+ },
+ {
+  "id": "migrazione",
+  "nome": "Migrazioni",
+  "re": "\\b(migra\\w*|refugees?|rifugiat\\w*|asilo|asylum)\\b",
+  "app": "una mappa dei dati ufficiali sulle migrazioni, senza slogan"
+ },
+ {
+  "id": "divari",
+  "nome": "Divari",
+  "re": "\\b(disuguaglian\\w*|inequalit\\w*|povert\\w*|poverty|divari\\w*|gaps?|gender|discrimin\\w*)\\b",
+  "app": "un misuratore di divari tra territori e gruppi, con i dati Istat ed Eurostat"
+ },
+ {
+  "id": "dati",
+  "nome": "Dati e misure",
+  "re": "\\b(dataset\\w*|statistic\\w*|istat|eurostat|open data|dati aperti|survey|indagin\\w*|classific\\w*|ranking|index|indice)\\b",
+  "app": "un cruscotto che rifà i conti delle notizie con i dati aperti"
+ }
+]
