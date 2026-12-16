@@ -33,4 +33,4 @@ La Watchtower è una pagina web che gira dentro Claude (artifact). Usa i servizi
 - Permesso `mcp` ristretto a un solo strumento (`fire_trigger`) di un solo connettore: l'app può avviare la Redazione, non creare, cambiare o cancellare attività.
 - Ordini limitati per lunghezza, agenti e compiti a elenco chiuso, un avvio al minuto.
 - Database privato (lettura e scrittura solo del proprietario).
-- Test automatici a ogni push: scena, pannelli, voce, ordini, nessun errore, nessuna richiesta esterna; CodeQL e Dependabot sul repo.
+- Test automatici a ogni push: scena, pannelli, voce, ordini, nessun errore, nessuna richiesta esterna; controllo dei segreti e Dependabot sul repo privato; CodeQL sulla vetrina pubblica (scelta del Direttore: solo strumenti gratuiti, e sui repo privati personali CodeQL non lo è).
