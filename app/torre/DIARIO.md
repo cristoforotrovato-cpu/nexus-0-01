@@ -146,3 +146,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Radar: filtri per campo, con colore e numero di schede; ogni scheda porta il campo. I terremoti si accendono sul globo nel punto vero.
 - Prima ronda allargata: 161 novità, 47 schede nel Radar.
 - Punteggio 53 (+3).
+
+## v15.2 — 16/12/2026 — librerie dentro l'app
+- three.js 0.169.0 (con gli effetti di post-produzione) e satellite.js 5.0.0 ora stanno in `prova/lib/`, prese dai pacchetti ufficiali npm, con licenze e impronte SHA-256 (`lib/README.md`).
+- L'app non scarica più codice da CDN esterni: meno superficie d'attacco, nessuna dipendenza da jsdelivr. Prova con ogni richiesta esterna bloccata: zero richieste, zero errori.
+- Resta il riquadro rosso che mostra a schermo eventuali errori.
