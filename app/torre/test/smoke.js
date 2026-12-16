@@ -128,6 +128,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     // Plancia: Oggi, Paper, Studio, Salute
     await p.evaluate(() => document.body.classList.remove('open', 'incall')); await p.waitForTimeout(600);
     await p.click('#pbtn'); await p.waitForTimeout(800);
+    await p.waitForFunction(() => { const b = document.querySelector('#plist .tile b'); return b && b.textContent === '2'; }, null, { timeout: 8000 }).catch(() => {});
     const dd = await p.locator('#plist .tile').first().locator('b').textContent();
     prova('la plancia «Oggi» mostra cosa ti aspetta', await p.evaluate(() => document.body.classList.contains('pla')) && dd === '2', `da decidere ${dd}`);
     await p.screenshot({ path: path.join(OUT, '5-plancia-oggi.png') });
