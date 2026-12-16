@@ -137,3 +137,12 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Riga dei crediti sotto l'invito (NASA, HYG, CelesTrak).
 - La ronda del lunedì ora aggiorna anche nuvole e ISS (`strumenti/terra/`).
 - Punteggio 50 (+4).
+
+## v15 — 16/12/2026 — volti centrati e 42 fonti in 11 campi
+- Richiesta del Direttore: volti centrati e mai tagliati; la Watchtower deve guardare oltre IA ed economia, verso geologia, biologia, medicina, sviluppo, guerra, capitalismo, cultura e diritti, usando fonti pubbliche, gratuite e rispettose della privacy.
+- Volti: l'inquadratura di ogni agente (in sala e in chiamata) si centra sui punti reali di occhi e bocca; in «Volto» lo zoom scende da 1,55 a 1,25 e si centra su tutta la testa, così capelli e mento restano dentro.
+- Ronda: da 11 a 42 fonti ufficiali in 11 campi (catalogo `strumenti/ronda/fonti.json`); tutte rispondono. 14 provate e scartate, con il motivo nel README.
+- Privacy: solo titolo, link, data e fonte; mai nomi di autori o abstract.
+- Radar: filtri per campo, con colore e numero di schede; ogni scheda porta il campo. I terremoti si accendono sul globo nel punto vero.
+- Prima ronda allargata: 161 novità, 47 schede nel Radar.
+- Punteggio 53 (+3).

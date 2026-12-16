@@ -1,0 +1,422 @@
+[
+ {
+  "campo": "digitale",
+  "nome": "Commissione UE · Strategia digitale",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://digital-strategy.ec.europa.eu/en/rss.xml",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "digitale",
+  "nome": "AgID",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://www.agid.gov.it/it/rss.xml",
+  "filtro": null,
+  "licenza": "PA italiana"
+ },
+ {
+  "campo": "digitale",
+  "nome": "arXiv · Computer e società",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/cs.CY",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "digitale",
+  "nome": "CORDIS · Risultati ricerca UE",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://cordis.europa.eu/search?q=contenttype%3D%27article%27%20AND%20language%3D%27en%27&format=rss&p=1&num=30&srt=/article/contentUpdateDate:decreasing",
+  "filtro": "DIGITALE",
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "digitale",
+  "nome": "GitHub · Strumenti open source",
+  "canale": "strumento",
+  "agente": "lucien",
+  "tipo": "gh",
+  "url": "govtech digital-public-goods open-data digital-transformation",
+  "filtro": null,
+  "licenza": "solo progetti con licenza"
+ },
+ {
+  "campo": "digitale",
+  "nome": "arXiv · Intelligenza artificiale",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/cs.AI",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "dati",
+  "nome": "Istat",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "rss",
+  "url": "https://www.istat.it/feed/",
+  "filtro": null,
+  "licenza": "CC BY 4.0"
+ },
+ {
+  "campo": "dati",
+  "nome": "Eurostat · Notizie",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "rss",
+  "url": "https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_state=maximized&p_p_mode=view&p_p_resource_id=atom&_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_EURNEW",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "dati",
+  "nome": "data.europa.eu · Nuovi dataset",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "deu",
+  "url": "https://data.europa.eu/api/hub/search/search?limit=30&sort=issued%2Bdesc&q=digital",
+  "filtro": null,
+  "licenza": "portale UE"
+ },
+ {
+  "campo": "dati",
+  "nome": "dati.gov.it · Nuovi dataset",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "ckan",
+  "url": "https://www.dati.gov.it/opendata/api/3/action/package_search?rows=100&sort=metadata_created%20desc",
+  "filtro": "DIGITALE",
+  "licenza": "portale PA"
+ },
+ {
+  "campo": "scienza",
+  "nome": "OpenAlex · Ricerca più citata della settimana",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "openalex",
+  "url": "https://api.openalex.org/works?filter=from_publication_date:{DA},is_oa:true,type:article&sort=cited_by_count:desc&per-page=25",
+  "filtro": null,
+  "licenza": "CC0"
+ },
+ {
+  "campo": "scienza",
+  "nome": "DOAJ · Riviste ad accesso aperto",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "doaj",
+  "url": "https://doaj.org/api/search/articles/bibjson.year:{ANNO}?pageSize=25&sort=created_date:desc",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "scienza",
+  "nome": "Zenodo · Pubblicazioni aperte",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "zenodo",
+  "url": "https://zenodo.org/api/records?sort=mostrecent&size=25&type=publication",
+  "filtro": null,
+  "licenza": "CERN, metadati CC0"
+ },
+ {
+  "campo": "terra",
+  "nome": "USGS · Terremoti significativi",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "usgs",
+  "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson",
+  "filtro": null,
+  "licenza": "dominio pubblico USA"
+ },
+ {
+  "campo": "terra",
+  "nome": "INGV · Terremoti in Italia (M≥4)",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "ingv",
+  "url": "https://webservices.ingv.it/fdsnws/event/1/query?starttime={DA}&minmag=4&format=text&limit=20",
+  "filtro": null,
+  "licenza": "CC BY 4.0"
+ },
+ {
+  "campo": "terra",
+  "nome": "GDACS · Allerte disastri (ONU-UE)",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://www.gdacs.org/xml/rss.xml",
+  "filtro": "ORANGE|RED|Orange|Red",
+  "licenza": "ONU/Commissione UE"
+ },
+ {
+  "campo": "terra",
+  "nome": "Copernicus · Clima",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://climate.copernicus.eu/rss.xml",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "terra",
+  "nome": "arXiv · Geofisica e atmosfera",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/physics.geo-ph+physics.ao-ph",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "vita",
+  "nome": "bioRxiv · Biologia",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "biorxiv",
+  "url": "https://api.biorxiv.org/details/biorxiv/{DA7}/{OGGI}/0",
+  "filtro": null,
+  "licenza": "preprint, metadati aperti"
+ },
+ {
+  "campo": "vita",
+  "nome": "PLOS ONE",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://journals.plos.org/plosone/feed/atom",
+  "filtro": null,
+  "licenza": "CC BY"
+ },
+ {
+  "campo": "vita",
+  "nome": "arXiv · Biologia quantitativa",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/q-bio",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "vita",
+  "nome": "GBIF · Nuovi dati sulla biodiversità",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "gbif",
+  "url": "https://api.gbif.org/v1/dataset?limit=20",
+  "filtro": null,
+  "licenza": "CC0/CC BY"
+ },
+ {
+  "campo": "salute",
+  "nome": "ECDC · Malattie e prevenzione",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "salute",
+  "nome": "EMA · Farmaci",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://www.ema.europa.eu/en/news.xml",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "salute",
+  "nome": "medRxiv · Medicina",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "biorxiv",
+  "url": "https://api.biorxiv.org/details/medrxiv/{DA7}/{OGGI}/0",
+  "filtro": null,
+  "licenza": "preprint, metadati aperti"
+ },
+ {
+  "campo": "salute",
+  "nome": "Europe PMC · Biomedicina ad accesso aperto",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=OPEN_ACCESS:y%20AND%20FIRST_PDATE:%5B{DA}%20TO%20{OGGI}%5D%20AND%20(digital%20OR%20%22artificial%20intelligence%22%20OR%20%22public%20health%22)&format=json&pageSize=25&sort=CITED%20desc",
+  "filtro": null,
+  "licenza": "EMBL-EBI"
+ },
+ {
+  "campo": "salute",
+  "nome": "ClinicalTrials.gov · Sperimentazioni digitali",
+  "canale": "dato",
+  "agente": "pascal",
+  "tipo": "trials",
+  "url": "https://clinicaltrials.gov/api/v2/studies?pageSize=20&sort=StudyFirstPostDate:desc&query.term=%22artificial%20intelligence%22%20OR%20digital%20OR%20telemedicine",
+  "filtro": null,
+  "licenza": "NIH, dominio pubblico"
+ },
+ {
+  "campo": "sviluppo",
+  "nome": "BCE · Comunicati",
+  "canale": "notizia",
+  "agente": "pascal",
+  "tipo": "rss",
+  "url": "https://www.ecb.europa.eu/rss/press.html",
+  "filtro": null,
+  "licenza": "© BCE, riuso con fonte"
+ },
+ {
+  "campo": "sviluppo",
+  "nome": "arXiv · Economia",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/econ.GN",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "sviluppo",
+  "nome": "arXiv · Fisica dei sistemi sociali",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/physics.soc-ph",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "pace",
+  "nome": "ONU · Notizie",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+  "filtro": null,
+  "licenza": "ONU"
+ },
+ {
+  "campo": "pace",
+  "nome": "SIPRI · Pace e armamenti",
+  "canale": "ricerca",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://www.sipri.org/rss/combined.xml",
+  "filtro": null,
+  "licenza": "SIPRI"
+ },
+ {
+  "campo": "diritti",
+  "nome": "FRA · Agenzia UE per i diritti fondamentali",
+  "canale": "ricerca",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://fra.europa.eu/en/rss.xml",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "diritti",
+  "nome": "EDPB · Protezione dei dati UE",
+  "canale": "notizia",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://www.edpb.europa.eu/feed/news_en",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "diritti",
+  "nome": "Garante privacy",
+  "canale": "notizia",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://www.garanteprivacy.it/o/gpdp-rss/rss?t=news",
+  "filtro": null,
+  "licenza": "PA italiana"
+ },
+ {
+  "campo": "istituzioni",
+  "nome": "EUR-Lex · Nuova legislazione UE",
+  "canale": "norma",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162",
+  "filtro": "STRETTO",
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "istituzioni",
+  "nome": "Parlamento europeo · Comunicati",
+  "canale": "notizia",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "istituzioni",
+  "nome": "Gazzetta Ufficiale · Serie generale",
+  "canale": "norma",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://www.gazzettaufficiale.it/rss/SG",
+  "filtro": null,
+  "licenza": "PA italiana"
+ },
+ {
+  "campo": "istituzioni",
+  "nome": "Governo italiano · Comunicati",
+  "canale": "notizia",
+  "agente": "cassius",
+  "tipo": "rss",
+  "url": "https://www.governo.it/it/rss.xml",
+  "filtro": null,
+  "licenza": "CC BY 4.0"
+ },
+ {
+  "campo": "cultura",
+  "nome": "SocArXiv · Scienze sociali",
+  "canale": "ricerca",
+  "agente": "ambrose",
+  "tipo": "osf",
+  "url": "https://api.osf.io/v2/preprints/?filter[provider]=socarxiv&filter[date_created][gte]={DA}&sort=-date_created&page[size]=25",
+  "filtro": null,
+  "licenza": "preprint, CC BY"
+ },
+ {
+  "campo": "cultura",
+  "nome": "arXiv · Biblioteche e archivi digitali",
+  "canale": "ricerca",
+  "agente": "ambrose",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/cs.DL",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ },
+ {
+  "campo": "cultura",
+  "nome": "arXiv · Storia e filosofia della scienza",
+  "canale": "ricerca",
+  "agente": "ambrose",
+  "tipo": "rss",
+  "url": "https://rss.arxiv.org/rss/physics.hist-ph",
+  "filtro": null,
+  "licenza": "metadati CC0"
+ }
+]
