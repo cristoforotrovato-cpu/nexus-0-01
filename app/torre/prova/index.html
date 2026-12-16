@@ -61,12 +61,12 @@ body.menu #menu{transform:none;opacity:1;pointer-events:auto}
 #perf{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
 .note{padding:8px 16px 6px;font-size:12px;color:var(--mut)}
 #hb{display:flex;gap:8px}
-#rbtn{position:relative}#rbtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty{display:none}
-#radar,#prof{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
-body.radar #radar,body.prof #prof{transform:none}
-#radar .hd,#prof .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
-#radar h2,#prof h2{margin:0;font:700 26px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
-#rdone,#pdone{border:0;background:none;color:#0a84ff;font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
+#rbtn,#dbtn{position:relative}#rbtn b,#dbtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty,#dbtn b:empty{display:none}#dbtn b{background:#0a84ff}
+#radar,#prof,#dec{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
+body.radar #radar,body.prof #prof,body.dec #dec{transform:none}
+#radar .hd,#prof .hd,#dec .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
+#radar h2,#prof h2,#dec h2{margin:0;font:700 26px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
+#rdone,#pdone,#ddone{border:0;background:none;color:#0a84ff;font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
 #rsub{padding:2px 16px 10px;color:var(--mut);font-size:13px}
 #rseg{flex:none;min-height:46px;box-sizing:border-box;overflow-y:hidden;display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent)}
 #rseg::-webkit-scrollbar{display:none}
@@ -89,6 +89,20 @@ body.radar #radar,body.prof #prof{transform:none}
 #pimg{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:18px;aspect-ratio:1/2;object-fit:cover;background:#0b1520}
 #prole{padding:2px 16px 10px;color:var(--mut);font-size:15px}
 #ptxt{font-size:15px;line-height:1.45;color:#d7e6f2;margin:14px 4px 0}
+#dsub{padding:2px 16px 12px;color:var(--mut);font-size:13px}
+#dlist{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:10px;align-content:start}
+#dlist h4{margin:14px 4px 2px;font-size:13px;font-weight:600;color:var(--mut)}
+.card .tp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64d2ff;margin-bottom:2px}
+.card .ac .si{background:#30d158;color:#04140a}.card .ac .no{background:rgba(255,255,255,.12)}
+.card.fatta{opacity:.62}.card.fatta h3{font-size:15px}
+.card .stato{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:36px}
+#temi{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;align-items:center}
+#temi .tm{display:inline-flex;align-items:center;gap:4px;min-height:32px;border-radius:999px;padding:0 4px 0 12px;background:rgba(255,214,10,.16);color:#ffd60a;font-size:14px;font-weight:600}
+#temi .tm button{border:0;background:none;color:inherit;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+#temi form{display:flex;gap:6px;flex:1;min-width:200px}
+#temi input{flex:1;min-width:0;min-height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;font-size:15px}
+#temi form button{min-height:34px;border-radius:999px;border:0;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.card .tt{display:inline-block;margin-left:6px;color:#ffd60a;font-weight:600}
 .vuoto{color:var(--mut);text-align:center;padding:30px 10px;font-size:15px}
 #call{position:fixed;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translate(-50%,-8px) scale(.96);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:5px 5px 5px 14px;border-radius:24px;transition:opacity .3s,transform .45s var(--ease)}
 body.incall #call{opacity:1;transform:translate(-50%,0);pointer-events:auto}body.incall #seg{opacity:0;pointer-events:none!important;visibility:hidden}
@@ -106,7 +120,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <body>
 <div id="stage"><canvas id="cv" aria-label="Sala comune 3D con i sette agenti"></canvas><div id="load">Carico la sala…</div></div>
 <header><div><h1>Watchtower</h1><button id="tag" type="button" aria-label="Apri la scheda dell'agente">Sala comune</button></div>
-<div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
+<div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="dbtn" class="round glass" type="button" aria-label="Da decidere: le proposte che aspettano il tuo sì"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
 <div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
 <div id="call" class="glass" role="group" aria-label="Chiamata in corso"><i></i><span id="cname">Filo</span><span id="ctime">00:00</span><button id="cvolto" type="button" aria-pressed="false">Volto</button><button id="cend" type="button" aria-label="Termina la chiamata"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button></div>
 <div id="hint">Tocca un satellite o un nome per chiamare un agente<small id="cred">Terra: NASA Blue Marble · Stelle: catalogo HYG</small></div>
@@ -120,8 +134,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 </div>
 <section id="radar" class="glass" aria-label="Radar" aria-hidden="true"><div class="hd"><h2>Radar</h2><button id="rdone" type="button">Fine</button></div>
 <div id="rsub">Nessuna ronda ancora.</div>
-<div id="rseg" role="group" aria-label="Filtra per campo"></div>
+<div id="temi" aria-label="Temi da seguire"></div><div id="rseg" role="group" aria-label="Filtra per campo"></div>
 <div id="rlist"></div></section>
+<section id="dec" class="glass" aria-label="Da decidere" aria-hidden="true"><div class="hd"><h2>Da decidere</h2><button id="ddone" type="button">Fine</button></div><div id="dsub">Nulla parte senza il tuo sì.</div><div id="dlist"></div></section>
 <section id="prof" class="glass" aria-label="Scheda dell'agente" aria-hidden="true"><div class="hd"><h2 id="pname">Filo</h2><button id="pdone" type="button">Fine</button></div>
 <div id="prole"></div><div class="pbody"><img id="pimg" alt="" loading="lazy"><p id="ptxt"></p></div></section>
 <div id="dock"><div id="ags" class="glass" role="group" aria-label="Agenti"></div></div>
@@ -166,7 +181,7 @@ $('#t').addEventListener('focus',()=>{if((hist[cur]||[]).length)openSheet(true)}
 $('#t').addEventListener('input',e=>{$('#send').disabled=!e.target.value.trim();e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
 $('#more').onclick=e=>{e.stopPropagation();const o=!D.classList.contains('menu');D.classList.toggle('menu',o);$('#more').setAttribute('aria-expanded',o)};
 document.addEventListener('pointerdown',e=>{if(D.classList.contains('menu')&&!e.target.closest('#menu,#more')){D.classList.remove('menu');$('#more').setAttribute('aria-expanded',false)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false);D.classList.remove('radar','prof')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){D.classList.remove('menu');openSheet(false);D.classList.remove('radar','prof','dec')}});
 const BIO={filo:'Coordina la redazione: brief, prime stesure, sintesi. Corre da una scrivania all\'altra con la cartellina stretta al petto. Non firma mai il verdetto finale.',
  lucien:'Va sul campo a cercare fonti primarie e dati ufficiali. Torna sempre con più materiale del richiesto, la sciarpa ancora al vento.',
  cassius:'Verifica fonti, numeri, date e citazioni. Il suo timbro rosso dice APPROVED o EDITABILE. Non alza mai la voce.',
@@ -736,26 +751,59 @@ function applyTorre(T){if(!T||typeof T!=='object')return;
  const c={lavora:0,attende:0};AGS.forEach(A=>{if(A.st in c)c[A.st]++});SUM=`${c.lavora} al lavoro · ${c.attende} ${c.attende===1?'aspetta':'aspettano'} te`+(T.aggiornato?` · ${T.aggiornato}`:'');stato=STN[focus].st;tag()}
 // ---- radar: le novità della ronda sui canali ufficiali ----
 let RDR=null,rflt='',RICH=new Set();const AGC=k=>'#'+AG[k].col.toString(16).padStart(6,'0');
-const openRadar=o=>{D.classList.toggle('radar',o);$('#radar').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu');openSheet(false)}};
+const openRadar=o=>{D.classList.toggle('radar',o);$('#radar').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','dec');openSheet(false)}};
 $('#rbtn').onclick=()=>openRadar(true);$('#rdone').onclick=()=>openRadar(false);
 const CAMPI={digitale:['Digitale e IA','#64d2ff'],dati:['Dati','#5e5ce6'],scienza:['Scienza','#bf5af2'],terra:['Terra','#ff9f0a'],vita:['Vita','#30d158'],salute:['Salute','#ff375f'],sviluppo:['Economia','#ffd60a'],pace:['Pace e guerra','#ff453a'],diritti:['Diritti','#ff9fb2'],istituzioni:['Istituzioni','#ac8e68'],cultura:['Cultura','#66d4cf']};
 const campo=x=>CAMPI[x.campo]?x.campo:'digitale';
 $('#rseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;rflt=b.dataset.c;renderRadar()};
-function renderSeg(sc){const S=$('#rseg');S.textContent='';const n={};for(const x of sc)n[campo(x)]=(n[campo(x)]||0)+1;
- for(const [k,lab] of [['','Tutto'],...Object.keys(CAMPI).filter(k=>n[k]).map(k=>[k,CAMPI[k][0]])]){const b=document.createElement('button');b.type='button';b.dataset.c=k;b.setAttribute('aria-pressed',k===rflt);
-  if(k){const i=document.createElement('i');b.style.setProperty('--k',CAMPI[k][1]);b.append(i)}b.append(lab);const sm=document.createElement('small');sm.textContent=k?n[k]:sc.length;b.append(sm);S.append(b)}}
+function renderSeg(sc){const S=$('#rseg');S.textContent='';const n={};for(const x of sc){n[campo(x)]=(n[campo(x)]||0)+1;if(temiDi(x).length)n['★']=(n['★']||0)+1}
+ if(rflt==='★'&&!n['★'])rflt='';
+ for(const [k,lab] of [['','Tutto'],...(n['★']?[['★','★ I miei temi']]:[]),...Object.keys(CAMPI).filter(k=>n[k]).map(k=>[k,CAMPI[k][0]])]){const b=document.createElement('button');b.type='button';b.dataset.c=k;b.setAttribute('aria-pressed',k===rflt);
+  if(k&&CAMPI[k]){const i=document.createElement('i');b.style.setProperty('--k',CAMPI[k][1]);b.append(i)}b.append(lab);const sm=document.createElement('small');sm.textContent=k?n[k]:sc.length;b.append(sm);S.append(b)}}
 function renderRadar(){const L=$('#rlist');L.textContent='';const sc=(RDR&&RDR.schede)||[];renderSeg(sc);$('#rbtn b').textContent=sc.length?String(sc.length):'';
  if(RDR)$('#rsub').textContent=`Ronda del ${RDR.giro} · ${RDR.fonti} fonti ufficiali · ${RDR.letti} novità lette · ${sc.length} scelte`;
- const v=sc.filter(x=>!rflt||campo(x)===rflt);if(!v.length){const d=document.createElement('div');d.className='vuoto';d.textContent=RDR?'Niente in questa sezione.':'La prima ronda non è ancora arrivata.';L.append(d);return}
+ const v=sc.filter(x=>!rflt||(rflt==='★'?temiDi(x).length>0:campo(x)===rflt)).map((x,i)=>[x,i]).sort((a,b)=>(temiDi(b[0]).length>0)-(temiDi(a[0]).length>0)||a[1]-b[1]).map(a=>a[0]);if(!v.length){const d=document.createElement('div');d.className='vuoto';d.textContent=RDR?'Niente in questa sezione.':'La prima ronda non è ancora arrivata.';L.append(d);return}
  for(const x of v){const c=document.createElement('article');c.className='card';const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:''} · ${x.fonte} · ${String(x.data).split('-').reverse().join('/')}`;mt.append(i,sp);const cp=document.createElement('div');cp.className='cp';cp.style.setProperty('--k',CAMPI[campo(x)][1]);cp.textContent=CAMPI[campo(x)][0];
-  const h=document.createElement('h3');h.textContent=x.titolo;const pp=document.createElement('p');pp.textContent=x.perche;const ac=document.createElement('div');ac.className='ac';
+  const h=document.createElement('h3');h.textContent=x.titolo;{const tt=temiDi(x);if(tt.length){const sp=document.createElement('span');sp.className='tt';sp.textContent='★ '+tt.join(', ');h.append(sp)}}const pp=document.createElement('p');pp.textContent=x.perche;const ac=document.createElement('div');ac.className='ac';
   if(/^https:\/\//.test(x.link)){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Apri la fonte ↗';ac.append(a)}
   const b=document.createElement('button');b.type='button';const on=RICH.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'In coda ✓':'Approfondisci';
   b.onclick=async()=>{if(RICH.has(x.id))return;const db=await use('db');if(!db){b.textContent='Serve l’accesso';return}try{await db.doc('richieste/'+x.id).set({titolo:x.titolo,link:x.link,fonte:x.fonte,agente:x.agente,quando:new Date().toISOString(),stato:'da fare'});RICH.add(x.id);b.setAttribute('aria-pressed',true);b.textContent='In coda ✓'}catch(e){b.textContent='Riprova'}};
   ac.append(b);c.append(cp,mt,h,pp,ac);L.append(c)}}
 async function loadRadar(){const db=await use('db');if(!db)return;try{const [sn,rq]=await Promise.all([db.doc('torre/radar').get(),db.collection('richieste').get().catch(()=>null)]);if(rq)for(const d of rq.docs)RICH.add(d.id);if(sn.exists){RDR=sn.data();renderRadar();setPings()}}catch(e){}}
-renderRadar();
-const LOADALL=()=>{loadTorre();loadRadar()};
+// TEMI DA SEGUIRE: privati, nel database dell'app (torre/temi). Un tema è un nome e, dopo le virgole, altre parole che lo indicano.
+let TEMI=[],temiJ='[]';
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const temiDi=x=>{const tx=' '+norm(x.titolo+' '+(x.perche||'')+' '+x.fonte)+' ';return TEMI.filter(t=>(t.parole||[t.nome]).some(p=>{const q=norm(p).trim();return q.length>1&&new RegExp('(^|[^a-z0-9])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)').test(tx)})).map(t=>t.nome)};
+function renderTemi(){const B=$('#temi');B.textContent='';
+ for(const t of TEMI){const c=document.createElement('span');c.className='tm';c.append('★ '+t.nome);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Smetti di seguire '+t.nome);x.onclick=()=>salvaTemi(TEMI.filter(y=>y.id!==t.id));c.append(x);B.append(c)}
+ const f=document.createElement('form');const i=document.createElement('input');i.placeholder=TEMI.length?'Segui un altro tema':'Segui un tema, es. AI Act, Calabria';i.maxLength=80;i.setAttribute('aria-label','Nuovo tema da seguire');i.enterKeyHint='done';
+ const b=document.createElement('button');b.type='submit';b.textContent='Segui';f.append(i,b);
+ f.onsubmit=e=>{e.preventDefault();const p=i.value.split(',').map(z=>z.trim()).filter(z=>z.length>1).slice(0,6);if(!p.length||TEMI.length>=12)return;salvaTemi([...TEMI,{id:Date.now().toString(36),nome:p[0].slice(0,40),parole:p.map(z=>z.slice(0,40))}])};B.append(f)}
+async function salvaTemi(l){const db=await use('db');TEMI=l;temiJ=JSON.stringify(l);renderTemi();renderRadar();if(!db)return;try{await db.doc('torre/temi').set({lista:l,aggiornato:new Date().toISOString()})}catch(e){}}
+async function loadTemi(){const db=await use('db');if(!db)return;try{const sn=await db.doc('torre/temi').get();const l=sn.exists&&Array.isArray(sn.data().lista)?sn.data().lista:[];const j=JSON.stringify(l);if(j!==temiJ){TEMI=l;temiJ=j;renderTemi();renderRadar()}}catch(e){}}
+renderTemi();renderRadar();
+
+// DA DECIDERE: le proposte degli agenti aspettano il sì del Direttore (collezione decisioni). L'app registra la scelta; la esegue la sessione successiva.
+let DEC=[];const TIPI={ciclo:'Proposta di ciclo',post:'Bozza di post',decisione:'Decisione',fonte:'Nuova fonte'};
+const openDec=o=>{D.classList.toggle('dec',o);$('#dec').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar');openSheet(false)}};
+$('#dbtn').onclick=()=>openDec(true);$('#ddone').onclick=()=>openDec(false);
+const giorno=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})};
+function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x=>x.stato==='attesa');$('#dbtn b').textContent=att.length?String(att.length):'';
+ $('#dsub').textContent=att.length?`${att.length} in attesa · nulla parte senza il tuo sì`:'Niente in attesa. Nulla parte senza il tuo sì.';
+ const card=x=>{const c=document.createElement('article');c.className='card'+(x.stato==='attesa'?'':' fatta');const tp=document.createElement('div');tp.className='tp';tp.textContent=TIPI[x.tipo]||'Proposta';
+  const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.quando)}`;mt.append(i,sp);
+  const h=document.createElement('h3');h.textContent=x.titolo;const p=document.createElement('p');p.textContent=x.testo||'';const ac=document.createElement('div');ac.className='ac';
+  if(/^https:\/\//.test(x.link||'')){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Apri ↗';ac.append(a)}
+  const scegli=async(st,btn)=>{const db=await use('db');if(!db){btn.textContent='Serve l’accesso';return}const {id,...dati}=x;const nuovo={...dati,stato:st,deciso:st==='attesa'?null:new Date().toISOString()};try{await db.doc('decisioni/'+id).set(nuovo);Object.assign(x,nuovo);renderDec()}catch(e){btn.textContent='Riprova'}};
+  if(x.stato==='attesa'){const si=document.createElement('button');si.type='button';si.className='si';si.textContent=x.si||'Sì';si.onclick=()=>scegli('si',si);const no=document.createElement('button');no.type='button';no.className='no';no.textContent=x.no||'No';no.onclick=()=>scegli('no',no);ac.append(si,no)}
+  else{const st=document.createElement('span');st.className='stato';st.textContent=(x.stato==='si'?'Sì ✓':x.stato==='no'?'No':x.stato==='fatta'?'Fatto ✓':x.stato)+(x.deciso?' · '+giorno(x.deciso):'');ac.append(st);
+   if(x.stato==='si'||x.stato==='no'){const u=document.createElement('button');u.type='button';u.textContent='Annulla';u.onclick=()=>scegli('attesa',u);ac.append(u)}}
+  c.append(tp,mt,h,p,ac);return c};
+ if(!DEC.length){const d=document.createElement('div');d.className='vuoto';d.textContent='Le proposte degli agenti arriveranno qui.';L.append(d);return}
+ for(const x of att)L.append(card(x));const fatte=DEC.filter(x=>x.stato!=='attesa').slice(0,10);if(fatte.length){const h=document.createElement('h4');h.textContent='Decise';L.append(h);for(const x of fatte)L.append(card(x))}}
+async function loadDec(){const db=await use('db');if(!db)return;try{const q=await db.collection('decisioni').get();DEC=q.docs.map(d=>({id:d.id,...(typeof d.data==='function'?d.data():d.data)})).filter(x=>x&&x.titolo).sort((a,b)=>String(b.quando||'').localeCompare(String(a.quando||'')));renderDec()}catch(e){}}
+renderDec();
+const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
 const SEQ=[['lucien','pascal'],['pascal','filo'],['filo','cassius'],['cassius','filo'],['filo','ambrose'],['ambrose','vesper'],['vesper','zephyr'],['zephyr','filo']];let si=0,pk=null,pkT=1.5;

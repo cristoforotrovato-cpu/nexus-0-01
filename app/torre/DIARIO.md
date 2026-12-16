@@ -163,3 +163,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Widget «Watchtower Briefing» (artifact privato): le 3 schede del giorno con il colore del campo e la fonte; ogni scheda apre la fonte ufficiale. Il formato grande aggiunge le novità del giorno per campo. Anche sulla schermata di blocco.
 - Ogni mattina alle 6:43 un'attività programmata legge le novità degli ultimi 2 giorni (`ronda.py --giorni 2`), sceglie 3 schede di campi diversi, scrive `app/torre/briefing/oggi.json`, fa push e manda una notifica al telefono.
 - Il widget legge quel file pubblico ogni ora circa: non serve il connettore degli artifact.
+
+## v16 — 16/12/2026 — coda «Da decidere» e temi da seguire
+- Nuovo pulsante con la spunta: la coda delle decisioni in attesa, con Sì/No e Annulla. Le scelte restano nel database privato; le esegue la sessione successiva. Vedi `CODA.md`.
+- Radar: «＋ Tema» con parole chiave; le schede corrispondenti salgono in cima con la stella e hanno il loro filtro.
+- `ronda.py --temi FILE` marca gli elementi che nominano un tema. Prove: 18/18 sul telefono, 7 test della ronda.

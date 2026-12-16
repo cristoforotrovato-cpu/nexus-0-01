@@ -8,7 +8,7 @@ import ronda  # noqa: E402
 CAMPI = {"digitale", "dati", "scienza", "terra", "vita", "salute", "sviluppo", "pace", "diritti", "istituzioni", "cultura"}
 AGENTI = {"filo", "lucien", "cassius", "ambrose", "pascal", "vesper", "zephyr"}
 TIPI = {"rss", "deu", "ckan", "gh", "openalex", "doaj", "zenodo", "usgs", "ingv", "osf", "biorxiv", "gbif", "europepmc", "trials"}
-CHIAVI = {"id", "fonte", "campo", "canale", "agente", "titolo", "link", "data", "luogo"}
+CHIAVI = {"id", "fonte", "campo", "canale", "agente", "titolo", "link", "data", "luogo", "temi"}
 
 # Risposte finte, una per tipo di fonte. Contengono di proposito nomi di autori: non devono uscire.
 FINTE = {
@@ -75,6 +75,15 @@ class Adattatori(unittest.TestCase):
             self.assertEqual(ronda.leggi("usgs", "https://x")[0][3], [30.46, 100.12])
         with mock.patch.object(ronda, "get", finto_get("rss")):
             self.assertEqual(ronda.leggi("rss", "https://x")[0][3], [45.1, 9.2])
+
+
+class Temi(unittest.TestCase):
+    def test_riconosce_i_temi(self):
+        with mock.patch.object(ronda, "TEMI", [{"nome": "AI Act", "parole": ["AI Act", "intelligenza artificiale"]}, {"nome": "Calabria", "parole": ["Calabria", "Acri"]}]):
+            self.assertEqual(ronda.temi_di("Nuove linee guida sull'AI Act"), ["AI Act"])
+            self.assertEqual(ronda.temi_di("Terremoto M4.1 · 4 km N Acri (CS)"), ["Calabria"])
+            self.assertEqual(ronda.temi_di("L'Intelligenza Artificiale in Calabria"), ["AI Act", "Calabria"])
+            self.assertEqual(ronda.temi_di("Paint act and acrylic"), [])
 
 
 class Privacy(unittest.TestCase):

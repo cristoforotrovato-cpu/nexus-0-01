@@ -24,6 +24,7 @@ FILTRI = {
     "STRETTO": r"digital|artificial intelligence|cyber|data protection|personal data|electronic communications|online platform|semiconductor|interoperab|\bdata act\b",
 }
 FRESCO = 45  # giorni: piu vecchio di cosi non e una novita
+TEMI = []  # temi da seguire (vedi --temi)
 # Privacy: si salvano solo titolo, link, data, fonte (e luogo per eventi naturali).
 # Mai nomi di autori, affiliazioni, abstract o dati di persone.
 
@@ -165,13 +166,35 @@ def leggi(tipo, url):
 
 
 def opzioni():
-    """--giorni N: solo le novita degli ultimi N giorni (briefing). --out FILE: dove scrivere."""
-    global FRESCO, OUT
+    """--giorni N: solo le novita degli ultimi N giorni (briefing). --out FILE: dove scrivere.
+    --temi FILE: i temi da seguire del Direttore ({"lista": [{"nome", "parole"}]}), letti dal database privato
+    dell'app e passati in un file temporaneo: non stanno nel repository."""
+    global FRESCO, OUT, TEMI
     a = sys.argv
     if "--giorni" in a:
         FRESCO = max(1, int(a[a.index("--giorni") + 1]))
     if "--out" in a:
         OUT = os.path.abspath(a[a.index("--out") + 1])
+    if "--temi" in a:
+        with open(a[a.index("--temi") + 1]) as ft:
+            TEMI = [t for t in (json.load(ft).get("lista") or []) if isinstance(t, dict) and t.get("nome")]
+
+
+def norm(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(t).lower()) if unicodedata.category(c) != "Mn")
+
+
+def temi_di(testo):
+    tx = " " + norm(testo) + " "
+    out = []
+    for t in TEMI:
+        for p in t.get("parole") or [t["nome"]]:
+            q = norm(p).strip()
+            if len(q) > 1 and re.search(r"(^|[^a-z0-9])" + re.escape(q) + r"([^a-z0-9]|$)", tx):
+                out.append(t["nome"])
+                break
+    return out
 
 
 def main():
@@ -204,6 +227,9 @@ def main():
             x = {"id": h, "fonte": nome, "campo": fo["campo"], "canale": fo["canale"], "agente": fo["agente"], "titolo": titolo[:220], "link": link, "data": d}
             if luogo:
                 x["luogo"] = luogo
+            tt = temi_di(titolo + " " + nome)
+            if tt:
+                x["temi"] = tt
             nuovi.append(x)
             n += 1
             if n >= MAX:

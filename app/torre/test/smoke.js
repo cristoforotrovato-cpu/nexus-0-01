@@ -27,8 +27,16 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
   const errori = [], esterne = [];
   p.on('pageerror', e => errori.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errori.push(m.text()); });
-  // Database finto: il Radar di esempio, nessuna scrittura reale.
-  await p.addInitScript(d => { window.claude = { use: async n => n === 'db' ? { doc: x => ({ get: async () => ({ exists: x === 'torre/radar', data: () => d }), set: async () => {} }), collection: () => ({ get: async () => ({ docs: [] }) }) } : null }; }, DOC);
+  // Database finto in memoria: il Radar di esempio, 2 decisioni in attesa, nessun tema. Ricorda le scritture.
+  await p.addInitScript(d => {
+    const M = window.__db = new Map([['torre/radar', d],
+      ['decisioni/prova1', { tipo: 'decisione', agente: 'filo', titolo: 'Prima decisione di prova', testo: 'Testo', quando: '2026-12-16T08:00:00Z', stato: 'attesa' }],
+      ['decisioni/prova2', { tipo: 'ciclo', agente: 'zephyr', titolo: 'Seconda proposta di prova', testo: 'Testo', quando: '2026-12-16T07:00:00Z', stato: 'attesa' }]]);
+    const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
+    window.claude = { use: async n => n === 'db' ? {
+      doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
+      collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
+  }, DOC);
   // Ogni richiesta fuori dall'app viene bloccata e contata.
   await p.route(u => !u.href.startsWith(base) && !/^(data|blob):/.test(u.href), r => { esterne.push(r.request().url()); r.abort(); });
 
@@ -50,7 +58,29 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const link = await p.$$eval('#rlist a', a => a.map(x => x.href));
     prova('i link del Radar sono tutti https', link.every(h => h.startsWith('https://')));
     await p.screenshot({ path: path.join(OUT, '2-radar.png') });
+    // Temi da seguire: aggiungo un tema, le schede che lo citano vengono prima e hanno il loro filtro.
+    await p.fill('#temi input', 'Garante, privacy'); await p.click('#temi form button'); await p.waitForTimeout(500);
+    const atteseTema = DOC.schede.filter(x => /garante|privacy/i.test(x.titolo + ' ' + x.perche + ' ' + x.fonte)).length;
+    const chipTema = p.locator('#rseg button', { hasText: 'I miei temi' });
+    prova('un tema nuovo crea il suo filtro', await chipTema.count() === 1 && Number(await chipTema.locator('small').textContent()) === atteseTema, `${atteseTema} schede`);
+    await chipTema.click(); await p.waitForTimeout(300);
+    prova('il filtro del tema mostra solo le sue schede', await p.locator('#rlist .card').count() === atteseTema && await p.locator('#rlist .card .tt').count() === atteseTema);
+    prova('il tema è salvato nel database', await p.evaluate(() => (window.__db.get('torre/temi') || {}).lista?.[0]?.nome === 'Garante'));
+    await p.screenshot({ path: path.join(OUT, '2b-temi.png') });
+    await p.click('#temi .tm button'); await p.waitForTimeout(300);
+    prova('un tema si toglie', await p.evaluate(() => window.__db.get('torre/temi').lista.length === 0) && await chipTema.count() === 0);
     await p.click('#rdone'); await p.waitForTimeout(800);
+
+    // Da decidere: 2 in attesa, un sì viene salvato e si può annullare.
+    prova('il badge conta le decisioni in attesa', (await p.textContent('#dbtn b')) === '2');
+    await p.click('#dbtn'); await p.waitForTimeout(900);
+    await p.screenshot({ path: path.join(OUT, '2c-decidere.png') });
+    await p.locator('#dlist .card').first().locator('button.si').click(); await p.waitForTimeout(400);
+    prova('il sì è salvato nel database', await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'si' && !!window.__db.get('decisioni/prova1').deciso));
+    prova('dopo il sì ne resta 1 in attesa', (await p.textContent('#dbtn b')) === '1');
+    await p.locator('#dlist .card.fatta button').first().click(); await p.waitForTimeout(400);
+    prova('una decisione si può annullare', await p.evaluate(() => window.__db.get('decisioni/prova1').stato === 'attesa') && (await p.textContent('#dbtn b')) === '2');
+    await p.click('#ddone'); await p.waitForTimeout(800);
 
     for (const id of ['cassius', 'lucien']) {
       await p.click(`[data-a=${id}]`); await p.waitForTimeout(3000);

@@ -29,6 +29,7 @@ Il catalogo è in `fonti.json`. Ogni fonte ha i campi campo, nome, canale, agent
 ## Uso
 - `python3 strumenti/ronda/ronda.py` scrive `radar.json` con le novità (tutti i giri: ~150 novità). Con `--segna` le aggiunge anche a `visti.txt`, così la ronda dopo non le ripropone.
 - Una novità è tale se ha meno di 45 giorni (`FRESCO`). Per ogni fonte si prendono al massimo 5 elementi (`MAX`).
+- `--temi FILE` (facoltativo): un JSON `{"lista":[{"nome","parole"}]}`; gli elementi che nominano un tema ricevono `"temi"`. Il file è temporaneo e non va nel repo (vedi `app/torre/CODA.md`).
 - Per aggiungere una fonte basta una voce in `fonti.json`, con un tipo già noto (rss, openalex, doaj, zenodo, usgs, ingv, osf, biorxiv, gbif, europepmc, trials, deu, ckan, gh). Il suo indirizzo va aperto nell'ambiente cloud «nexus-0-01». Negli indirizzi si possono usare `{DA}`, `{DA7}`, `{OGGI}` e `{ANNO}`.
 - Il Direttore preme «Approfondisci» su una scheda: la richiesta va in `richieste/<id>`, e la sessione successiva la propone come ciclo di ricerca.
 
