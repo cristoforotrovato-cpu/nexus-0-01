@@ -257,6 +257,15 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const q2 = await nOrd(), dopo = await p.evaluate(() => JSON.parse(localStorage.getItem('nx-coda') || '[]').length);
     prova('Ordini senza rete: in coda sul telefono, partono da soli al ritorno della rete', inCoda === 1 && q1 === q0 && /1 in attesa/.test(rete2) && q2 === q0 + 1 && dopo === 0, `${q0}→${q1}→${q2}, coda ${inCoda}→${dopo}`);
     prova('Senza rete: avviso e copia locale, senza dati di salute', /Senza rete/.test(rete) && cache.length > 1000 && !/"(passi|hrv|sonno)"/.test(cache), `${Math.round(cache.length / 1024)} KB`);
+    // Salute in Oggi: riga privata con la tendenza, si nasconde con l'occhio
+    if (!(await p.evaluate(() => document.body.classList.contains('pla')))) { await p.click('#pbtn'); await p.waitForTimeout(400); }
+    await p.click('#pseg button:nth-child(1)'); await p.waitForTimeout(800);
+    const so = await p.locator('#plist .riga.sal').textContent();
+    await p.screenshot({ path: path.join(OUT, '16-oggi-salute.png') });
+    await p.locator('#plist .riga.sal .occhio').click(); await p.waitForTimeout(300);
+    const sn2 = await p.locator('#plist .riga.sal').textContent();
+    await p.locator('#plist .riga.sal .occhio').click(); await p.waitForTimeout(300);
+    prova('Salute in Oggi: tendenza della settimana, nascondibile', /Sonno/.test(so) && /Passi/.test(so) && /Nascosta/.test(sn2), so.slice(0, 80));
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);
     // Risparmio energetico manuale

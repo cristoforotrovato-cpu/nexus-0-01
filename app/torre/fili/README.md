@@ -15,7 +15,9 @@ Nell'app le proposte stanno in cima a Plancia → Fili. «Fai partire» crea un 
  "fili":[{"nome":"IA × Regole","segnali":9,"n_fonti":5,"giorni":4,"campi":["…"],"paper_vicino":null,"esempi":[{"fonte":"…","titolo":"…","link":"https://…"}]}],
  "proposte":[{"tipo":"paper|post|carosello|app|strumento|ricerca","titolo":"≤70","filo":"IA × Regole","perche":"≤200","passo":"≤140","agente":"filo","limite":"≤120",
    "opportunita":"≤200","confronti":[{"nome":"…","link":"https://…","cosa_prendere":"… (licenza)","cosa_no":"…"}],
-   "brevetto":{"potenziale":"alto|medio|basso|no","perche":"≤160","anteriorita":["https://…"]},"etica":"≤160"}]}
+   "brevetto":{"potenziale":"alto|medio|basso|no","perche":"≤160","anteriorita":["https://…"]},"etica":"≤160","segnale":{"fonte":"EPO|EIC","titolo":"…","link":"https://…"}}]}
 ```
+
+`segnale` (facoltativo): la proposta nasce da una notizia dell'Ufficio europeo dei brevetti (EPO) o del Consiglio europeo per l'innovazione (EIC) letta nella settimana. Se la ronda ne trova, almeno una proposta deve partire da lì.
 
 Le analisi (opportunità, confronti, brevetto, etica) sono valutazioni preliminari, non consulenza legale; restano nel repo privato e nell'app. Niente divulgazione pubblica di un'idea potenzialmente brevettabile prima di un parere.

@@ -271,3 +271,15 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - **Ordini senza rete**: senza connessione, ordini, decisioni e idee del banco restano in coda sul telefono, nell'ordine in cui li scrivi. Partono da soli appena torna la rete (prima di ricaricare i dati, così niente si perde). Sullo stesso documento vale l'ultima scrittura. La Plancia mostra «Senza rete · N in attesa», l'ordine porta «Attende la rete». Gli ordini «subito» non avviano la Redazione finché sei offline. La salute non entra mai in coda.
 - **Mappa nel tempo**: in «Fili» c'è un cursore sugli ultimi 7 giorni (dalla storia dei fili) e il pulsante «Ripercorri la settimana». I 10 temi restano fermi al loro posto e cambia solo quanto pesano. ↑ indica un tema nuovo o in crescita sul giorno prima, ↓ uno in calo.
 - Prove: 52/52 (2 nuove). ESLint pulito.
+
+## v24 — 16/12/2026 — opportunità EPO/EIC, salute in Oggi, armonia dell'interfaccia
+- **Zephyr e brevetti**: la routine del venerdì cerca nei segnali della settimana le notizie EPO ed EIC. Se ce ne sono, almeno una proposta nasce da lì, con il campo `segnale` mostrato in app come «Opportunità EPO/EIC» e « · da EPO/EIC» nella notifica.
+- **Salute in Oggi**: una riga privata con la tendenza della settimana su sonno, passi e battito a riposo (↑/↓ sulla settimana prima). Si nasconde con un tocco, il tocco sulla riga apre Salute. Non entra nella copia senza rete, non si legge a voce, non va agli agenti.
+- **Interfaccia più armoniosa**:
+  - «Fine» uguale in tutti i pannelli;
+  - «Aggiorna» con lo stile dell'app;
+  - mini-grafici della salute che partono dal primo giorno con dati, invece di restare schiacciati in un angolo;
+  - le schede scorrevoli sfumano ai bordi e la scheda attiva resta sempre in vista;
+  - transizione morbida tra le schede (View Transitions, rispetta «Riduci movimento»);
+  - al massimo 3 azioni in vista per card, il resto sotto «•••».
+- Prove: 53/53. ESLint pulito.
