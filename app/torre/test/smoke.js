@@ -167,8 +167,9 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);
     // Risparmio energetico manuale
-    await p.click('#more'); await p.click('#eco'); await p.waitForTimeout(2200);
-    prova('risparmio energetico: si accende dal menu', /risparmio/.test(await p.locator('#perf').textContent()));
+    await p.click('#more'); await p.click('#eco');
+    const eco = await p.waitForFunction(() => /risparmio/.test(document.getElementById('perf').textContent), null, { timeout: 15000 }).then(() => true, () => false);
+    prova('risparmio energetico: si accende dal menu', eco && await p.getAttribute('#eco', 'aria-pressed') === 'true');
     await p.click('#eco'); await p.evaluate(() => document.body.classList.remove('menu', 'open')); await p.waitForTimeout(800);
 
     for (const id of ['cassius', 'lucien', 'vesper']) {
