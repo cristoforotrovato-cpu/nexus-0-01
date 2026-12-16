@@ -255,3 +255,14 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Pulsanti «Nel banco» sulle proposte della settimana e sui fili.
 - Prove: 43/43 (2 nuove: banco, ricerca).
 - Prossima mossa: nuove fonti ufficiali gratuite da verificare una per una (C3), mappa dei fili (C2).
+
+## v22 — 16/12/2026 — mappa dei fili, gesti, guida, senza rete, blocco, briefing in cuffia, pulizia
+- **Nuove fonti (C3)**: EPO (brevetti europei), EIC (innovazione UE), JRC (ricerca UE), ESA (scienza spaziale). Ogni fonte è stata provata una per una; quelle lasciate fuori, con il motivo, sono nel README della ronda. Nuovo concetto «Brevetti» nei fili. In tutto 46 fonti.
+- **Mappa dei fili (C2)**: in «Fili», i 10 temi del radar come costellazione. Cerchio = segnali, linea = compaiono nella stessa notizia, arancio = già filo. Tocca un tema e vedi i suoi segnali (ricerca «#Tema»).
+- **Gesti (A2)**: scorri a destra o a sinistra sulla Plancia per cambiare scheda; trascina giù il titolo di un pannello per chiuderlo. Lo scroll verticale resta nativo.
+- **Guida (A4)**: cinque schede alla prima apertura, poi «Guida › Rivedi» dal menu.
+- **Senza rete (D1)**: l'ultima copia di radar, decisioni, ordini, artefatti, fili della settimana e banco resta sul telefono e si vede subito all'apertura, con l'avviso «Senza rete · copia delle HH:MM». Al ritorno della rete si ricarica da solo. La salute non entra mai nella copia.
+- **Blocco con codice (D2)**: 6 cifre, PBKDF2-SHA256 (210 000 giri) con sale casuale, solo su questo telefono. Si richiude dopo 2 minuti in background; dopo 5 errori l'attesa cresce. «Codice dimenticato» funziona solo dopo 15 minuti. Mentre è bloccata, la sala non disegna e non scarica nulla.
+- **Ascolta il briefing (AirPods)**: pulsante in Oggi e a voce «leggimi il briefing». Legge decisioni, fili, radar, uscite e banco, mai la salute.
+- **Pulizia**: ESLint (no-undef, no-unused-vars, no-redeclare…) passa senza errori né avvisi. Tolto il codice morto: il vecchio volto e la vecchia posa, mai chiamati, e 12 variabili inutili. Corretto un ciclo di «Paper» che dichiarava una variabile senza usarla. Il campo di ricerca è a 16 px, così iOS non zooma quando lo tocchi.
+- Prove: 50/50 (7 nuove).

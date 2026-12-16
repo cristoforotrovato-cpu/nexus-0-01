@@ -1,0 +1,8 @@
+{
+ "name": "nexus-lint-app",
+ "private": true,
+ "description": "Pulizia del codice dell'app Watchtower: errori, variabili mai usate, doppioni.",
+ "type": "module",
+ "scripts": { "lint": "node lint.mjs" },
+ "devDependencies": { "eslint": "9.17.0", "globals": "15.14.0" }
+}

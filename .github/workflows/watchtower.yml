@@ -64,6 +64,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
+      - name: Pulizia del codice (ESLint, versioni fisse)
+        working-directory: strumenti/controlli/lint
+        run: npm ci --ignore-scripts && node lint.mjs
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - name: Prova dell'app (iPhone simulato, rete esterna bloccata)

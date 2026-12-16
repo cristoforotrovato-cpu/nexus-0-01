@@ -418,5 +418,45 @@
   "url": "https://rss.arxiv.org/rss/physics.hist-ph",
   "filtro": null,
   "licenza": "metadati CC0"
+ },
+ {
+  "campo": "sviluppo",
+  "nome": "EPO · Brevetti europei, notizie",
+  "canale": "notizia",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://www.epo.org/en/news-events/news/feed",
+  "filtro": null,
+  "licenza": "© EPO, citare la fonte"
+ },
+ {
+  "campo": "sviluppo",
+  "nome": "EIC · Consiglio europeo per l'innovazione",
+  "canale": "notizia",
+  "agente": "zephyr",
+  "tipo": "rss",
+  "url": "https://eic.ec.europa.eu/node/2/rss_en",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "scienza",
+  "nome": "JRC · Centro comune di ricerca UE",
+  "canale": "ricerca",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
+  "filtro": null,
+  "licenza": "© UE, riuso consentito"
+ },
+ {
+  "campo": "scienza",
+  "nome": "ESA · Scienza spaziale",
+  "canale": "notizia",
+  "agente": "lucien",
+  "tipo": "rss",
+  "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+  "filtro": null,
+  "licenza": "© ESA, citare la fonte"
  }
 ]

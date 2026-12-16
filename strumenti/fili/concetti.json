@@ -112,5 +112,11 @@
   "nome": "Dati e misure",
   "re": "\\b(dataset\\w*|statistic\\w*|istat|eurostat|open data|dati aperti|survey|indagin\\w*|classific\\w*|ranking|index|indice)\\b",
   "app": "un cruscotto che rifà i conti delle notizie con i dati aperti"
+ },
+ {
+  "id": "brevetti",
+  "nome": "Brevetti",
+  "re": "\\b(brevett\\w*|patent\\w*|propriet[aà] intellettuale|intellectual property|startup|spin.?off|innovazion\\w*|innovation\\w*)\\b",
+  "app": "un cruscotto delle anteriorità: incolli un’idea e vedi brevetti e progetti simili già noti"
  }
 ]

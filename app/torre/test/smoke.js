@@ -34,7 +34,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
       ['decisioni/prova2', { tipo: 'ciclo', agente: 'zephyr', titolo: 'Seconda proposta di prova', testo: 'Testo', quando: '2026-12-16T07:00:00Z', stato: 'attesa' }]]);
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
     window.__detto = [];
-    const TTS = { speak: async t => { window.__detto.push(String(t)); }, onState() {}, stop() {} };
+    const TTS = { speak: async t => { window.__detto.push(Array.isArray(t) ? t.map(x => x.text).join(' ') : String(t)); }, onState() {}, stop() {} };
     delete window.webkitSpeechRecognition; delete window.SpeechRecognition; // come su iPhone: nessun riconoscimento vocale nella pagina
     window.__fired = [];
     const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }, { name: 'list_triggers', description: '' }] }] }), callTool: async (sv, t, i) => { if (t === 'list_triggers') return { payload: { content: [{ type: 'text', text: JSON.stringify({ triggers: [{ id: 'trig_012jmUicyYeG71Tpp4bpGRwS', enabled: true, last_run: { status: 'SUCCEEDED', fired_at: new Date(Date.now() - 36e5).toISOString() } }, { id: 'trig_01UfgjKZQci4F9tJqq4CYx2S', enabled: true, last_run: { status: 'FAILED', fired_at: new Date(Date.now() - 864e5).toISOString() } }] }) }] } }; window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
@@ -50,6 +50,11 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await p.waitForFunction(() => window.__ok === 1, null, { timeout: 30000 }).catch(() => {});
     prova('la scena 3D parte', await p.evaluate(() => window.__ok === 1));
     await p.waitForTimeout(3000);
+    // Guida della prima apertura (A4)
+    const gv = await p.locator('#guida').isVisible();
+    await p.screenshot({ path: path.join(OUT, '13-guida.png') });
+    for (let i = 0; i < 5; i++) await p.click('#gn');
+    prova('la guida si apre la prima volta e si chiude con «Inizia»', gv && await p.locator('#guida').isHidden() && await p.evaluate(() => localStorage.getItem('nx-guida') === '1'));
     await p.screenshot({ path: path.join(OUT, '1-sala.png') });
 
     await p.click('#rbtn'); await p.waitForTimeout(1000);
@@ -132,6 +137,12 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const dd = await p.locator('#plist .tile').first().locator('b').textContent();
     prova('la plancia «Oggi» mostra cosa ti aspetta', await p.evaluate(() => document.body.classList.contains('pla')) && dd === '2', `da decidere ${dd}`);
     await p.screenshot({ path: path.join(OUT, '5-plancia-oggi.png') });
+    // Gesti (A2): scorro a sinistra sulla Plancia e passo a «Fili»
+    const asc = await p.locator('#ascb').count();
+    const bx = await p.locator('#plist').boundingBox();
+    await p.mouse.move(bx.x + bx.width * .85, bx.y + 150); await p.mouse.down(); await p.mouse.move(bx.x + bx.width * .15, bx.y + 155, { steps: 2 }); await p.mouse.up(); await p.waitForTimeout(400);
+    const selT = await p.locator('#pseg [aria-selected=true]').textContent();
+    prova('Gesti: scorrere a sinistra passa alla scheda dopo; «Ascolta il briefing» in Oggi', selT === 'Fili' && asc === 1, `${selT} · asc ${asc}`);
     await p.click('#pseg button:nth-child(2)'); await p.waitForTimeout(400);
     const fili = await p.evaluate(() => window.__fili().map(o => `${o.nome} [${o.fonti.length}f ${o.s.length}s ${o.trend}]`));
     console.log('     fili: ' + fili.join(' · '));
@@ -147,6 +158,13 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await p.locator('#plist .sett .prop').nth(1).locator('button').first().click(); await p.waitForTimeout(500);
     const zs = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.via === 'zephyr-settimana'));
     prova('Fili della settimana: le proposte di Zephyr diventano ordini', ns === 2 && zs && zs.agente === 'zephyr' && zs.tipo === 'idee' && /brevetto basso/.test(an) && /Non si prende/.test(an), `${ns} proposte`);
+    // Mappa dei fili (C2): un tema si tocca e mostra i suoi segnali
+    const nn = await p.locator('#plist .mp .nd').count();
+    await p.locator('#plist .mp').screenshot({ path: path.join(OUT, '14-mappa.png') });
+    await p.locator('#plist .mp .nd').first().click(); await p.waitForTimeout(400);
+    const pqv = await p.inputValue('#pq'), rr = await p.locator('#plist .cr').count();
+    await p.fill('#pq', ''); await p.waitForTimeout(400);
+    prova('Mappa dei fili: i temi del radar e i loro segnali con un tocco', nn >= 3 && /^#/.test(pqv) && rr >= 1, `${nn} temi, ${pqv}: ${rr}`);
     // Banco delle opportunità: dalla proposta di Zephyr al banco, avanza di stadio, ordine a Cassius
     await p.locator('#plist .sett .prop').first().locator('button', { hasText: 'Nel banco' }).click(); await p.waitForTimeout(400);
     await p.click('#pseg button:nth-child(3)'); await p.waitForTimeout(400);
@@ -208,7 +226,18 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const forti = await p.locator('#plist .xb2').count();
     prova('Incroci: grafico di due serie, legame e incroci più forti', /r = (0,9|1,00)/.test(xr) && forti >= 1 && await p.locator('#plist svg.x2 path').count() === 2, `${xr}, ${forti} incroci`);
     await p.screenshot({ path: path.join(OUT, '11-plancia-incroci.png') });
-    await p.click('#pldone'); await p.waitForTimeout(400);
+    const hb = await p.locator('#pla .hd h2').boundingBox();
+    await p.mouse.move(hb.x + 20, hb.y + 10); await p.mouse.down(); await p.mouse.move(hb.x + 20, hb.y + 170, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(600);
+    prova('Gesti: trascinare giù il titolo chiude la Plancia', !(await p.evaluate(() => document.body.classList.contains('pla'))));
+    // Briefing in cuffia: legge fili e radar, mai la salute
+    const br = await di('leggimi il briefing');
+    prova('«leggimi il briefing»: la voce legge il briefing senza dati di salute', /Direttore/.test(br) && /fili di oggi/i.test(br) && !/passi|sonno|hrv|riposo|kcal/i.test(br));
+    // Senza rete (D1): resta l'ultima copia, mai la salute
+    await p.context().setOffline(true); await p.waitForTimeout(300); await p.click('#pbtn'); await p.waitForTimeout(500);
+    const rete = await p.locator('#rete').textContent();
+    const cache = await p.evaluate(() => localStorage.getItem('nx-cache') || '');
+    await p.context().setOffline(false); await p.waitForTimeout(300);
+    prova('Senza rete: avviso e copia locale, senza dati di salute', /Senza rete/.test(rete) && cache.length > 1000 && !/"(passi|hrv|sonno)"/.test(cache), `${Math.round(cache.length / 1024)} KB`);
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);
     // Risparmio energetico manuale
@@ -216,6 +245,21 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const eco = await p.waitForFunction(() => /risparmio/.test(document.getElementById('perf').textContent), null, { timeout: 15000 }).then(() => true, () => false);
     prova('risparmio energetico: si accende dal menu', eco && await p.getAttribute('#eco', 'aria-pressed') === 'true');
     await p.click('#eco'); await p.evaluate(() => document.body.classList.remove('menu', 'open')); await p.waitForTimeout(800);
+    // Blocco con codice (D2)
+    await p.click('#more'); await p.click('#lck'); await p.waitForTimeout(200);
+    await p.keyboard.type('123456'); await p.waitForTimeout(200); await p.keyboard.type('123456'); await p.waitForTimeout(1500);
+    const lk = await p.evaluate(() => !!localStorage.getItem('nx-lock'));
+    await p.evaluate(() => { document.body.classList.remove('menu'); window.__blocca(); }); await p.waitForTimeout(300);
+    const bv = await p.locator('#blocco').isVisible();
+    await p.screenshot({ path: path.join(OUT, '15-blocco.png') });
+    await p.keyboard.type('000000'); await p.waitForTimeout(1500);
+    const er = await p.locator('#bm').textContent();
+    await p.keyboard.type('123456'); await p.waitForTimeout(1500);
+    const sb = await p.locator('#blocco').isHidden();
+    await p.click('#more'); await p.click('#lck'); await p.waitForTimeout(200); await p.keyboard.type('123456'); await p.waitForTimeout(1500);
+    const tolto = await p.evaluate(() => !localStorage.getItem('nx-lock'));
+    await p.evaluate(() => document.body.classList.remove('menu', 'open')); await p.waitForTimeout(300);
+    prova('Blocco con codice: si imposta, rifiuta il codice errato, si apre e si toglie', lk && bv && /errato/.test(er) && sb && tolto, er);
 
     for (const id of ['cassius', 'lucien', 'vesper']) {
       await p.click(`[data-a=${id}]`); await p.waitForTimeout(3000);

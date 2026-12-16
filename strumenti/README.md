@@ -7,7 +7,7 @@ Ogni modulo è **riproducibile** (stesso ingresso → stessa uscita), ha le sue 
 | `ronda/` | Legge ~40 fonti ufficiali e aperte (RSS, API pubbliche) | `fonti.json` → elenco di novità con campo, fonte, link | `test_ronda.py` (senza rete) | Qualsiasi radar tematico: cambia `fonti.json` |
 | `fili/` | Trova i temi che tornano su più fonti, gli incroci e le ricorrenze | uscita della ronda → `fili` con segnali, fonti, giorni, paper vicino | `test_fili.py` | `concetti.json` è il vocabolario: cambialo e hai un altro dominio. Lo stesso motore gira in JavaScript nell'app |
 | `app/indice.py` | Indice di paper, caroselli e calendario dal repo | `paper/`, `kit/` → `app/torre/prova/dati/redazione.json` + miniature WebP | CI: il file deve essere già aggiornato | Qualsiasi archivio di documenti Markdown con tabelle di metadati |
-| `controlli/` | Controlli di sicurezza (segreti nei file) e salute delle fonti | repo → esito | in CI | Da mettere in ogni repo |
+| `controlli/` | Controlli di sicurezza (segreti nei file), salute delle fonti e pulizia del codice dell’app (`lint/`, ESLint con lockfile) | repo → esito | in CI | Da mettere in ogni repo |
 | `dati-ufficiali/` | Metodo per usare dati ufficiali (Istat, Eurostat) | — | — | Guida |
 | `ologrammi/`, `terra/` | Pipeline dei volti (sfondo, profondità) e dati della Terra per la scena 3D | foto → texture; dati pubblici → JSON | — | Scene 3D con dati veri |
 
