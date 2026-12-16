@@ -230,3 +230,7 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Il venerdì alle 19:17 parte una nuova attività programmata: legge le fonti ufficiali degli ultimi 7 giorni e calcola i fili con lo stesso motore dell'app, portato in Python (`strumenti/fili/fili.py`; concetti condivisi in `strumenti/fili/concetti.json`). Poi Zephyr scrive 3 proposte: almeno un paper e un'app o strumento, ognuna con perché ora, primo passo, agente e limite.
 - Uscita: `app/torre/fili/settimana.json` e `redazione/fili/AAAA-MM-GG.md` nel repo privato. Con il connettore degli artifact anche nell'app, in cima a Plancia → Fili, con il tasto «Fai partire», che crea un ordine.
 - Notifica sul telefono con il titolo della settimana e le 3 proposte. Salute ora segue cinque attività. Test: 39/39.
+
+## v18.3 — 16/12/2026 — Zephyr fa analisi serie
+- Il giro del venerdì cerca opportunità di guadagno, crescita e miglioramento. Per ogni proposta fa un'analisi su fonti pubbliche (al massimo 12 ricerche web): confronti con progetti simili (cosa si può prendere, con la licenza, e cosa no), potenziale di brevetto con l'anteriorità trovata, etica (GDPR, AI Act, sicurezza, persone vulnerabili). Una proposta che non regge eticamente viene sostituita.
+- Nell'app ogni proposta ha un riquadro «Analisi» che si apre al tocco. Restano valutazioni preliminari e private: niente divulgazione prima di un parere. Test: 39/39.

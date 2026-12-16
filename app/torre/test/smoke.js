@@ -29,7 +29,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
   p.on('console', m => { if (m.type() === 'error') errori.push(m.text()); });
   // Database finto in memoria: il Radar di esempio, 2 decisioni in attesa, nessun tema. Ricorda le scritture.
   await p.addInitScript(d => {
-    const M = window.__db = new Map([['torre/radar', d], ['torre/fili-settimana', { generato: '2026-12-11T18:20Z', letti: 640, fili: [{ nome: 'IA × Regole' }], proposte: [{ tipo: 'paper', titolo: 'Le regole arrivano prima dei dati', filo: 'IA × Regole', perche: 'Prova', passo: 'Mappa delle fonti', agente: 'filo' }, { tipo: 'app', titolo: 'Tracciatore AI Act', filo: 'IA × Regole', perche: 'Prova', passo: 'Prototipo' }] }], ['torre/storia', { giorni: { '2026-12-10': { ia: 3, regole: 2, 'ia+regole': 2 }, '2026-12-11': { ia: 4, regole: 1, 'ia+regole': 1 } } }],
+    const M = window.__db = new Map([['torre/radar', d], ['torre/fili-settimana', { generato: '2026-12-11T18:20Z', letti: 640, fili: [{ nome: 'IA × Regole' }], proposte: [{ tipo: 'paper', titolo: 'Le regole arrivano prima dei dati', filo: 'IA × Regole', perche: 'Prova', passo: 'Mappa delle fonti', agente: 'filo' }, { tipo: 'app', titolo: 'Tracciatore AI Act', filo: 'IA × Regole', perche: 'Prova', passo: 'Prototipo', opportunita: 'Servizio per PMI', confronti: [{ nome: 'Progetto simile', link: 'https://example.org', cosa_prendere: 'metodo (MIT)', cosa_no: 'interfaccia brevettata' }], brevetto: { potenziale: 'basso', perche: 'software in quanto tale', anteriorita: ['https://worldwide.espacenet.com/x'] }, etica: 'nessun dato personale' }] }], ['torre/storia', { giorni: { '2026-12-10': { ia: 3, regole: 2, 'ia+regole': 2 }, '2026-12-11': { ia: 4, regole: 1, 'ia+regole': 1 } } }],
       ['decisioni/prova1', { tipo: 'decisione', agente: 'filo', titolo: 'Prima decisione di prova', testo: 'Testo', quando: '2026-12-16T08:00:00Z', stato: 'attesa' }],
       ['decisioni/prova2', { tipo: 'ciclo', agente: 'zephyr', titolo: 'Seconda proposta di prova', testo: 'Testo', quando: '2026-12-16T07:00:00Z', stato: 'attesa' }]]);
     const snap = (k, v) => ({ id: k.split('/').pop(), exists: v !== undefined, data: () => JSON.parse(JSON.stringify(v)) });
@@ -141,9 +141,11 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('Fili: incroci tra fonti, idee e ordine a Lucien con i link', nf >= 3 && fo && /https:\/\//.test(fo.testo) && st === 3, `${nf} fili, storia ${st} giorni`);
     await p.screenshot({ path: path.join(OUT, '9-plancia-fili.png') });
     const ns = await p.locator('#plist .sett .prop').count();
+    await p.locator('#plist .sett details.an summary').first().click(); await p.waitForTimeout(300);
+    const an = await p.locator('#plist .sett details.an').first().textContent();
     await p.locator('#plist .sett .prop').nth(1).locator('button').click(); await p.waitForTimeout(500);
     const zs = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.via === 'zephyr-settimana'));
-    prova('Fili della settimana: le proposte di Zephyr diventano ordini', ns === 2 && zs && zs.agente === 'zephyr' && zs.tipo === 'idee', `${ns} proposte`);
+    prova('Fili della settimana: le proposte di Zephyr diventano ordini', ns === 2 && zs && zs.agente === 'zephyr' && zs.tipo === 'idee' && /brevetto basso/.test(an) && /Non si prende/.test(an), `${ns} proposte`);
     await p.click('#pseg button:nth-child(3)'); await p.waitForTimeout(400);
     const np = await p.locator('#plist article').count();
     const o0 = await p.evaluate(() => [...window.__db.keys()].filter(k => k.startsWith('ordini/')).length);

@@ -13,5 +13,9 @@ Nell'app le proposte stanno in cima a Plancia → Fili. «Fai partire» crea un 
 ```json
 {"generato":"ISO","letti":640,"titolo":"…",
  "fili":[{"nome":"IA × Regole","segnali":9,"n_fonti":5,"giorni":4,"campi":["…"],"paper_vicino":null,"esempi":[{"fonte":"…","titolo":"…","link":"https://…"}]}],
- "proposte":[{"tipo":"paper|post|carosello|app|strumento|ricerca","titolo":"≤70","filo":"IA × Regole","perche":"≤200","passo":"≤140","agente":"filo","limite":"≤120"}]}
+ "proposte":[{"tipo":"paper|post|carosello|app|strumento|ricerca","titolo":"≤70","filo":"IA × Regole","perche":"≤200","passo":"≤140","agente":"filo","limite":"≤120",
+   "opportunita":"≤200","confronti":[{"nome":"…","link":"https://…","cosa_prendere":"… (licenza)","cosa_no":"…"}],
+   "brevetto":{"potenziale":"alto|medio|basso|no","perche":"≤160","anteriorita":["https://…"]},"etica":"≤160"}]}
 ```
+
+Le analisi (opportunità, confronti, brevetto, etica) sono valutazioni preliminari, non consulenza legale; restano nel repo privato e nell'app. Niente divulgazione pubblica di un'idea potenzialmente brevettabile prima di un parere.
