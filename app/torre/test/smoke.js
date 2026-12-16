@@ -6,7 +6,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const APP = path.join(__dirname, '..', 'prova');
 const OUT = path.join(__dirname, 'out');
 const DOC = JSON.parse(fs.readFileSync(path.join(__dirname, 'radar-esempio.json')));
-const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 const server = http.createServer((q, r) => {
   const f = path.join(APP, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -37,7 +37,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     const TTS = { speak: async t => { window.__detto.push(String(t)); }, onState() {}, stop() {} };
     delete window.webkitSpeechRecognition; delete window.SpeechRecognition; // come su iPhone: nessun riconoscimento vocale nella pagina
     window.__fired = [];
-    const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }] }] }), callTool: async (sv, t, i) => { window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
+    const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }, { name: 'list_triggers', description: '' }] }] }), callTool: async (sv, t, i) => { if (t === 'list_triggers') return { payload: { content: [{ type: 'text', text: JSON.stringify({ triggers: [{ id: 'trig_012jmUicyYeG71Tpp4bpGRwS', enabled: true, last_run: { status: 'SUCCEEDED', fired_at: new Date(Date.now() - 36e5).toISOString() } }, { id: 'trig_01UfgjKZQci4F9tJqq4CYx2S', enabled: true, last_run: { status: 'FAILED', fired_at: new Date(Date.now() - 864e5).toISOString() } }] }) }] } }; window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
     window.claude = { use: async n => n === 'tts' ? TTS : n === 'mcp' ? MCP : n === 'downloads' ? { save: async f => { window.__saved = f; } } : n === 'db' ? {
       doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
       collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
@@ -124,6 +124,43 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('microfono: tastiera e invio automatico dopo la dettatura', tast && /^3 segnali dal Radar/.test(await p.evaluate(() => window.__detto.at(-1) || '')) && await p.evaluate(() => !document.getElementById('mic').classList.contains('tastiera')));
     prova('«passami Cassius» cambia agente', /Cassius/.test(await di('Passami Cassius')) && /Cassius/.test(await p.getAttribute('#t', 'placeholder') || ''));
     await p.evaluate(() => { document.body.classList.remove('open'); }); await p.click('#cend').catch(() => {}); await p.waitForTimeout(1500);
+
+    // Plancia: Oggi, Paper, Studio, Salute
+    await p.evaluate(() => document.body.classList.remove('open', 'incall')); await p.waitForTimeout(600);
+    await p.click('#pbtn'); await p.waitForTimeout(800);
+    const dd = await p.locator('#plist .tile').first().locator('b').textContent();
+    prova('la plancia «Oggi» mostra cosa ti aspetta', await p.evaluate(() => document.body.classList.contains('pla')) && dd === '2', `da decidere ${dd}`);
+    await p.screenshot({ path: path.join(OUT, '5-plancia-oggi.png') });
+    await p.click('#pseg button:nth-child(2)'); await p.waitForTimeout(400);
+    const np = await p.locator('#plist article').count();
+    const o0 = await p.evaluate(() => [...window.__db.keys()].filter(k => k.startsWith('ordini/')).length);
+    await p.locator('#plist article').first().locator('button', { hasText: 'Fai verificare' }).click(); await p.waitForTimeout(500);
+    const ov = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('ordini/')).map(([, v]) => v).find(v => v.via === 'plancia'));
+    prova('Paper: le schede e «Fai verificare» manda l’ordine a Cassius', np >= 3 && ov && ov.agente === 'cassius' && /paper\//.test(ov.testo), `${np} schede`);
+    await p.screenshot({ path: path.join(OUT, '6-plancia-paper.png') });
+    await p.click('#pseg button:nth-child(3)'); await p.waitForTimeout(1200);
+    const imgs = await p.evaluate(() => [...document.querySelectorAll('#plist .sv img')].length);
+    await p.evaluate(() => { const v = document.querySelector('#plist .sv'); v.scrollLeft = v.clientWidth * 2; }); await p.waitForTimeout(500);
+    const sn = await p.locator('#plist .sn').first().textContent();
+    await p.locator('#plist .car button', { hasText: 'Nota su questa slide' }).click();
+    await p.fill('#plist .car .nota input', 'numero più grande'); await p.locator('#plist .car .nota button').click(); await p.waitForTimeout(500);
+    const nv = await p.evaluate(() => [...window.__db].map(([, v]) => v).find(v => v.agente === 'vesper' && v.via === 'plancia'));
+    prova('Studio: le slide scorrono e la nota va a Vesper', imgs >= 7 && /^3\//.test(sn) && nv && /slide 3/.test(nv.testo), sn);
+    await p.screenshot({ path: path.join(OUT, '7-plancia-studio.png') });
+    await p.click('#pseg button:nth-child(4)'); await p.waitForTimeout(800);
+    const sal = await p.locator('#plist').textContent();
+    const rb = p.locator('#plist article').first().locator('.ac button').first();
+    await rb.click(); const n1 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length); await rb.click(); await p.waitForTimeout(300);
+    const n2 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length);
+    prova('Salute: stato delle attività e rilancio con conferma', /non riuscito/.test(sal) && /Regolare/.test(sal) && n2 === n1 + 1, `fire ${n1}→${n2}`);
+    await p.screenshot({ path: path.join(OUT, '8-plancia-salute.png') });
+    await p.click('#pldone'); await p.waitForTimeout(400);
+    prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
+    await p.click('#pldone'); await p.waitForTimeout(400);
+    // Risparmio energetico manuale
+    await p.click('#more'); await p.click('#eco'); await p.waitForTimeout(2200);
+    prova('risparmio energetico: si accende dal menu', /risparmio/.test(await p.locator('#perf').textContent()));
+    await p.click('#eco'); await p.evaluate(() => document.body.classList.remove('menu', 'open')); await p.waitForTimeout(800);
 
     for (const id of ['cassius', 'lucien', 'vesper']) {
       await p.click(`[data-a=${id}]`); await p.waitForTimeout(3000);

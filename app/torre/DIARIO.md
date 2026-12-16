@@ -207,3 +207,14 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Il repo storico è diventato **`nexus-watchtower`**, privato (rinominato dal Direttore): storia completa, PR #1, app, Redazione, ordini, diario.
 - Nuova vetrina **`nexus-0-01`** con una storia di un solo commit: paper, ricerche, kit, pipeline, brand, manuale, schede, programmi degli agenti, metodo sui dati ufficiali, `briefing/oggi.json`. Tolti i riferimenti alla Watchtower e il nome del profilo personale nell'archivio.
 - Attività programmate (ronda, briefing, Redazione, miglioramento del venerdì) spostate sul repo privato; il briefing copia anche `briefing/oggi.json` nella vetrina; il widget lo legge da lì.
+
+## v18 — 16/12/2026 — Plancia, Paper, Studio, Salute, risparmio
+- **Plancia** (primo tasto in alto, a griglia): un'unica scheda con quattro viste. Badge = decisioni in attesa + ordini da approvare.
+  - **Oggi**: saluto, quattro riquadri (da decidere, da approvare, al lavoro, dal radar) che aprono il pannello giusto, prossime uscite, tre segnali del radar, prossimi giri delle attività.
+  - **Paper**: versione, data, DOI (o «in attesa»), errata con le ultime voci, post collegato; «Fai verificare» (Cassius), «Aggiorna» con nota (Filo), «Ricava un post» (Filo). Programmi ancora senza paper in fondo.
+  - **Studio**: calendario a 14 giorni con le uscite; caroselli da sfogliare col dito (miniature WebP leggere); «Nota su questa slide» diventa un ordine a Vesper con kit e numero di slide.
+  - **Salute**: le quattro attività programmate, con l'ultimo giro (regolare, in ritardo, non riuscito, in pausa) letto in diretta e «Rilancia ora» con doppia conferma (consuma token; al massimo una volta ogni 5 minuti).
+- Dati di Paper e Studio: `strumenti/app/indice.py` li ricava dal repo (`dati/redazione.json`); si rigenerano a ogni pubblicazione dell'app.
+- Prestazioni: fino a 120 fotogrammi mentre tocchi, dove lo schermo e il sistema lo permettono (nella vista web di iPhone il sistema di solito si ferma a 60); 20 fotogrammi sotto un pannello aperto, perché lì la sala si vede sfocata; Basso consumo di iOS riconosciuto da solo (30 fps e risoluzione ridotta); interruttore «Risparmio energetico» nel menu.
+- Voce: «oggi», «paper», «studio», «salute».
+- Permesso in più all'app: leggere lo stato delle attività programmate (`list_triggers`). Test: 37/37.

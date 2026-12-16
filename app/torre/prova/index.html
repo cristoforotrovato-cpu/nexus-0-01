@@ -65,11 +65,11 @@ body.menu #menu{transform:none;opacity:1;pointer-events:auto}
 #perf{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
 .note{padding:8px 16px 6px;font-size:12px;color:var(--mut)}
 #hb{display:flex;gap:8px}
-#rbtn,#dbtn,#obtn{position:relative}#rbtn b,#dbtn b,#obtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty,#dbtn b:empty{display:none}#dbtn b{background:var(--cy);color:var(--on)}
-#radar,#prof,#dec,#ord{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
-body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord{transform:none}
-#radar .hd,#prof .hd,#dec .hd,#ord .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
-#radar h2,#prof h2,#dec h2,#ord h2{margin:0;font:600 20px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase}#radar h2::after,#prof h2::after,#dec h2::after,#ord h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--cy);margin-top:8px}
+#pbtn,#rbtn,#dbtn,#obtn{position:relative}#pbtn b,#rbtn b,#dbtn b,#obtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff453a;color:#fff;font:700 11px/18px system-ui;padding:0 4px}#rbtn b:empty,#dbtn b:empty{display:none}#dbtn b{background:var(--cy);color:var(--on)}
+#radar,#prof,#dec,#ord,#pla{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:0;left:8px;right:8px;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--ease);z-index:5;background:rgba(8,14,22,.82)}
+body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{transform:none}
+#radar .hd,#prof .hd,#dec .hd,#ord .hd,#pla .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0 16px}
+#radar h2,#prof h2,#dec h2,#ord h2,#pla h2{margin:0;font:600 20px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase}#radar h2::after,#prof h2::after,#dec h2::after,#ord h2::after,#pla h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--cy);margin-top:8px}
 #rdone,#pdone,#ddone,#odone{border:0;background:none;color:var(--cy);font-size:17px;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}
 #rsub{padding:2px 16px 10px;color:var(--mut);font-size:13px}
 #rseg{flex:none;min-height:46px;box-sizing:border-box;overflow-y:hidden;display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent)}
@@ -94,8 +94,8 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord{transform:none}
 #prole{padding:2px 16px 10px;color:var(--mut);font-size:15px}
 #ptxt{font-size:15px;line-height:1.45;color:#d7e6f2;margin:14px 4px 0}
 #dsub,#osub{padding:2px 16px 12px;color:var(--mut);font-size:13px}
-#oseg{flex:none;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}#oseg button{flex:none;min-height:36px;border:0;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}#oseg button[aria-selected=true]{background:var(--cy);color:var(--on)}
-#olist{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:10px;align-content:start}
+#oseg,#pseg{flex:none;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}#oseg button,#pseg button{flex:none;min-height:36px;border:0;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}#oseg button[aria-selected=true],#pseg button[aria-selected=true]{background:var(--cy);color:var(--on)}
+#olist,#plist{overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:10px;align-content:start}
 .of{display:grid;gap:10px}.of label{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:grid;gap:6px}.of select,.of textarea,.of input[type=text]{font:16px var(--sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(0,191,255,.35);border-radius:10px;padding:10px;width:100%;box-sizing:border-box}.of textarea{min-height:96px;resize:vertical}.of .rw{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.of .chk{display:flex;gap:8px;align-items:center;text-transform:none;font:15px var(--sans);color:#fff;letter-spacing:0}.of .chk input{width:22px;height:22px;accent-color:var(--cy)}
 .st{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.12)}.st.approvare{background:#ff9f0a;color:#1a0f00}.st.lavoro{background:var(--cy);color:var(--on)}.st.bloccato{background:#ff453a;color:#fff}
 .card button.si{background:var(--cy);color:var(--on)}.nota{display:flex;gap:8px;width:100%}.nota input{flex:1;min-width:0;font:15px var(--sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(0,191,255,.35);border-radius:10px;padding:8px}
@@ -112,6 +112,14 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord{transform:none}
 #temi input{flex:1;min-width:0;min-height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;font-size:15px}
 #temi form button{min-height:34px;border-radius:999px;border:0;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
 .card .tt{display:inline-block;margin-left:6px;color:var(--cy);font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;min-height:76px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}.tile b{font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}.tile.cy b{color:var(--cy)}.tile.or b{color:#ff9f0a}
+.salve{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px 0}.benv{margin:0 4px 4px;font-size:22px;font-weight:600}
+.sez{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 4px 0}
+.riga{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font-size:14px}.riga b{flex:none;min-width:84px;font-weight:600;color:var(--cy)}.riga span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.riga i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}.riga em{font-style:normal;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.gg{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:12px;background:rgba(255,255,255,.05);font-size:11px;color:var(--mut)}.gg b{font-size:15px;color:#fff;font-weight:600}.gg.oggi{outline:1.5px solid var(--cy)}.gg.pieno{background:var(--cy)}.gg.pieno b,.gg.pieno span{color:var(--on)}
+.sv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;margin-top:10px;scrollbar-width:none;overscroll-behavior-x:contain}.sv::-webkit-scrollbar{display:none}.sv figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/5;background:#0b1520}.sv img{width:100%;height:100%;object-fit:contain;display:block}
+.sn{font-size:13px;color:var(--mut);margin-top:8px;min-height:2.6em;line-height:1.3}.card p.er{font-size:13px;color:#ffd08a;margin-top:4px}.card .mt{flex-wrap:wrap}
+#pbtn b{background:var(--cy);color:var(--on)}
 .vuoto{color:var(--mut);text-align:center;padding:30px 10px;font-size:15px}
 #call{position:fixed;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translate(-50%,-8px) scale(.96);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:5px 5px 5px 14px;border-radius:24px;transition:opacity .3s,transform .45s var(--ease)}
 body.incall #call{opacity:1;transform:translate(-50%,0);pointer-events:auto}body.incall #seg{opacity:0;pointer-events:none!important;visibility:hidden}
@@ -132,7 +140,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 #hb b:empty{display:none}
 #rbtn b{background:rgba(255,255,255,.24)!important;color:#fff!important}
 #obtn b{background:#ff9f0a;color:#1a0f00}
-#rbtn b,#dbtn b,#obtn b{top:1px;right:1px;box-shadow:0 0 0 2px rgba(6,12,20,.9)}
+#pbtn b,#rbtn b,#dbtn b,#obtn b{top:1px;right:1px;box-shadow:0 0 0 2px rgba(6,12,20,.9)}
 header>div:first-child{flex:0 0 0;min-width:0;overflow:visible}#tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content;max-width:calc(100vw - 32px);pointer-events:auto}
 #hint small{font-size:11px;opacity:.5}
 button{-webkit-tap-highlight-color:transparent;transition:transform .18s var(--ease),background-color .2s,opacity .2s}
@@ -153,7 +161,7 @@ button:disabled{opacity:.45}
 <body>
 <div id="stage"><canvas id="cv" aria-label="Sala comune 3D con i sette agenti"></canvas><div id="load">Carico la sala…</div></div>
 <header><div><h1>Watchtower</h1><button id="tag" type="button" aria-label="Apri la scheda dell'agente">Sala comune</button></div>
-<div id="hb"><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="dbtn" class="round glass" type="button" aria-label="Da decidere: le proposte che aspettano il tuo sì"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b></b></button><button id="obtn" class="round glass" type="button" aria-label="Ordini agli agenti e artefatti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15l3 3-3 3"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
+<div id="hb"><button id="pbtn" class="round glass" type="button" aria-label="Plancia: oggi, paper, studio, salute"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b></b></button><button id="rbtn" class="round glass" type="button" aria-label="Radar: le novità dai canali ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b></b></button><button id="dbtn" class="round glass" type="button" aria-label="Da decidere: le proposte che aspettano il tuo sì"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b></b></button><button id="obtn" class="round glass" type="button" aria-label="Ordini agli agenti e artefatti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15l3 3-3 3"/></svg><b></b></button><button id="more" class="round glass" type="button" aria-label="Opzioni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>
 <div id="seg" class="glass" role="group" aria-label="Vista"><button data-v="sala" aria-pressed="true">Sala</button><button data-v="agente" aria-pressed="false">Agente</button><button data-v="volto" aria-pressed="false">Volto</button></div>
 <div id="call" class="glass" role="group" aria-label="Chiamata in corso"><i></i><span id="cname">Filo</span><span id="ctime">00:00</span><button id="cvolto" type="button" aria-pressed="false">Volto</button><button id="cend" type="button" aria-label="Termina la chiamata"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button></div>
 <div id="vbol" role="status" aria-live="polite"></div><div id="hint">Tocca un satellite o un nome per chiamare un agente<small id="cred">Terra: NASA Blue Marble · Stelle: catalogo HYG</small></div>
@@ -162,6 +170,7 @@ button:disabled{opacity:.45}
 <div class="it">Voce<button id="voce" class="sw" type="button" aria-pressed="true" aria-label="Voce"></button></div>
 <div class="it">Ruota la sala<button id="giro" class="sw" type="button" aria-pressed="false" aria-label="Ruota la sala"></button></div>
 <div class="it">Alta qualità<button id="q" class="sw" type="button" aria-pressed="true" aria-label="Alta qualità"></button></div>
+<div class="it">Risparmio energetico<button id="eco" class="sw" type="button" aria-pressed="false" aria-label="Risparmio energetico: acceso anche senza Basso consumo"></button></div>
 <div class="it">Prestazioni<span id="perf">—</span></div>
 <div class="it">Cassaforte<span class="vb"><button id="vsalva" type="button">Backup cifrato</button><button id="vapri" type="button">Ripristina</button></span></div>
 <div id="vpan" class="vpan" hidden><input id="vpw" type="password" autocomplete="new-password" placeholder="Frase segreta (almeno 12 caratteri)" aria-label="Frase segreta"><input id="vfile" type="file" accept="application/json,.json" hidden><button id="vgo" type="button">Cifra e salva</button><div id="vmsg" class="note" role="status"></div></div>
@@ -171,6 +180,7 @@ button:disabled{opacity:.45}
 <div id="rsub">Nessuna ronda ancora.</div>
 <div id="temi" aria-label="Temi da seguire"></div><div id="rseg" role="group" aria-label="Filtra per campo"></div>
 <div id="rlist"></div></section>
+<section id="pla" class="glass" aria-label="Plancia" aria-hidden="true"><div class="hd"><h2>Plancia</h2><button id="pldone" type="button">Fine</button></div><div id="pseg" role="tablist"></div><div id="plist"></div></section>
 <section id="ord" class="glass" aria-label="Ordini" aria-hidden="true"><div class="hd"><h2>Ordini</h2><button id="odone" type="button">Fine</button></div><div id="osub">Dai un compito a un agente: lo esegue la Redazione.</div><div id="oseg" role="tablist"></div><div id="olist"></div></section>
 <section id="dec" class="glass" aria-label="Da decidere" aria-hidden="true"><div class="hd"><h2>Da decidere</h2><button id="ddone" type="button">Fine</button></div><div id="dsub">Nulla parte senza il tuo sì.</div><div id="dlist"></div></section>
 <section id="prof" class="glass" aria-label="Scheda dell'agente" aria-hidden="true"><div class="hd"><h2 id="pname">Filo</h2><button id="pdone" type="button">Fine</button></div>
@@ -211,6 +221,7 @@ $('#ags').innerHTML=Object.entries(AG).map(([k,a])=>`<button data-a="${k}" aria-
 $('#sts').innerHTML=Object.entries(ST).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===stato}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
 let SUM='Sala comune · stati di esempio';
 const tag=()=>{$('#tag').textContent=mode==='sala'?SUM:`${AG[cur].n}, ${AG[cur].r} · ${talking?'parla':ST[stato]} ›`;$('#t').placeholder='Scrivi a '+AG[cur].n};
+var plaT=0,plaR=null;function plaPresto(){if(!plaT)plaT=setTimeout(()=>{plaT=0;if(plaR)plaR()},0)}
 const D=document.body,openSheet=o=>{D.classList.toggle('open',o);$('#grab').setAttribute('aria-label',o?'Nascondi la conversazione':'Mostra la conversazione')};
 $('#grab').onclick=()=>openSheet(!D.classList.contains('open'));
 $('#t').addEventListener('focus',()=>{if((hist[cur]||[]).length)openSheet(true)});
@@ -811,7 +822,7 @@ function applyTorre(T){if(!T||typeof T!=='object')return;
  const c={lavora:0,attende:0};AGS.forEach(A=>{if(A.st in c)c[A.st]++});SUM=`${c.lavora} al lavoro · ${c.attende} ${c.attende===1?'aspetta':'aspettano'} te`+(T.aggiornato?` · ${T.aggiornato}`:'');stato=STN[focus].st;tag()}
 // ---- radar: le novità della ronda sui canali ufficiali ----
 let RDR=null,rflt='',RICH=new Set();const AGC=k=>'#'+AG[k].col.toString(16).padStart(6,'0');
-const openRadar=o=>{D.classList.toggle('radar',o);$('#radar').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','dec','ord');openSheet(false)}};
+const openRadar=o=>{D.classList.toggle('radar',o);$('#radar').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','dec','ord','pla');openSheet(false)}};
 $('#rbtn').onclick=()=>openRadar(true);$('#rdone').onclick=()=>openRadar(false);
 const CAMPI={digitale:['Digitale e IA','#64d2ff'],dati:['Dati','#5e5ce6'],scienza:['Scienza','#bf5af2'],terra:['Terra','#ff9f0a'],vita:['Vita','#30d158'],salute:['Salute','#ff375f'],sviluppo:['Economia','#ffd60a'],pace:['Pace e guerra','#ff453a'],diritti:['Diritti','#ff9fb2'],istituzioni:['Istituzioni','#ac8e68'],cultura:['Cultura','#66d4cf']};
 const campo=x=>CAMPI[x.campo]?x.campo:'digitale';
@@ -845,10 +856,10 @@ renderTemi();renderRadar();
 
 // DA DECIDERE: le proposte degli agenti aspettano il sì del Direttore (collezione decisioni). L'app registra la scelta; la esegue la sessione successiva.
 let DEC=[];const TIPI={ciclo:'Proposta di ciclo',post:'Bozza di post',decisione:'Decisione',fonte:'Nuova fonte'};
-const openDec=o=>{D.classList.toggle('dec',o);$('#dec').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','ord');openSheet(false)}};
+const openDec=o=>{D.classList.toggle('dec',o);$('#dec').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','ord','pla');openSheet(false)}};
 $('#dbtn').onclick=()=>openDec(true);$('#ddone').onclick=()=>openDec(false);
 const giorno=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})};
-function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x=>x.stato==='attesa');$('#dbtn b').textContent=att.length?String(att.length):'';
+function renderDec(){const L=$('#dlist');L.textContent='';const att=DEC.filter(x=>x.stato==='attesa');$('#dbtn b').textContent=att.length?String(att.length):'';plaPresto();
  $('#dsub').textContent=att.length?`${att.length} in attesa · nulla parte senza il tuo sì`:'Niente in attesa. Nulla parte senza il tuo sì.';
  const card=x=>{const c=document.createElement('article');c.className='card'+(x.stato==='attesa'?'':' fatta');const tp=document.createElement('div');tp.className='tp';tp.textContent=TIPI[x.tipo]||'Proposta';
   const mt=document.createElement('div');mt.className='mt';const i=document.createElement('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';const sp=document.createElement('span');sp.textContent=`${AG[x.agente]?AG[x.agente].n:'Redazione'} · ${giorno(x.quando)}`;mt.append(i,sp);
@@ -870,7 +881,7 @@ const OTIPI={ricerca:['Ricerca','lucien'],sintesi:['Sintesi','filo'],post:['Post
 const OST={coda:'In coda',lavoro:'Al lavoro',approvare:'Da approvare',approvato:'Approvato',rifare:'Da rifare',fatto:'Fatto',bloccato:'Bloccato',scartato:'Scartato',annullato:'Annullato'};
 const OSEG=[['nuovo','Nuovo'],['attivi','Attivi'],['approvare','Da approvare'],['archivio','Archivio'],['artefatti','Artefatti']];
 let ORD=[],ART=[],oVista='attivi',oFire=0;
-const openOrd=(o,v)=>{D.classList.toggle('ord',o);$('#ord').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec');openSheet(false);if(v)oVista=v;renderOrd()}};
+const openOrd=(o,v)=>{D.classList.toggle('ord',o);$('#ord').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec','pla');openSheet(false);if(v)oVista=v;renderOrd()}};
 $('#obtn').onclick=()=>openOrd(true);$('#odone').onclick=()=>openOrd(false);
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,f,c)=>{const b=mk('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
@@ -900,7 +911,7 @@ function cardOrd(x){const c=mk('article','card'+(/^(fatto|scartato|annullato)$/.
  if(ac.childNodes.length)c.append(ac);return c}
 function cardArt(a){const c=mk('article','card');c.append(mk('div','tp',a.tipo||'artefatto'),mk('h3',null,a.titolo||'Senza titolo'));const mt=mk('div','mt');mt.append(mk('span',null,'Aggiornato '+giorno(a.aggiornato)));c.append(mt);
  if(/^https:\/\/claude\.ai\//.test(a.url||'')){const ac=mk('div','ac'),l=mk('a',null,'Apri ↗');l.href=a.url;l.target='_blank';l.rel='noopener noreferrer';ac.append(l);c.append(ac)}return c}
-function renderOrd(){const nApp=ORD.filter(x=>x.stato==='approvare').length;$('#obtn b').textContent=nApp?String(nApp):'';
+function renderOrd(){const nApp=ORD.filter(x=>x.stato==='approvare').length;$('#obtn b').textContent=nApp?String(nApp):'';plaPresto();
  if(!D.classList.contains('ord'))return;const S=$('#oseg');S.textContent='';for(const[k,n]of OSEG){const b=btn(n,()=>{oVista=k;renderOrd()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===oVista);S.append(b)}
  const att=ORD.filter(x=>/^(coda|lavoro|rifare|bloccato)$/.test(x.stato)).length;$('#osub').textContent=`${att} ${att===1?'attivo':'attivi'} · ${nApp} da approvare · nulla esce senza il tuo sì`;
  const L=$('#olist');L.textContent='';const vuoto=t=>L.append(mk('div','vuoto',t));
@@ -922,13 +933,17 @@ const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n
 const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
 async function comando(q){
  const t=norm(q).replace(/[.,;:!?«»"'’]/g,' ').replace(/\s+/g,' ').trim();
- if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
+ if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «paper», «studio», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
  if(/^(basta|stop|silenzio|zitto)$/.test(t)){if(tts)tts.stop();vctx=null;return true}
  {const o=t.match(/^(?:ordina|ordine)( subito)?(?: a| per)? (\w+)\s+(.+)$/);if(o&&NOMI.includes(o[2])){const k=o[2],testo=q.replace(new RegExp('^.*?'+k+'[,:]?\\s*','i'),'').trim();const tipo=(Object.entries(OTIPI).find(([,v])=>v[1]===k)||['libero'])[0];const x=await creaOrdine(k,tipo,testo,'voce',!!o[1]);rispondi(q,x?`Ordine per ${AG[k].n} registrato: ${OTIPI[tipo][0].toLowerCase()}. `+(x.msg||'Lo esegue la Redazione al prossimo giro.'):'Non riesco a salvare l\'ordine: serve l\'accesso al database.');return true}}
  if(/^(ordini|a che punto|stato ordini)/.test(t)){const a=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,p=ORD.filter(x=>x.stato==='approvare').length;openOrd(true,p?'approvare':'attivi');rispondi(q,`${a} ordini in corso, ${p} da approvare.`);return true}
+ if(/^(oggi|plancia|apri( la)? plancia)$/.test(t)){openPla(true,'oggi');rispondi(q,'Ecco la plancia di oggi.');return true}
+ if(/^(apri )?(i )?paper$/.test(t)){openPla(true,'paper');rispondi(q,'Apro i paper.');return true}
+ if(/^(apri )?(lo )?(studio|caroselli|calendario)$/.test(t)){openPla(true,'studio');rispondi(q,'Apro lo studio.');return true}
+ if(/^(salute|stato (delle )?attivita|apri( la)? salute)$/.test(t)){openPla(true,'salute');rispondi(q,'Controllo le attività programmate.');return true}
  if(/^apri( il)? radar/.test(t)){openRadar(true);rispondi(q,'Apro il Radar.');return true}
  if(/^apri( la)? (coda|decision)/.test(t)){openDec(true);rispondi(q,'Apro la coda da decidere.');return true}
- if(/^(chiudi|torna)/.test(t)){openRadar(false);openDec(false);openOrd(false);openProf(false);rispondi(q,'Fatto.');return true}
+ if(/^(chiudi|torna)/.test(t)){openPla(false);openRadar(false);openDec(false);openOrd(false);openProf(false);rispondi(q,'Fatto.');return true}
  if(/(da decidere|in coda|la coda|decisioni)/.test(t)){const att=DEC.filter(x=>x.stato==='attesa');if(!att.length){vctx=null;rispondi(q,'Niente da decidere: la coda è vuota.');return true}
   vctx=att[0];rispondi(q,(att.length===1?'Una voce in attesa. ':att.length+' voci in attesa. Prima: ')+leggiVoce(att[0]));return true}
  if(vctx&&/^(si|ok|approva|avvia|confermo)\b/.test(t)){const x=vctx;if(!await decidi(x,'si')){rispondi(q,'Non riesco a salvare: serve l\'accesso al database.');return true}vUltima=x;const n=prossima();vctx=n;rispondi(q,`Registrato sì: ${x.titolo}. Nulla parte da solo: lo esegue la prossima sessione.`+(n?' Prossima. '+leggiVoce(n):' Coda finita.'));return true}
@@ -967,6 +982,70 @@ comandoV=comando;
    const db=await use('db');if(!db){msg('Serve l’accesso al database.');return}let n=0;
    for(const [k,v] of Object.entries(dati||{})){if(!COLL.includes(k.split('/')[0])||k.split('/').length!==2||!v||typeof v!=='object')continue;try{await db.doc(k).set(v);n++}catch(e){}}
    $('#vpw').value='';msg(`Ripristinati ${n} documenti.`);LOADALL()}catch(e){msg('File non valido o frase sbagliata.')}};}
+// ---- PLANCIA: Oggi · Paper · Studio · Salute ----
+let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['paper','Paper'],['studio','Studio'],['salute','Salute']];
+const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni giorno alle 6:43',h:[[6,43]],ore:24},
+ {id:TRIG,n:'Redazione · ordini agli agenti',q:'Ogni giorno alle 7:47, 13:47 e 20:47',h:[[7,47],[13,47],[20,47]],ore:12},
+ {id:'trig_01UfgjKZQci4F9tJqq4CYx2S',n:'Ronda dei canali ufficiali',q:'Il lunedì alle 7:23',h:[[7,23]],dow:1,ore:168},
+ {id:'trig_0197hLtg835QTAyDojVobGYR',n:'Miglioramento dell’app',q:'Il venerdì alle 21:43',h:[[21,43]],dow:5,ore:168}];
+const prossimo=g=>{const n=new Date();for(let k=0;k<8;k++)for(const[h,m]of g.h){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,h,m);if(d>n&&(g.dow==null||d.getDay()===g.dow))return d}return null};
+const ora=d=>d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const quando=d=>{const o=new Date();o.setHours(0,0,0,0);const g=Math.round((new Date(d).setHours(0,0,0,0)-o)/864e5);return g===0?'oggi':g===1?'domani':g===-1?'ieri':g>1&&g<7?new Date(d).toLocaleDateString('it-IT',{weekday:'long'}):giorno(d)};
+const openPla=(o,v)=>{D.classList.toggle('pla',o);$('#pla').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec','ord');openSheet(false);if(v)pVista=v;renderPla();if(pVista==='salute'||(pVista==='oggi'&&!SAL))statoGiri()}};
+$('#pbtn').onclick=()=>openPla(true);$('#pldone').onclick=()=>openPla(false);
+const sezT=t=>mk('div','sez',t);
+const pOrd=async(c,agente,tipo,testo)=>{const m=c.querySelector('.stato')||c.appendChild(mk('div','stato'));m.textContent='Invio…';const x=await creaOrdine(agente,tipo,testo,'plancia',false);m.textContent=x?`In coda per ${AG[agente].n} ✓ · lo segui in Ordini`:'Non salvato: serve l’accesso al database.'};
+const conNota=(ac,ph,f)=>{if(ac.querySelector('.nota'))return;const n=mk('div','nota');const inp=mk('input');inp.type='text';inp.maxLength=300;inp.placeholder=ph;n.append(inp,btn('Invia',()=>{const v=inp.value.trim();if(v){n.remove();f(v)}},'si'));ac.append(n);inp.focus()};
+async function mcpSrv(mcp,tool){try{const l=await mcp.listTools();const s=l.servers.find(s=>(s.tools||[]).some(t=>t.name===tool));if(s)return s.server}catch(e){if(e&&e.code==='held_export')throw e}return'Claude Code Remote'}
+const pj=r=>{let p=r&&r.payload!==undefined?r.payload:r;if(p&&Array.isArray(p.content)){const t=p.content.find(c=>c.type==='text');p=t?t.text:p}if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}return p};
+async function statoGiri(){const mcp=await use('mcp');if(!mcp){salMsg='Lo stato in tempo reale si vede nell’app di Claude con Claude Code collegato.';renderPla();return}
+ try{const srv=await mcpSrv(mcp,'list_triggers');const p=pj(await mcp.callTool(srv,'list_triggers',{limit:50}));const a=Array.isArray(p)?p:(p&&(p.triggers||p.data||p.items))||[];SAL={};for(const t of a)if(t&&t.id)SAL[t.id]=t;salMsg=''}
+ catch(e){const c=e&&e.code;salMsg=c==='approval_required'||c==='consent_required'||c==='not_in_manifest'?'Serve il tuo permesso per leggere lo stato: tocca «Aggiorna» e consenti.':c==='server_not_connected'||c==='needs_reauth'?'Claude Code non è collegato: controlla i connettori di claude.ai.':'Stato non disponibile ora.'}renderPla()}
+const salute=g=>{const t=SAL&&SAL[g.id];if(!t)return null;const lr=t.last_run||{};const f=lr.fired_at||lr.finished_at;
+ if(t.enabled===false)return['pausa','In pausa'];if(lr.status&&!/SUCC/i.test(lr.status))return['ko','Ultimo giro non riuscito'];if(f&&Date.now()-new Date(f)>g.ore*1.5*36e5)return['ko','In ritardo'];return f?['ok','Regolare · '+quando(f)+' '+ora(new Date(f))]:['ok','Mai partito finora']};
+const rilT={};
+async function rilancia(g,b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Conferma: consuma token';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Rilancia ora'}},4000);return}
+ b.disabled=true;if(Date.now()-(rilT[g.id]||0)<3e5){b.textContent='Già rilanciato: aspetta 5 minuti';return}const mcp=await use('mcp');if(!mcp){b.textContent='Non disponibile qui';return}
+ try{await mcp.callTool(await mcpSrv(mcp,'fire_trigger'),'fire_trigger',{trigger_id:g.id});rilT[g.id]=Date.now();b.textContent='Partito ✓'}catch(e){b.disabled=false;b.dataset.ok='';b.textContent=e&&(e.code==='approval_required'||e.code==='consent_required')?'Consenti e riprova':'Non partito · riprova'}}
+function tile(n,l,f,c){const b=btn('',f,'tile'+(c?' '+c:''));b.append(mk('b',null,String(n)),mk('span',null,l));b.setAttribute('aria-label',n+' '+l);return b}
+function uscite(){const o=new Date();o.setHours(0,0,0,0);const L=[...((RED&&RED.calendario)||[]).map(x=>({d:x.data,t:x.titolo})),...DEC.filter(x=>x.uscita&&x.stato==='si').map(x=>({d:x.uscita,t:x.titolo}))];return L.filter(x=>new Date(x.d)>=o).sort((a,b)=>a.d.localeCompare(b.d))}
+function vOggi(L){const n=new Date();L.append(mk('div','salve',n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})),mk('h3','benv',n.getHours()<13?'Buongiorno, Direttore.':n.getHours()<19?'Buon pomeriggio, Direttore.':'Buonasera, Direttore.'));
+ const dec=DEC.filter(x=>x.stato==='attesa').length,app=ORD.filter(x=>x.stato==='approvare').length,lav=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,rad=((RDR&&RDR.schede)||[]).length;
+ const g=mk('div','tiles');g.append(tile(dec,'da decidere',()=>openDec(true),dec?'cy':''),tile(app,'da approvare',()=>openOrd(true,'approvare'),app?'or':''),tile(lav,'al lavoro',()=>openOrd(true,'attivi')),tile(rad,'dal radar',()=>openRadar(true)));L.append(g);
+ L.append(sezT('Prossime uscite'));const u=uscite();if(!u.length)L.append(mk('div','vuoto','Nessuna uscita in calendario.'));for(const x of u.slice(0,3)){const r=mk('div','riga');r.append(mk('b',null,quando(x.d)),mk('span',null,x.t));L.append(r)}
+ L.append(sezT('Dal radar'));const sc=((RDR&&RDR.schede)||[]).slice(0,3);if(!sc.length)L.append(mk('div','vuoto','Il briefing arriva alle 6:43.'));
+ for(const x of sc){const a=mk('a','riga');if(/^https:\/\//.test(x.link||'')){a.href=x.link;a.target='_blank';a.rel='noopener noreferrer'}const i=mk('i');i.style.color=AG[x.agente]?AGC(x.agente):'#00bfff';a.append(i,mk('span',null,x.perche||x.titolo));L.append(a)}
+ L.append(sezT('Prossimi giri'));for(const g of GIRI){const d=prossimo(g),s=salute(g),r=mk('div','riga');r.append(mk('b',null,d?quando(d)+' '+ora(d):'—'),mk('span',null,g.n));if(s&&s[0]!=='ok')r.append(mk('em','st bloccato',s[1]));L.append(r)}}
+function vPaper(L){if(!RED){L.append(mk('div','vuoto','Indice dei paper non trovato.'));return}
+ for(const x of RED.paper){const c=mk('article','card');const pr=(RED.programmi[x.programma]||{}).nome||x.programma.replace(/^./,m=>m.toUpperCase());c.append(mk('div','tp',pr),mk('h3',null,x.titolo));
+  const mt=mk('div','mt');mt.append(mk('span',null,`${x.versione} · ${giorno(x.data)}`),mk('span','st'+(x.doi?' lavoro':''),x.doi?'DOI':'DOI in attesa'));if(x.errata)mt.append(mk('span','st approvare',x.errata+' errata'));c.append(mt);
+  if(x.post)c.append(mk('p',null,'Post: '+x.post+(x.uscita?' · '+quando(x.uscita):'')));for(const e of x.ultime_errata)c.append(mk('p','er',e));
+  const ac=mk('div','ac'),rif=`«${x.titolo}» (${x.file}, ${x.versione})`;
+  ac.append(btn('Fai verificare',()=>pOrd(c,'cassius','verifica',`Verifica il paper ${rif}: fonti, numeri, date ed errata aperte. Verdetto APPROVED o EDITABILE con correzioni puntuali.`),'si'),
+   btn('Aggiorna',()=>conNota(ac,'Cosa aggiornare',v=>pOrd(c,'filo','paper',`Aggiorna il paper ${rif}: ${v}. Nuova versione con nota di versione; nessuna sostituzione silenziosa.`))),
+   btn('Ricava un post',()=>pOrd(c,'filo','post',`Ricava un post Instagram dal paper ${rif}: proposta di carosello e testi da far verificare a Cassius. Nulla si pubblica senza il Direttore.`)));c.append(ac);L.append(c)}
+ const pg=Object.entries(RED.programmi).filter(([k])=>!RED.paper.some(x=>x.programma===k));if(pg.length){L.append(sezT('Programmi senza paper'));for(const[k,v]of pg){const c=mk('article','card');c.append(mk('div','tp',v.nome),mk('p',null,v.tema),mk('div','mt',v.stato));L.append(c)}}}
+function vStudio(L){const o=new Date();o.setHours(0,0,0,0);const u=uscite(),cal=mk('div','cal');
+ for(let k=0;k<14;k++){const d=new Date(o.getTime()+k*864e5),iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,it=u.filter(x=>x.d===iso),c=mk('div','gg'+(k===0?' oggi':'')+(it.length?' pieno':''));
+  c.append(mk('span',null,d.toLocaleDateString('it-IT',{weekday:'narrow'})),mk('b',null,d.getDate()));c.setAttribute('aria-label',d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'})+(it.length?': '+it.map(x=>x.t).join(', '):''));cal.append(c)}
+ L.append(sezT('Calendario · 14 giorni'),cal);for(const x of u.slice(0,4)){const r=mk('div','riga');r.append(mk('b',null,quando(x.d)),mk('span',null,x.t));L.append(r)}
+ L.append(sezT('Caroselli'));if(!RED||!RED.caroselli.length){L.append(mk('div','vuoto','Nessun carosello nel kit.'));return}
+ for(const k of RED.caroselli){const c=mk('article','card car');const mt=mk('div','mt');mt.append(mk('span',null,k.rubrica),mk('span','st'+(k.stato==='approvato'?' lavoro':' approvare'),k.stato==='approvato'?'Approvato da Cassius':k.stato));c.append(mt);
+  const sv=mk('div','sv');sv.tabIndex=0;sv.setAttribute('aria-label','Slide di '+k.rubrica+': scorri');for(const s of k.slide){const f=mk('figure');if(s.img){const im=mk('img');im.src=s.img;im.alt=`Slide ${s.n}: ${s.titolo}`;im.loading='lazy';im.decoding='async';f.append(im)}else f.append(mk('div','vuoto','Slide '+s.n));sv.append(f)}
+  const sn=mk('div','sn');let i=0,raf=0;const mostra=()=>{const s=k.slide[i];sn.textContent=`${i+1}/${k.slide.length} · ${s.codice}${s.titolo?' — '+s.titolo.replace(/\*/g,''):''}`};mostra();
+  sv.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const j=Math.round(sv.scrollLeft/Math.max(1,sv.clientWidth));if(j!==i&&k.slide[j]){i=j;mostra()}})},{passive:true});
+  const ac=mk('div','ac');ac.append(btn('Nota su questa slide',()=>{const s=k.slide[i];conNota(ac,'Nota per Vesper sulla slide '+s.n,v=>pOrd(c,'vesper','carosello',`Carosello ${k.rubrica} (kit/${k.id}), slide ${s.n} «${s.codice}»: ${v}`))},'si'),
+   btn('Fai verificare',()=>pOrd(c,'cassius','verifica',`Verifica il carosello ${k.rubrica} (kit/${k.id}) contro il paper collegato: testi, numeri e fonti slide per slide.`)));c.append(sv,sn,ac);L.append(c)}}
+function vSalute(L){const r0=mk('div','rw');r0.append(mk('span','note',salMsg||(SAL?'Stato letto adesso.':'Leggo lo stato…')),btn('Aggiorna',()=>{salMsg='';SAL=null;renderPla();statoGiri()}));L.append(r0);
+ for(const g of GIRI){const c=mk('article','card'),s=salute(g),d=prossimo(g);c.append(mk('h3',null,g.n));const mt=mk('div','mt');mt.append(mk('span',null,g.q));if(s)mt.append(mk('span','st'+(s[0]==='ok'?' lavoro':s[0]==='pausa'?'':' bloccato'),s[1]));c.append(mt);
+  if(d)c.append(mk('p',null,'Prossimo: '+quando(d)+' alle '+ora(d)));const ac=mk('div','ac');ac.append(btn('Rilancia ora',b=>rilancia(g,b)));c.append(ac);L.append(c)}
+ L.append(mk('p','note','Rilanciare un’attività consuma token del tuo piano: chiedo sempre una conferma.'))}
+function plaBadge(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):''}
+function plaAgg(){plaBadge();if(D.classList.contains('pla')&&pVista==='oggi')renderPla()}
+function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):'';
+ if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='salute'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
+ const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,paper:vPaper,studio:vStudio,salute:vSalute})[pVista](L)}
+plaR=plaAgg;fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;renderPla()}).catch(()=>{});
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
 cv.addEventListener('pointerdown',()=>{if(D.classList.contains('open'))openSheet(false)});
@@ -995,14 +1074,22 @@ if(FX){const[{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=FX;co
 $('#q').onclick=e=>{if(!comp)return;hq=!hq;low=-99;e.target.setAttribute('aria-pressed',hq)};
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);if(comp){comp.setPixelRatio(dpr);comp.setSize(w,h)}C.aspect=w/h;C.fov=w<h?50:38;C.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv);size();
-// ---- ciclo a 60 fps (30 a riposo), risoluzione che si adatta ----
+// ---- ciclo: fino a 120 fps mentre tocchi (dove lo schermo lo concede), 60 normale, 30 a riposo o in risparmio; risoluzione che si adatta ----
 let idleT=0,fpsOk=0,cardI=0;const sveglia=()=>idleT=0;['pointerdown','keydown','wheel'].forEach(e=>addEventListener(e,sveglia,{passive:true}));
+let eco=false,ecoMan=null;try{if(localStorage.getItem('nx-eco')==='1'){ecoMan=true;eco=true}}catch(e){}
+$('#eco').setAttribute('aria-pressed',!!ecoMan);
+$('#eco').onclick=e=>{ecoMan=ecoMan?null:true;eco=!!ecoMan;ecoT=0;if(eco)setDpr(1.25);e.currentTarget.setAttribute('aria-pressed',!!ecoMan);try{localStorage.setItem('nx-eco',ecoMan?'1':'0')}catch(_){}};
 function setDpr(v){v=Math.max(1.25,Math.min(DPRMAX,v));if(v===dpr)return;dpr=v;R.setPixelRatio(dpr);size()}
-let panT=1,low=0,last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0;
+let panT=1,low=0,last=performance.now(),acc=0,T=0,fr=0,fpsT=0,ms=0,scrT=0,raw=1/60,tgt=60,ecoT=0,foglio=false;
+// sotto un pannello aperto la sala si vede sfocata: bastano 20 fotogrammi al secondo
+new MutationObserver(()=>{foglio=/\b(radar|dec|ord|pla|prof)\b/.test(D.className)}).observe(D,{attributes:true,attributeFilter:['class']});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){
  requestAnimationFrame(loop);window.__ok=1;
- const d=(now-last)/1000;last=now;acc+=d;idleT+=d;const riposo=idleT>30&&mode==='sala'&&!talking;if(acc<(riposo?1/31:1/61))return;const dt=Math.min(acc,.1);acc=0;
+ const d=(now-last)/1000;last=now;acc+=d;idleT+=d;if(d<.25)raw=raw*.95+d*.05;
+ // Basso consumo di iOS: il sistema dà 30 fps. Lo riconosco e alleggerisco io, invece di inseguire i 60.
+ if(ecoMan===null){const lento=raw>.028;ecoT=lento===eco?0:ecoT+d;if(ecoT>4){eco=lento;ecoT=0;if(eco)setDpr(1.25)}}
+ const riposo=idleT>30&&mode==='sala'&&!talking;tgt=eco||riposo?30:foglio?20:(drag||idleT<2)?120:60;if(acc<1/(tgt+1))return;const dt=Math.min(acc,.1);acc=0;
  const t0=performance.now();T+=dt;
  if(giro&&!drag)az+=dt*.15;
  {let gp,gt;const cz=false;
@@ -1020,7 +1107,7 @@ function loop(now){
  PAN.forEach((p,i)=>{p.m.position.y=p.y+Math.sin(T*.8+i*2)*.02});
  (hq&&comp)?comp.render(dt):R.render(S,C);
  ms=ms*.9+(performance.now()-t0)*.1;fr++;fpsT+=dt;
- if(fpsT>=1){const f=fr/fpsT;if(!riposo&&T>3){if(f<50){fpsOk=0;if(dpr>1.25)setDpr(dpr-.25);else if(hq&&f<24){low++;if(low>2){hq=false;$('#q').setAttribute('aria-pressed',false)}}}else{low=0;if(++fpsOk>5&&dpr<DPRMAX){fpsOk=0;setDpr(dpr+.25)}}}$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms`;fr=0;fpsT=0}
+ if(fpsT>=1){const f=fr/fpsT;if(tgt>=60&&!eco&&T>3){if(f<50){fpsOk=0;if(dpr>1.25)setDpr(dpr-.25);else if(hq&&f<24){low++;if(low>2){hq=false;$('#q').setAttribute('aria-pressed',false)}}}else{low=0;if(++fpsOk>5&&dpr<DPRMAX){fpsOk=0;setDpr(dpr+.25)}}}$('#perf').textContent=`${Math.round(fr/fpsT)} fps · ${ms.toFixed(1)} ms${eco?' · risparmio':''}`;fr=0;fpsT=0}
 }
 // shader pronti prima del primo fotogramma: niente scatti alla prima chiamata o al primo cambio di vista
 {const nasc=[];S.traverse(o=>{if(!o.visible){o.visible=true;nasc.push(o)}});try{R.compile(S,C)}catch(e){}nasc.forEach(o=>o.visible=false)}
