@@ -324,7 +324,7 @@ const LAY=['ambrose','lucien','pascal','cassius','filo','vesper','zephyr'],RAD=3
 const INI={filo:'attende',lucien:'lavora',cassius:'pausa',ambrose:'lavora',pascal:'pausa',vesper:'attende',zephyr:'dorme'};
 const PGEO=new THREE.PlaneGeometry(.875,1.75,72,144);PGEO.translate(0,.875,0);
 const FV={filo:.12,cassius:.11,ambrose:.075,lucien:.085,vesper:.115,pascal:.1,zephyr:.12};
-const LM={filo:[[.467,.122],[.524,.122],[.502,.149]],lucien:[[.484,.175],null,[.47,.2]],cassius:[[.473,.109],[.529,.109],[.498,.142]],ambrose:[[.44,.101],[.489,.101],[.467,.127]],pascal:[[.458,.122],[.538,.122],[.502,.158]],vesper:[[.54,.117],null,[.503,.145]],zephyr:[[.443,.137],[.531,.137],[.478,.163]]};
+const LM={filo:[[.467,.122],[.524,.122],[.502,.149]],lucien:[[.484,.175],null,[.47,.2]],cassius:[[.473,.109],[.529,.109],[.498,.142]],ambrose:[[.44,.101],[.489,.101],[.467,.127]],pascal:[[.458,.122],[.538,.122],[.502,.158]],vesper:[[.481,.112],[.548,.109],[.514,.141]],zephyr:[[.443,.137],[.531,.137],[.478,.163]]};
 // inquadratura: centro del volto (occhi+bocca) al centro orizzontale e al 40% dall'alto
 function cropOf(id,cw,chh){const L=LM[id],p=[L[0],L[1],L[2]].filter(Boolean),fx=p.reduce((a,q)=>a+q[0],0)/p.length,fy=1-(L[0][1]+L[2][1])/2;return new THREE.Vector4(fx-cw/2,fy-.6*chh,cw,chh)}
 const PV=`uniform sampler2D dep;uniform float t,sd;varying vec2 vUv;varying float vY;void main(){vUv=uv;vec3 p=position;float d=texture2D(dep,uv).r;p.z+=d*.26;
@@ -697,7 +697,7 @@ const CF2=CF.replace('uniform float t,k,tk,sel,att,wk,zm;','uniform float t,k,tk
  .replace('void main(){vec2 u=vUv;','void main(){if(abs(vUv.y-.5)>on*.52)discard;vec2 u=vUv;u.x+=(1.-on)*sin(u.y*90.+t*50.)*.015;')
  .replace('gl_FragColor=vec4(o,1.);}','o+=c*smoothstep(.025,0.,abs(abs(vUv.y-.5)-on*.5))*2.5*(1.-on*on);gl_FragColor=vec4(o,.88);}');
 const su={map:{value:null},dep:{value:null},ui:{value:null},crop:{value:new THREE.Vector4()},c:{value:new THREE.Color()},par:{value:new THREE.Vector2()},t:U.t,k:{value:1},tk:{value:0},sel:{value:1},att:{value:0},wk:{value:0},zm:{value:1},on:{value:0},zc:{value:new THREE.Vector2(.5,.64)},ew:{value:0},mw:{value:new THREE.Vector3()},fb:{value:new THREE.Vector4(-9,-9,1,1)},vt:{value:null}};
-const FB={"ambrose": [0.2949, 0.0273, 0.3438, 0.1719], "cassius": [0.3242, 0.0391, 0.3438, 0.1719], "filo": [0.3301, 0.0488, 0.3438, 0.1719], "lucien": [0.2969, 0.1016, 0.3438, 0.1719], "pascal": [0.3301, 0.0537, 0.3438, 0.1719], "vesper": [0.3301, 0.0449, 0.3438, 0.1719], "zephyr": [0.3047, 0.0635, 0.3438, 0.1719]},VT={};let blT=1.5,blK=-1,vsT=0;const vsG=new THREE.Vector3();
+const FB={"ambrose": [0.2949, 0.0273, 0.3438, 0.1719], "cassius": [0.3242, 0.0391, 0.3438, 0.1719], "filo": [0.3301, 0.0488, 0.3438, 0.1719], "lucien": [0.2969, 0.1016, 0.3438, 0.1719], "pascal": [0.3301, 0.0537, 0.3438, 0.1719], "zephyr": [0.3047, 0.0635, 0.3438, 0.1719]},VT={};let blT=1.5,blK=-1,vsT=0;const vsG=new THREE.Vector3();
 const SCR=new THREE.Group();SCR.position.set(0,2.1,-.8);S.add(SCR);SCR.visible=false;
 const scrM=new THREE.Mesh(new THREE.PlaneGeometry(CW*2.1,CH*2.1),new THREE.ShaderMaterial({uniforms:su,vertexShader:CV,fragmentShader:CF2,transparent:true}));SCR.add(scrM);
 const scrB=new THREE.Mesh(new THREE.PlaneGeometry(CW*2.5,CH*2.4),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false}));scrB.position.z=-.08;SCR.add(scrB);

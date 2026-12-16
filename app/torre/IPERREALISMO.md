@@ -1,6 +1,6 @@
 # Volti iperrealistici — piano e prompt
 
-*16/12/2026. Proposta per il Direttore: i ritratti anime restano canone finché non ne approvi la versione fotografica.*
+*16/12/2026. Pilota fatto con Vesper (v16.4). I ritratti anime restano canone per gli altri sei finché non ne approvi la versione fotografica.*
 
 ## Come funziona (gratis, nessuna API)
 1. **Tu** generi con Nano Banana (app Gemini, gratuita) la versione fotografica di ogni ritratto, **partendo dal ritratto ufficiale caricato come immagine**, con il prompt 1. Si comincia da un solo agente (Filo) come pilota.
@@ -15,7 +15,9 @@
 - Nessuna espressione o posa che imiti una persona, un marchio o un personaggio esistente.
 
 ## Prompt 1 — ritratto fotografico (allegare il ritratto ufficiale)
-> Trasforma questo personaggio illustrato in una fotografia iperrealistica di una persona inventata, che non somigli a nessuna persona reale. Mantieni **identici** inquadratura, posa, proporzioni, posizione della testa, abiti, colori, oggetti in mano e sfondo (sala dati notturna con pannelli ciano). Formato verticale 1:2, figura intera, stessa posizione nel quadro al pixel. Pelle con pori e piccole imperfezioni naturali, capelli a ciocche reali, occhi con riflessi credibili, luce fredda ciano dai monitor e luce calda debole di riempimento, obiettivo 50 mm, f/2.8, grana leggera da cinema. Niente testo, niente etichetta del nome, niente filtri da beauty.
+> Modifica questa immagine, non crearne una nuova. Cambia SOLO lo stile: da illustrazione a fotografia iperrealistica di una persona inventata, che non somigli a nessuna persona reale. Mantieni **identici** inquadratura, posa, proporzioni, posizione della testa, abiti, colori, oggetti in mano e sfondo (sala dati notturna con pannelli ciano). Formato verticale 1:2, figura intera, stessa posizione nel quadro al pixel. Pelle con pori e piccole imperfezioni naturali, capelli a ciocche reali, occhi con riflessi credibili, luce fredda ciano dai monitor e luce calda debole di riempimento, obiettivo 50 mm, f/2.8, grana leggera da cinema. Niente testo, niente etichetta del nome, niente filtri da beauty.
+
+Lezione dal pilota: «modifica questa immagine» e l'elenco esplicito di abiti, oggetti ed espressione da tenere (e di cosa NON aggiungere) evitano che Nano Banana reinventi il personaggio.
 
 Dettagli da aggiungere per agente (dal canone in `PERSONAGGI.md`):
 - **Filo**: ventenne, capelli castani spettinati, occhi castani, sorriso gentile.

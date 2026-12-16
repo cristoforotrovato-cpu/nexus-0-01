@@ -94,7 +94,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     prova('«passami Cassius» cambia agente', /Cassius/.test(await di('Passami Cassius')) && /Cassius/.test(await p.getAttribute('#t', 'placeholder') || ''));
     await p.evaluate(() => { document.body.classList.remove('open'); }); await p.click('#cend').catch(() => {}); await p.waitForTimeout(1500);
 
-    for (const id of ['cassius', 'lucien']) {
+    for (const id of ['cassius', 'lucien', 'vesper']) {
       await p.click(`[data-a=${id}]`); await p.waitForTimeout(3000);
       prova(`la chiamata a ${id} si apre`, await p.evaluate(() => document.body.classList.contains('incall')));
       await p.click('#cvolto'); await p.waitForTimeout(2500);

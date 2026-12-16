@@ -181,3 +181,8 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Microfono sempre visibile. Nel browser e nell'app desktop detta e invia da solo dopo una pausa; su iPhone apre la tastiera per dettare col suo microfono.
 - Comandi capiti dall'app, senza AI e senza token: «aiuto», «briefing», «cosa c'è da decidere» poi «sì», «no», «salta», «annulla»; «passami Cassius»; «Cassius, …» per parlare a un agente; «apri il radar», «apri la coda», «chiudi»; «basta». Le risposte sono lette ad alta voce con la voce dell'agente. Un sì a voce registra la scelta e si può annullare; nulla parte da solo.
 - Prove: 24/24 (6 nuove per la voce).
+
+## v16.4 — 16/12/2026 — Vesper in foto (pilota iperrealismo)
+- Il Direttore ha generato con Nano Banana la versione fotografica di Vesper, fedele al canone (uniforme nera con l'oro, monocolo, caschetto, sguardo freddo), con il prompt di `IPERREALISMO.md`. Il primo tentativo aveva cambiato abiti ed espressione ed è stato scartato.
+- Nuovo `strumenti/ologrammi/prep-foto.py` (scontorno `isnet-general-use`). Ologramma, profondità, punti del viso e ritratto della scheda aggiornati; l'illustrazione resta in `prova/ritratti/anime/`.
+- Battito di ciglia e labiale di Vesper sospesi finché non arriva il foglio delle espressioni sulla foto. Test: 26/26, con il Volto di Vesper.
