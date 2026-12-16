@@ -1,8 +1,8 @@
 {
- "skill": "c088a724.0c8ca029",
+ "skill": "c088a724.d25982bf",
  "harness": "1.1",
  "name": "Watchtower Briefing",
- "prompt": "Briefing del mattino della Watchtower di Nexus: le 3 schede del Radar da leggere oggi, con campo e fonte, ognuna apre la fonte ufficiale; quante novità ha letto la ronda. Molto in stile Nexus, futuristico: quante decisioni aspettano nella coda e la domanda del giorno.",
+ "prompt": "Briefing del mattino della Watchtower di Nexus: le 3 schede del Radar da leggere oggi, con campo e fonte, ognuna apre la fonte ufficiale; quante novità ha letto la ronda. Molto in stile Nexus, futuristico: quante decisioni aspettano nella coda e la domanda del giorno. Allineato alla Watchtower: mostra anche i Fili (i temi che incrociano più fonti, stesso motore dell'app) e la striscia in alto apre l'app.",
  "look": {
   "level": 2,
   "style": "Terminale Nexus",

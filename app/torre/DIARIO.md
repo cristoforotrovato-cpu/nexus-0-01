@@ -234,3 +234,9 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 ## v18.3 — 16/12/2026 — Zephyr fa analisi serie
 - Il giro del venerdì cerca opportunità di guadagno, crescita e miglioramento. Per ogni proposta fa un'analisi su fonti pubbliche (al massimo 12 ricerche web): confronti con progetti simili (cosa si può prendere, con la licenza, e cosa no), potenziale di brevetto con l'anteriorità trovata, etica (GDPR, AI Act, sicurezza, persone vulnerabili). Una proposta che non regge eticamente viene sostituita.
 - Nell'app ogni proposta ha un riquadro «Analisi» che si apre al tocco. Restano valutazioni preliminari e private: niente divulgazione prima di un parere. Test: 39/39.
+
+## v19 — 16/12/2026 — widget allineato, Salute personale
+- Widget: mostra i Fili (stesso motore dell'app) nel formato extra-grande, in quello orizzontale per iPad e nella schermata di blocco; la striscia «Fili» e quella in alto aprono la Watchtower. Il briefing del mattino scrive i primi 3 fili in `oggi.json` (solo nomi di concetti pubblici).
+- Plancia: la vista che si chiamava «Salute» (le attività programmate) ora è **Attività**. **Salute** è nuova: i dati dell'Apple Watch (passi, battito a riposo, variabilità cardiaca, sonno, energia attiva, esercizio) importati da un Comando rapido di iOS. Medie a 7, 30 o 90 giorni, confronto col periodo prima, mini-grafici.
+- Privacy: dati sanitari (art. 9 GDPR) solo nel database privato dell'app (`salute/AAAA-MM-GG`). Mai nei repo, nel widget o mandati agli agenti; inclusi nel backup cifrato della Cassaforte; «Cancella tutto» con conferma. Valori impossibili scartati all'import. Non è un parere medico.
+- Né le pagine né i widget di Claude possono leggere Salute di Apple direttamente: il Comando rapido (gratuito, sul telefono) è il ponte. Voce: «salute», «attività». Test: 40/40.

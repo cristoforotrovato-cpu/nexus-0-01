@@ -24,7 +24,7 @@ const coda = n => n === 1 ? "1 da decidere" : n + " da decidere";
 
 widget = {
   layout: 2,
-  initialState: { at: 0, lette: 0, schede: [], campi: {}, attesa: 0, domanda: "" },
+  initialState: { at: 0, lette: 0, schede: [], campi: {}, attesa: 0, domanda: "", filo: "" },
   refreshMinutes: 60,
   async load(ctx) {
     const r = await fetch(URL_DATI);
@@ -38,6 +38,8 @@ widget = {
     ctx.state.domanda = text(d.domanda).slice(0, 90);
     ctx.state.schede = (Array.isArray(d.schede) ? d.schede : []).filter(p => p && text(p.perche) && /^https:\/\//.test(text(p.link))).slice(0, 3)
       .map(p => ({ campo: text(p.campo), fonte: text(p.fonte), perche: text(p.perche), link: text(p.link) }));
+    // The Fili: the same cross-source engine as the app (topic names only, no private data).
+    ctx.state.filo = (Array.isArray(d.fili) ? d.fili : []).filter(x => x && text(x.nome)).slice(0, 3).map(x => text(x.nome).slice(0, 28)).join(" · ");
     const c = d.campi && typeof d.campi === "object" ? d.campi : {};
     ctx.state.campi = Object.fromEntries(Object.keys(CAMPI).map(k => [k, typeof c[k] === "number" ? c[k] : 0]));
   },
@@ -64,6 +66,9 @@ widget = {
       HStack({ spacing: 6, align: "center", height: 41 }, t(list.length ? segnali(list.length) : (s.at ? "Radar calmo" : "In arrivo"), 34, "bold", { accentable: true, contentTransition: "numericText" }), cursor(34)),
       rule(w));
 
+    // The strip of Fili: the threads that cross several sources. It opens the app, where each thread becomes ideas and orders.
+    const fili = text(s.filo);
+    const filiRow = () => fili ? Link(APP, HStack({ spacing: 8, height: 32, ...LEFT }, lab("Fili", 13, CYAN), t(fili, 13, "semibold", { minScale: 0.8, ...LEFT }))) : null;
     // The new blocks of extra large: new items by field (cyan bars on 1 base line) and the open channel.
     const keys = Object.keys(CAMPI), mx = Math.max(1, ...keys.map(k => s.campi[k] || 0));
     const bars = (w, bh) => VStack({ align: "leading", spacing: 6, ...LEFT },
@@ -109,11 +114,11 @@ widget = {
     const rows = VStack({ align: "leading", spacing: 0, ...LEFT }, list.map(p => row(p, rh, 15, true)));
     if (wide) {
       return ZStack({ ...base, padding: { horizontal: 4, bottom: 4 }, align: "topTrailing" }, HStack({ spacing: 32, align: "top", ...FULL },
-        VStack({ align: "leading", spacing: 16, maxWidth: "infinity", maxHeight: "infinity" }, top(56), canale(), Spacer({ minLength: 0 }), bars((ctx.width - 80) / 2, 60)),
+        VStack({ align: "leading", spacing: 16, maxWidth: "infinity", maxHeight: "infinity" }, top(56), filiRow(), canale(), Spacer({ minLength: 0 }), fili ? null : bars((ctx.width - 80) / 2, 60)),
         VStack({ align: "leading", spacing: 8, maxWidth: "infinity", maxHeight: "infinity" }, lab("I tre da leggere", 13, GRAY, { height: 32, ...LEFT }), rows, Spacer({ minLength: 0 }))), refreshBtn());
     }
     return ZStack({ ...base, padding: { horizontal: 4, bottom: 4 }, align: "topTrailing" }, VStack({ align: "leading", spacing: 12, ...FULL },
-      top(56), rows, xl ? bars(ctx.width - 48, 70) : null, xl ? canale() : null), refreshBtn());
+      top(56), xl ? filiRow() : null, rows, xl && !fili ? bars(ctx.width - 48, 70) : null, xl ? canale() : null, xl ? Spacer({ minLength: 0 }) : null), refreshBtn());
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
@@ -121,7 +126,7 @@ widget = {
     rectangular: ctx => VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
       Text("WATCHTOWER", { font: 15, weight: "semibold", design: "monospaced", lineLimit: 1 }),
       Text(ctx.state.schede.length ? segnali(ctx.state.schede.length) : (ctx.state.at ? "Radar calmo" : "Arriva domattina"), { font: 15, lineLimit: 1, minScale: 0.6 }),
-      Text(ctx.state.attesa ? coda(ctx.state.attesa) : (ctx.state.schede.length ? campo(ctx.state.schede[0].campo) : "Nexus 0.01"), { font: 15, lineLimit: 1, minScale: 0.6, color: "secondary" })),
+      Text(ctx.state.attesa ? coda(ctx.state.attesa) : (ctx.state.filo ? "Filo: " + ctx.state.filo.split(" · ")[0] : ctx.state.schede.length ? campo(ctx.state.schede[0].campo) : "Nexus 0.01"), { font: 15, lineLimit: 1, minScale: 0.6, color: "secondary" })),
     inline: ctx => Text(ctx.state.schede.length ? (ctx.state.attesa ? segnali(ctx.state.schede.length) + " · " + ctx.state.attesa + " in coda" : "Nexus: " + segnali(ctx.state.schede.length)) : "Watchtower Nexus"),
   },
 };

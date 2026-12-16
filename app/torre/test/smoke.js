@@ -39,7 +39,7 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     window.__fired = [];
     const MCP = { listTools: async () => ({ servers: [{ server: 'Claude Code Remote', authStatus: 'connected', tools: [{ name: 'fire_trigger', description: '' }, { name: 'list_triggers', description: '' }] }] }), callTool: async (sv, t, i) => { if (t === 'list_triggers') return { payload: { content: [{ type: 'text', text: JSON.stringify({ triggers: [{ id: 'trig_012jmUicyYeG71Tpp4bpGRwS', enabled: true, last_run: { status: 'SUCCEEDED', fired_at: new Date(Date.now() - 36e5).toISOString() } }, { id: 'trig_01UfgjKZQci4F9tJqq4CYx2S', enabled: true, last_run: { status: 'FAILED', fired_at: new Date(Date.now() - 864e5).toISOString() } }] }) }] } }; window.__fired.push({ sv, t, i }); return { content: [], payload: {} }; } };
     window.claude = { use: async n => n === 'tts' ? TTS : n === 'mcp' ? MCP : n === 'downloads' ? { save: async f => { window.__saved = f; } } : n === 'db' ? {
-      doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); } }),
+      doc: x => ({ get: async () => snap(x, M.get(x)), set: async v => { M.set(x, JSON.parse(JSON.stringify(v))); }, delete: async () => { M.delete(x); } }),
       collection: c => ({ get: async () => ({ docs: [...M].filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => snap(k, v)) }) }) } : null };
   }, DOC);
   // Ogni richiesta fuori dall'app viene bloccata e contata.
@@ -168,7 +168,18 @@ const prova = (nome, ok, info = '') => { esiti.push({ nome, ok }); console.log(`
     await rb.click(); const n1 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length); await rb.click(); await p.waitForTimeout(300);
     const n2 = await p.evaluate(() => window.__fired.filter(f => f.t === 'fire_trigger').length);
     prova('Salute: stato delle attività e rilancio con conferma', /non riuscito/.test(sal) && /Regolare/.test(sal) && n2 === n1 + 1, `fire ${n1}→${n2}`);
-    await p.screenshot({ path: path.join(OUT, '8-plancia-salute.png') });
+    await p.screenshot({ path: path.join(OUT, '8-plancia-attivita.png') });
+    // Salute personale: import dal Comando rapido (righe JSON e CSV), grafici, nessun dato fuori dal database privato
+    await p.click('#pseg button:nth-child(6)'); await p.waitForTimeout(600);
+    const gg = k => { const d = new Date(Date.now() - k * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    const jl = [0, 1, 2].map(k => JSON.stringify({ data: gg(k), passi: 8000 + k * 500, riposo: 58 + k, hrv: 45, sonno: '7,2', kcal: 520, esercizio: 34 })).join('\n');
+    await p.setInputFiles('#plist input[type=file]', { name: 'salute.jsonl', mimeType: 'text/plain', buffer: Buffer.from(jl) }); await p.waitForTimeout(800);
+    await p.setInputFiles('#plist input[type=file]', { name: 'vecchi.csv', mimeType: 'text/csv', buffer: Buffer.from(`data;steps;resting_hr\n${gg(3).split('-').reverse().join('/')};12000;61\nnon-una-data;5;5\n${gg(4)};999999;60`) }); await p.waitForTimeout(800);
+    const sk = await p.evaluate(() => [...window.__db.keys()].filter(k => k.startsWith('salute/')).sort());
+    const tl = await p.locator('#plist .tile.met').count();
+    const big = await p.evaluate(() => [...window.__db].filter(([k]) => k.startsWith('salute/')).some(([, v]) => v.passi > 100000));
+    prova('Salute: importa righe JSON e CSV, scarta i valori impossibili, mostra le medie', sk.length === 5 && tl === 6 && !big, `${sk.length} giorni, ${tl} misure`);
+    await p.screenshot({ path: path.join(OUT, '10-plancia-salute.png') });
     await p.click('#pldone'); await p.waitForTimeout(400);
     prova('«paper» a voce apre la plancia', /paper/i.test(await di('paper')) && await p.evaluate(() => document.body.classList.contains('pla')));
     await p.click('#pldone'); await p.waitForTimeout(400);

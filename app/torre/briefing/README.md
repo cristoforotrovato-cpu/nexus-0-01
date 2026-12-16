@@ -12,3 +12,6 @@ Formato: `{"at": ISO UTC, "giorno": "aaaa-mm-gg", "lette": N, "campi": {campo: N
 **Campi facoltativi (v16.1, widget «Terminale Nexus»):**
 - `attesa`: numero di decisioni in attesa nella coda dell'app (solo il numero, mai i titoli: il repo è pubblico). 0 o assente se non si sa.
 - `domanda`: la domanda del giorno di Zephyr per il CANALE APERTO, in italiano, al massimo 70 caratteri, legata a una delle schede. Nessun nome di persona.
+
+## Fili (dal 17/12/2026)
+`"fili"`: i primi 3 incroci tra fonti di `strumenti/fili/fili.py`, per ognuno solo `{"nome","segnali","fonti"}`. Sono nomi di concetti pubblici (es. «IA × Regole»): mai temi seguiti, ordini o dati personali. Il widget li mostra nel formato extra-grande, in quello orizzontale per iPad e nella schermata di blocco; la striscia apre la Watchtower.

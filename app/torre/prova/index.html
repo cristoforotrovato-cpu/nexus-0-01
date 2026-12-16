@@ -117,6 +117,10 @@ body.radar #radar,body.prof #prof,body.dec #dec,body.ord #ord,body.pla #pla{tran
 .card.tap{cursor:pointer}.card.tap:active{transform:scale(.98)}
 .sett details.an{margin-top:8px;border-radius:12px;background:rgba(255,255,255,.05);padding:0 12px}.sett details.an summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cy);list-style:none}.sett details.an summary::-webkit-details-marker{display:none}.sett details.an summary::after{content:'›';margin-left:auto;transition:transform .25s var(--ease)}.sett details[open].an summary::after{transform:rotate(90deg)}.sett h5{margin:10px 0 2px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.sett .cf{padding:6px 0;border-top:1px solid rgba(255,255,255,.06)}.sett .cf a,.sett .ant{display:block;min-height:0;padding:0;background:none;color:var(--cy);font-size:14px}.sett .cf p{font-size:13px;margin:2px 0}.sett .cf p.si{color:#9fe3b0}.sett .cf p.no{color:#ffb4a8}
 .sett .prop{border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:10px}.sett .prop>b{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}.sett h4{margin:4px 0;font-size:15px;font-weight:600}.sett .ps{font-size:13px;color:var(--mut)}
+.rng{display:flex;gap:8px}.rng button{flex:1;min-height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.rng button[aria-pressed=true]{background:var(--cy);color:var(--on)}
+.tile.met{cursor:default;gap:4px}.tile.met b{font-size:22px}.tile.met small{font-size:11px;color:var(--mut)}.spk{width:100%;height:32px;display:block;margin-top:4px}
+.ac.pad{display:flex;gap:8px;flex-wrap:wrap}.ac.pad button{min-height:40px;border-radius:12px;padding:0 14px;border:0;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}.ac.pad button.si{background:var(--cy);color:var(--on)}
+details.guida{border-radius:14px;background:rgba(255,255,255,.05);padding:0 14px}details.guida summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}details.guida p{font-size:13px;color:#c9dbe8;margin:0 0 8px;line-height:1.4}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;min-height:76px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}.tile b{font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}.tile.cy b{color:var(--cy)}.tile.or b{color:#ff9f0a}
 .salve{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:2px 4px 0}.benv{margin:0 4px 4px;font-size:22px;font-weight:600}
 .sez{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 4px 0}
@@ -939,7 +943,7 @@ const leggiVoce=x=>`${TIPI[x.tipo]||'Proposta'} da ${AG[x.agente]?AG[x.agente].n
 const prossima=(dopo)=>{const att=DEC.filter(x=>x.stato==='attesa');const i=dopo?att.indexOf(dopo)+1:0;return att[i]||null};
 async function comando(q){
  const t=norm(q).replace(/[.,;:!?«»"'’]/g,' ').replace(/\s+/g,' ').trim();
- if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «fili» (cosa sta emergendo), «paper», «studio», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
+ if(/^(aiuto|comandi|cosa posso dire)/.test(t)){rispondi(q,'Puoi dire: «ordina a Lucien…» (o «ordina subito a…»), «ordini», «briefing», «cosa c\'è da decidere», poi «sì», «no» o «salta»; «annulla»; «passami Cassius»; «oggi», «fili» (cosa sta emergendo), «paper», «studio», «attività», «salute», «apri il radar», «apri la coda», «chiudi»; «basta» per zittirmi. Tutto il resto lo giro all\'agente.');return true}
  if(/^(basta|stop|silenzio|zitto)$/.test(t)){if(tts)tts.stop();vctx=null;return true}
  {const o=t.match(/^(?:ordina|ordine)( subito)?(?: a| per)? (\w+)\s+(.+)$/);if(o&&NOMI.includes(o[2])){const k=o[2],testo=q.replace(new RegExp('^.*?'+k+'[,:]?\\s*','i'),'').trim();const tipo=(Object.entries(OTIPI).find(([,v])=>v[1]===k)||['libero'])[0];const x=await creaOrdine(k,tipo,testo,'voce',!!o[1]);rispondi(q,x?`Ordine per ${AG[k].n} registrato: ${OTIPI[tipo][0].toLowerCase()}. `+(x.msg||'Lo esegue la Redazione al prossimo giro.'):'Non riesco a salvare l\'ordine: serve l\'accesso al database.');return true}}
  if(/^(ordini|a che punto|stato ordini)/.test(t)){const a=ORD.filter(x=>/^(coda|lavoro|rifare)$/.test(x.stato)).length,p=ORD.filter(x=>x.stato==='approvare').length;openOrd(true,p?'approvare':'attivi');rispondi(q,`${a} ordini in corso, ${p} da approvare.`);return true}
@@ -947,7 +951,8 @@ async function comando(q){
  if(/^(fili|i fili|cosa (sta emergendo|emerge)|che fili ci sono)/.test(t)){openPla(true,'fili');rispondi(q,FILI.length?`${FILI.length} fili. Il più forte: ${FILI[0].nome}, ${FILI[0].fonti.length} fonti${FILI[0].trend?', '+FILI[0].trend:''}. Poi ${FILI.slice(1,3).map(o=>o.nome).join(' e ')||'nient’altro'}.`:'Nessun incrocio forte per ora.');return true}
  if(/^(apri )?(i )?paper$/.test(t)){openPla(true,'paper');rispondi(q,'Apro i paper.');return true}
  if(/^(apri )?(lo )?(studio|caroselli|calendario)$/.test(t)){openPla(true,'studio');rispondi(q,'Apro lo studio.');return true}
- if(/^(salute|stato (delle )?attivita|apri( la)? salute)$/.test(t)){openPla(true,'salute');rispondi(q,'Controllo le attività programmate.');return true}
+ if(/^(attivita|stato (delle )?attivita|apri( le)? attivita)$/.test(t)){openPla(true,'attivita');rispondi(q,'Controllo le attività programmate.');return true}
+ if(/^(salute|i miei dati|come sto|apri( la)? salute)$/.test(t)){openPla(true,'corpo');rispondi(q,'Ecco i tuoi dati di salute. Restano solo qui, e non sono un parere medico.');return true}
  if(/^apri( il)? radar/.test(t)){openRadar(true);rispondi(q,'Apro il Radar.');return true}
  if(/^apri( la)? (coda|decision)/.test(t)){openDec(true);rispondi(q,'Apro la coda da decidere.');return true}
  if(/^(chiudi|torna)/.test(t)){openPla(false);openRadar(false);openDec(false);openOrd(false);openProf(false);rispondi(q,'Fatto.');return true}
@@ -970,7 +975,7 @@ async function comando(q){
 comandoV=comando;
 // CASSAFORTE: backup dell'intero database cifrato sul dispositivo (AES-GCM 256, chiave da PBKDF2-SHA256, 310 000 giri).
 // La frase segreta non lascia mai il telefono e non viene salvata: senza di lei il file è illeggibile, anche per Claude e per chi lo trova.
-{const COLL=['torre','decisioni','ordini','artefatti','richieste'];let vModo='salva';const msg=x=>$('#vmsg').textContent=x;
+{const COLL=['torre','decisioni','ordini','artefatti','richieste','salute'];let vModo='salva';const msg=x=>$('#vmsg').textContent=x;
  const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
  const chiave=async(pw,salt,it)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
  const apri=m=>{vModo=m;$('#vpan').hidden=false;$('#vgo').textContent=m==='salva'?'Cifra e salva':'Scegli il file e decifra';$('#vpw').value='';msg('');$('#vpw').focus()};
@@ -990,7 +995,7 @@ comandoV=comando;
    for(const [k,v] of Object.entries(dati||{})){if(!COLL.includes(k.split('/')[0])||k.split('/').length!==2||!v||typeof v!=='object')continue;try{await db.doc(k).set(v);n++}catch(e){}}
    $('#vpw').value='';msg(`Ripristinati ${n} documenti.`);LOADALL()}catch(e){msg('File non valido o frase sbagliata.')}};}
 // ---- PLANCIA: Oggi · Paper · Studio · Salute ----
-let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili','Fili'],['paper','Paper'],['studio','Studio'],['salute','Salute']];
+let RED=null,pVista='oggi',SAL=null,salMsg='';const PSEG=[['oggi','Oggi'],['fili','Fili'],['paper','Paper'],['studio','Studio'],['attivita','Attività'],['corpo','Salute']];
 const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni giorno alle 6:43',h:[[6,43]],ore:24},
  {id:TRIG,n:'Redazione · ordini agli agenti',q:'Ogni giorno alle 7:47, 13:47 e 20:47',h:[[7,47],[13,47],[20,47]],ore:12},
  {id:'trig_01UfgjKZQci4F9tJqq4CYx2S',n:'Ronda dei canali ufficiali',q:'Il lunedì alle 7:23',h:[[7,23]],dow:1,ore:168},
@@ -999,7 +1004,7 @@ const GIRI=[{id:'trig_01LmMUWYs6eykFTs5BwCzxb6',n:'Briefing del mattino',q:'Ogni
 const prossimo=g=>{const n=new Date();for(let k=0;k<8;k++)for(const[h,m]of g.h){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,h,m);if(d>n&&(g.dow==null||d.getDay()===g.dow))return d}return null};
 const ora=d=>d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 const quando=d=>{const o=new Date();o.setHours(0,0,0,0);const g=Math.round((new Date(d).setHours(0,0,0,0)-o)/864e5);return g===0?'oggi':g===1?'domani':g===-1?'ieri':g>1&&g<7?new Date(d).toLocaleDateString('it-IT',{weekday:'long'}):giorno(d)};
-const openPla=(o,v)=>{D.classList.toggle('pla',o);$('#pla').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec','ord');openSheet(false);if(v)pVista=v;renderPla();if(pVista==='salute'||(pVista==='oggi'&&!SAL))statoGiri()}};
+const openPla=(o,v)=>{D.classList.toggle('pla',o);$('#pla').setAttribute('aria-hidden',!o);if(o){D.classList.remove('menu','radar','dec','ord');openSheet(false);if(v)pVista=v;renderPla();if(pVista==='attivita'||(pVista==='oggi'&&!SAL))statoGiri()}};
 $('#pbtn').onclick=()=>openPla(true);$('#pldone').onclick=()=>openPla(false);
 const sezT=t=>mk('div','sez',t);
 const pOrd=async(c,agente,tipo,testo)=>{const m=c.querySelector('.stato')||c.appendChild(mk('div','stato'));m.textContent='Invio…';const x=await creaOrdine(agente,tipo,testo,'plancia',false);m.textContent=x?`In coda per ${AG[agente].n} ✓ · lo segui in Ordini`:'Non salvato: serve l’accesso al database.'};
@@ -1108,11 +1113,49 @@ function cardSett(){const c=mk('article','card sett');c.append(mk('div','tp','Ze
  return c}
 function vFili(L){L.append(mk('p','note','Temi che tornano su più fonti e più campi del radar, con quanto ricorrono nei giorni. Ogni filo suggerisce un paper, un post, uno strumento e una domanda: decidi tu cosa diventa un ordine.'));
  if(SETT&&(SETT.proposte||[]).length)L.append(cardSett());if(!FILI.length){L.append(mk('div','vuoto',(RDR&&RDR.schede||[]).length?'Nessun incrocio abbastanza forte oggi.':'I fili arrivano con il briefing delle 6:43.'));return}for(const o of FILI)L.append(cardFilo(o,true))}
+// ---- SALUTE PERSONALE (Apple Watch via Comandi rapidi): dati sanitari, categoria particolare (art. 9 GDPR).
+// Restano nel database privato dell'app (salute/AAAA-MM-GG). Mai nei repo, nel widget o mandati agli agenti. Non è un parere medico.
+const MIS=[['passi','Passi','',0,100000,0],['riposo','Battito a riposo','bpm',25,200,0],['hrv','Variabilità cardiaca','ms',1,300,0],['sonno','Sonno','h',0,24,1],['kcal','Energia attiva','kcal',0,10000,0],['esercizio','Esercizio','min',0,1440,0]];
+const ALIAS={data:'data',date:'data',giorno:'data',passi:'passi',steps:'passi',step_count:'passi',riposo:'riposo',resting_hr:'riposo',resting_heart_rate:'riposo',frequenza_riposo:'riposo',hrv:'hrv',heart_rate_variability:'hrv',sonno:'sonno',sleep:'sonno',sleep_hours:'sonno',ore_sonno:'sonno',kcal:'kcal',active_energy:'kcal',energia_attiva:'kcal',calorie:'kcal',esercizio:'esercizio',exercise:'esercizio',exercise_minutes:'esercizio',minuti_esercizio:'esercizio'};
+let CORPO=null,cRange=30;
+const isoG=v=>{const s=String(v||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return null};
+const numIt=v=>{if(typeof v==='number')return v;const s=String(v??'').trim().replace(/\s/g,'');if(!s)return NaN;return Number(/,\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''))};
+function righeSalute(testo){const t=String(testo||'').trim();if(!t)return[];let o=[];
+ try{const j=JSON.parse(t);o=Array.isArray(j)?j:(j&&Array.isArray(j.giorni)?j.giorni:[j])}catch(e){
+  const ll=t.split(/\r?\n/).filter(Boolean);if(ll.every(l=>/^\s*\{/.test(l))){for(const l of ll)try{o.push(JSON.parse(l))}catch(_){}}
+  else{const sep=ll[0].includes(';')?';':ll[0].includes('\t')?'\t':',',h=ll[0].split(sep).map(x=>x.trim().toLowerCase());for(const l of ll.slice(1)){const c=l.split(sep);o.push(Object.fromEntries(h.map((k,i)=>[k,c[i]])))}}}
+ const out={};for(const r of o){if(!r||typeof r!=='object')continue;const n={};for(const[k,v]of Object.entries(r)){const a=ALIAS[String(k).trim().toLowerCase().replace(/[\s-]+/g,'_')];if(a)n[a]=v}
+  const g=isoG(n.data);if(!g)continue;const d=out[g]||{};for(const[k,,,lo,hi]of MIS){const x=numIt(n[k]);if(Number.isFinite(x)&&x>=lo&&x<=hi)d[k]=Math.round(x*10)/10}if(Object.keys(d).length)out[g]=d}
+ return Object.entries(out)}
+async function loadCorpo(){const db=await use('db');if(!db){CORPO={};return}try{CORPO=Object.fromEntries(docs(await db.collection('salute').get()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.id)).map(({id,...v})=>[id,v]))}catch(e){CORPO={}}}
+async function importaCorpo(files,msg){const db=await use('db');if(!db){msg('Serve l’accesso al database.');return}let n=0,g=0;
+ for(const f of files){if(f.size>5e6){msg('File troppo grande (max 5 MB).');continue}for(const[d,v]of righeSalute(await f.text())){const nuovo={...(CORPO[d]||{}),...v};try{await db.doc('salute/'+d).set(nuovo);CORPO[d]=nuovo;n++}catch(e){}g++}}
+ msg(n?`Importati ${n} ${n===1?'giorno':'giorni'}.`:g?'Non sono riuscito a salvare: riprova.':'Nel file non ho trovato giorni validi.');renderPla()}
+const ultimi=k=>{const o=new Date();o.setHours(0,0,0,0);const a=[];for(let i=k-1;i>=0;i--){const d=new Date(o.getTime()-i*864e5),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;a.push(s)}return a};
+const media=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function spark(v,col){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 100 32');s.setAttribute('preserveAspectRatio','none');s.classList.add('spk');s.setAttribute('aria-hidden','true');
+ const p=v.map((y,i)=>[i,y]).filter(q=>q[1]!=null);if(p.length<2)return s;const lo=Math.min(...p.map(q=>q[1])),hi=Math.max(...p.map(q=>q[1])),r=hi-lo||1,X=i=>i/(v.length-1)*100,Y=y=>29-(y-lo)/r*26;
+ const pa=document.createElementNS(ns,'path');pa.setAttribute('d',p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join(''));pa.setAttribute('fill','none');pa.setAttribute('stroke',col);pa.setAttribute('stroke-width','1.6');pa.setAttribute('vector-effect','non-scaling-stroke');pa.setAttribute('stroke-linejoin','round');
+ const c=document.createElementNS(ns,'circle'),u=p[p.length-1];c.setAttribute('cx',X(u[0]));c.setAttribute('cy',Y(u[1]));c.setAttribute('r','2.2');c.setAttribute('fill',col);s.append(pa,c);return s}
+const fmt=(x,dec)=>x==null?'—':x.toLocaleString('it-IT',{maximumFractionDigits:dec,minimumFractionDigits:dec});
+function vCorpo(L){if(!CORPO){L.append(mk('div','vuoto','Leggo i tuoi dati…'));loadCorpo().then(renderPla);return}
+ L.append(mk('p','note','Solo tuoi: restano nel database privato dell’app. Non vanno nei repo, nel widget né agli agenti. Non è un parere medico.'));
+ const R=mk('div','rng');for(const k of[7,30,90]){const b=btn(k+' giorni',()=>{cRange=k;renderPla()});b.setAttribute('aria-pressed',k===cRange);R.append(b)}L.append(R);
+ const gg=ultimi(cRange),pr=ultimi(cRange*2).slice(0,cRange),ok=Object.keys(CORPO).length;
+ if(!ok)L.append(mk('div','vuoto','Ancora nessun dato. Collega l’Apple Watch con il Comando rapido qui sotto, poi importa il file.'));
+ else{const g=mk('div','tiles');for(const[k,n,u,,,dec]of MIS){const v=gg.map(d=>CORPO[d]&&CORPO[d][k]!=null?CORPO[d][k]:null),pv=pr.map(d=>CORPO[d]&&CORPO[d][k]!=null?CORPO[d][k]:null).filter(x=>x!=null),vv=v.filter(x=>x!=null);if(!vv.length)continue;
+   const m=media(vv),mp=media(pv),dl=mp?((m-mp)/mp*100):null,t=mk('div','tile met');t.append(mk('span',null,n),mk('b',null,fmt(m,dec)+(u?' '+u:'')),mk('small',null,`media ${cRange} gg`+(dl!=null&&Math.abs(dl)>=1?` · ${dl>0?'+':''}${Math.round(dl)}% sul periodo prima`:'')),spark(v,'#00bfff'));t.setAttribute('aria-label',`${n}: media ${fmt(m,dec)} ${u}`);g.append(t)}L.append(g);
+  const ul=Object.keys(CORPO).sort().pop();L.append(mk('p','note',`Ultimo giorno importato: ${quando(ul)} · ${ok} giorni in archivio.`))}
+ const ac=mk('div','ac pad'),inp=mk('input');inp.type='file';inp.accept='.json,.jsonl,.csv,.txt,application/json,text/csv,text/plain';inp.multiple=true;inp.hidden=true;const ms=mk('div','note');
+ inp.onchange=()=>{if(inp.files.length)importaCorpo([...inp.files],t=>ms.textContent=t);inp.value=''};ac.append(btn('Importa dati',()=>inp.click(),'si'),inp);
+ ac.append(btn('Cancella tutto',async b=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Conferma: cancella i dati salute';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Cancella tutto'}},4000);return}const db=await use('db');if(!db)return;for(const d of Object.keys(CORPO)){try{await db.doc('salute/'+d).delete()}catch(e){}}CORPO={};renderPla()},'no'));L.append(ac,ms);
+ const h=mk('details','guida');h.append(mk('summary',null,'Collegare l’Apple Watch (Comandi rapidi, gratis)'));
+ for(const p of['1. Apri Comandi rapidi → Nuovo comando, chiamalo «Nexus Salute».','2. Aggiungi «Trova campioni salute»: Tipo Passi, Data di inizio oggi, Raggruppa per Giorno. Poi «Calcola statistiche»: Somma. Ripeti per Energia attiva (Somma), Minuti di esercizio (Somma), Frequenza cardiaca a riposo (Media), Variabilità della frequenza cardiaca (Media), Analisi del sonno della notte (Somma della durata, in ore).','3. Aggiungi «Dizionario» con le chiavi data (Data attuale, formato AAAA-MM-GG), passi, kcal, esercizio, riposo, hrv, sonno, ognuna col suo risultato.','4. Aggiungi «Aggiungi al file di testo»: il Dizionario, nel file iCloud Drive/Nexus/salute.jsonl, a capo dopo ogni voce.','5. In Automazione: Ora del giorno 23:30, ogni giorno, Esegui subito → «Nexus Salute».','6. Quando vuoi aggiornare la Watchtower: Importa dati → scegli salute.jsonl. I giorni già presenti si aggiornano, non si duplicano.','Accetto anche JSON, righe JSON o CSV con intestazione: data, passi, riposo, hrv, sonno, kcal, esercizio.'])h.append(mk('p',null,p));L.append(h)}
 function plaBadge(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):''}
 function plaAgg(){plaBadge();if(D.classList.contains('pla')&&pVista==='oggi')renderPla()}
 function renderPla(){const tot=DEC.filter(x=>x.stato==='attesa').length+ORD.filter(x=>x.stato==='approvare').length;$('#pbtn b').textContent=tot?String(tot):'';
- if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='salute'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
- const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,salute:vSalute})[pVista](L)}
+ if(!D.classList.contains('pla'))return;const S=$('#pseg');S.textContent='';for(const[k,n]of PSEG){const b=btn(n,()=>{pVista=k;renderPla();if(k==='attivita'&&!SAL)statoGiri()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===pVista);S.append(b)}
+ const L=$('#plist');L.textContent='';L.scrollTop=0;({oggi:vOggi,fili:vFili,paper:vPaper,studio:vStudio,attivita:vSalute,corpo:vCorpo})[pVista](L)}
 plaR=plaAgg;const REDP=fetch('dati/redazione.json').then(r=>r.ok?r.json():null).then(j=>{RED=j;caricaConc(j);aggiornaFili();renderPla()}).catch(()=>{});
 const LOADALL=()=>{loadTorre();loadRadar();loadTemi();loadDec();loadOrd();loadArt();loadSett()};
 LOADALL();setInterval(()=>{if(!document.hidden)LOADALL()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)LOADALL()});
