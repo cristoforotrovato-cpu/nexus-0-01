@@ -168,3 +168,7 @@ Punteggio da 1 a 5 su sei criteri: forma · luce · materiali · movimento · ca
 - Nuovo pulsante con la spunta: la coda delle decisioni in attesa, con Sì/No e Annulla. Le scelte restano nel database privato; le esegue la sessione successiva. Vedi `CODA.md`.
 - Radar: «＋ Tema» con parole chiave; le schede corrispondenti salgono in cima con la stella e hanno il loro filtro.
 - `ronda.py --temi FILE` marca gli elementi che nominano un tema. Prove: 18/18 sul telefono, 7 test della ronda.
+
+## 16/12/2026 — controllo di sicurezza di tutte le repo
+- Nessun segreto e nessun dato personale di terzi nella storia di nexus-0-01, P-contro-NP e divario-retributivo-di-genere; il materiale sul lavoro è solo aggregato.
+- Aggiunti: analisi del codice CodeQL (`.github/workflows/codeql.yml`), Dependabot, `SECURITY.md` con la segnalazione privata, regole `.gitignore` per i segreti, `persist-credentials: false` nelle prove.
