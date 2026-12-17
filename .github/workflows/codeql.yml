@@ -1,12 +1,11 @@
 # Analisi del codice di GitHub (CodeQL): gratuita per le repo pubbliche.
 # Cerca falle nel Python, nel JavaScript dell'app e nei workflow stessi.
+# Gira solo quando arriva codice nuovo (push su main o pull request): niente giro settimanale.
 name: Sicurezza del codice
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "41 4 * * 3"
   workflow_dispatch:
 permissions:
   contents: read
