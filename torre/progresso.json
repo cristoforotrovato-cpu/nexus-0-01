@@ -1,12 +1,12 @@
 {
-  "fonte": "torre/eventi.jsonl fino a E000018",
+  "fonte": "app/torre/registro/eventi.jsonl fino a E000018",
   "totali": {
     "eventi": 18,
     "corretti": 0,
     "verdetti": 1,
     "approved": 1,
-    "strumenti": 0,
-    "fonti": 0
+    "fonti": 1,
+    "idee": 0
   },
   "giorni": {
     "2026-12-15": {

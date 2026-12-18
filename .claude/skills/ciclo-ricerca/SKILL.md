@@ -51,11 +51,7 @@ Scegli **un** tema con questa precedenza: (a) tema del Direttore; (b) segnale di
 ## 7. Chiusura e memoria
 - **ambrose** → aggiorna `registro-ricerche.md` (riga del ciclo + bilanciamento), `domande-aperte.md` (i non-so), `registro-estro.md` (le deviazioni non usate con il loro perché), `coda-temi.md` (stato del tema scelto + segnali deboli di Lucien e le 1–2 migliori idee di Zephyr come nuovi candidati). Scrive `09-chiusura.md`: tre righe per il Direttore. Se il ciclo è APPROVED, aggiunge una riga a `portfolio/README.md` (competenza → file del ciclo → ruoli).
 
-- **Watchtower** (sessione principale, zero token degli agenti). La fonte dello stato è il registro `torre/eventi.jsonl`; schema e regole in `torre/README.md`.
-  1. Alla fine di ogni passo del ciclo, aggiungi in fondo al registro gli eventi del passo (`stato_agente`, `verdetto`, `nota`), con `origine: "sessione"` e `rif` al file del ciclo. Non modificare né cancellare righe già scritte: un errore si corregge con un evento `correzione`.
-  2. Esegui `python3 torre/rigenera.py --base HEAD`. Se fallisce, correggi le righe nuove e rilancia; non scrivere mai a mano `stato.json` o `progresso.json`.
-  3. Fai commit di `eventi.jsonl`, `stato.json` e `progresso.json` insieme.
-  4. Con `db_write` copia il contenuto di `torre/stato.json` nel documento `torre/stato` dei due artifact: «Quartier generale Nexus» (slug `a5078389-cc21-4f4d-ad57-8b15f16bda86`) e «Watchtower 3D — sala comune» (slug `d561a71d-a972-47bf-a261-349a880ce6a6`). Prima di scrivere leggi la versione con `db_get` e passala come `ifVersion`. Gli artifact sono una copia: se divergono dal repo, vince il repo.
+- **Watchtower** (sessione principale, zero token degli agenti). Lo stato si scrive nel registro del repo privato `nexus-watchtower` (`app/torre/registro/`, schema e regole nel suo README), che rigenera `torre/stato` per l'app. In questo repo arriva solo `torre/progresso.json`, con il sì del Direttore.
 
 ## 8. Consegna
 - Commit sul branch di lavoro con messaggio `Ciclo di ricerca AAAA-MM-GG — <tema> (<verdetto>)`. Non pubblicare nulla fuori dal repository: post e paper li decide il Direttore.
