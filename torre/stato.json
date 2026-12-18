@@ -29,7 +29,7 @@
       "stato": "dorme"
     }
   },
-  "aggiornato": "18/12/2026 09:00",
+  "aggiornato": "18/12/2026 09:20",
   "eventi": [
     {
       "chi": "lucien",
@@ -80,11 +80,16 @@
       "chi": "sistema",
       "t": "18/12 09:00",
       "testo": "Registro avviato: eventi ricostruiti dal documento torre/stato del 15/12/2026, l'ultimo scritto prima del registro"
+    },
+    {
+      "chi": "direttore",
+      "t": "18/12 09:20",
+      "testo": "Ogni carosello chiude con la slide Verifica; il README apre con l indice dei post"
     }
   ],
   "verdetto": {
     "cosa": "Standard «Il 16% o il 32%?» (r2)",
     "esito": "APPROVED"
   },
-  "fonte": "torre/eventi.jsonl fino a E000017"
+  "fonte": "torre/eventi.jsonl fino a E000018"
 }

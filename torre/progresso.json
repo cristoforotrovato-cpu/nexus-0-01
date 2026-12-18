@@ -1,7 +1,7 @@
 {
-  "fonte": "torre/eventi.jsonl fino a E000017",
+  "fonte": "torre/eventi.jsonl fino a E000018",
   "totali": {
-    "eventi": 17,
+    "eventi": 18,
     "corretti": 0,
     "verdetti": 1,
     "approved": 1,
@@ -28,7 +28,7 @@
       ]
     },
     "2026-12-18": {
-      "eventi": 1,
+      "eventi": 2,
       "verdetti": [],
       "agenti_al_lavoro": []
     }

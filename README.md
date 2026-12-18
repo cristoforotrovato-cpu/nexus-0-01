@@ -6,6 +6,17 @@
 
 Questo repository è la macchina a vista: il manuale che governa la redazione, le schede degli agenti che ci lavorano, la pipeline con cui nascono i caroselli — e, da dicembre 2026, **la casa dei paper**: i documenti lunghi e citabili che stanno dietro ai post. La pagina è la vetrina; questo repo è l'anagrafe. La trasparenza non è un disclaimer: è il formato.
 
+## Dal post al codice — indice dei post
+
+Arrivi da Instagram? Ogni carosello chiude con una slide **Verifica** che indica un percorso di questo repository. Qui ogni post ha la sua riga: dove trovare le fonti, i calcoli, il verdetto del revisore e gli errori corretti.
+
+| Post | Uscita | Cosa trovi | Parti da qui |
+|---|---|---|---|
+| **Notizie #001** — «Il conto» | 15/12/2026 | il paper con ogni numero alla fonte; i dati 2020–2026; i verdetti di Cassius sul post; l'errata | [`paper/notizie/001-il-conto.md`](paper/notizie/001-il-conto.md) · [kit e verdetti](kit/notizie-001/) · [dati](paper/notizie/dati/) · [errata](paper/notizie/errata/errata.md) |
+| **Decisioni #001** — «L'ancoraggio» | 18/12/2026 | il paper sull'effetto di ancoraggio, dalle stime del 1974 agli agenti di prezzo; l'errata | [`paper/decisioni/001-ancoraggio.md`](paper/decisioni/001-ancoraggio.md) · [errata](paper/decisioni/errata/errata.md) |
+
+Le slide Verifica si generano con [`pipeline/slide_verifica.py`](pipeline/slide_verifica.py); quelle dei post già usciti sono in [`kit/verifica/`](kit/verifica/).
+
 ## La redazione
 
 | Nome | Detto | Ruolo | Si occupa di |
