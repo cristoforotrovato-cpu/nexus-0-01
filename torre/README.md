@@ -31,19 +31,30 @@ Ogni riga è un oggetto JSON con questi campi:
 | `origine` | sì | `sessione` (scritto durante un ciclo), `watchtower` (arrivato dall'app), `migrazione` (ricostruito da dati precedenti al registro) |
 | `testo` | sì | una riga leggibile, al massimo 200 caratteri |
 | `dati` | dipende dal tipo | oggetto, vedi sotto |
-| `rif` | no | percorso del file del repo a cui l'evento si riferisce, per esempio `ricerche/cicli/2026-12-15-16-o-32/07-verdetto.md` |
+| `rif` | dipende dal tipo | percorso di un file **che esiste** nel repo, per esempio `ricerche/cicli/2026-12-15-16-o-32/07-verdetto.md` |
 
 ### Tipi
 
-| `tipo` | `chi` ammessi | `dati` obbligatori |
-|---|---|---|
-| `stato_agente` | un agente | `stato` (`lavora`, `attende`, `pausa`, `dorme`) e `attivita` (al massimo 120 caratteri) |
-| `verdetto` | `cassius` | `cosa` (che cosa è stato giudicato) e `esito` (`APPROVED`, `EDITABILE`, `EDITABILE — al Direttore`) |
-| `nota` | chiunque | nessuno |
-| `decisione` | `direttore` | nessuno; il testo dice cosa è stato deciso |
-| `correzione` | chiunque | `corregge` (l'`id` dell'evento sbagliato) e `motivo` |
+| `tipo` | `chi` ammessi | `dati` obbligatori | `rif` |
+|---|---|---|---|
+| `stato_agente` | un agente | `stato` (`lavora`, `attende`, `pausa`, `dorme`) e `attivita` (al massimo 120 caratteri) | facoltativo |
+| `verdetto` | `cassius` | `cosa` (che cosa è stato giudicato) e `esito` (`APPROVED`, `EDITABILE`, `EDITABILE — al Direttore`) | facoltativo |
+| `nota` | un agente o `sistema` (**non il Direttore**) | nessuno | facoltativo |
+| `decisione` | `direttore` | nessuno; il testo dice cosa è stato deciso | **obbligatorio** |
+| `strumento` | chiunque | `uso`: che cosa ci può fare chi legge, al massimo 160 caratteri | **obbligatorio** |
+| `fonte` | `lucien` o `direttore` | `ente` e `url` (`https://`) di una fonte entrata nell'elenco approvato | facoltativo |
+| `correzione` | chiunque | `corregge` (l'`id` dell'evento sbagliato) e `motivo` | facoltativo |
 
 Un tipo o un valore nuovo si aggiunge prima qui, poi in `rigenera.py`, nello stesso commit.
+
+## Che cosa diventa pubblico
+
+Il repo è pubblico. La regola non è un elenco di parole vietate, ma la struttura: **entra solo ciò che ha una forma pubblica.**
+
+- **Il lavoro della redazione** su aggregati, non su persone (carta etica §1): stati degli agenti, verdetti, note di lavoro.
+- **Ciò che è utile a chi legge:** uno `strumento` (con il suo `uso`) o una `fonte` approvata.
+- **Le decisioni editoriali del Direttore**, sempre agganciate a un file del repo. Il Direttore non ha un tipo a testo libero: ciò che riguarda la sua vita non ha un posto dove andare.
+- **Da Watchtower** entrano solo `decisione`, `strumento` e `fonte`, e solo con `dati.pubblico: true`, cioè con un gesto esplicito di pubblicazione. Tutto il resto che l'app scrive (salute, uscite, banco, appunti) resta nel database dell'app e non ha un tipo per entrare qui.
 
 ## I controlli (cosa fa fallire `rigenera.py`)
 
@@ -51,10 +62,13 @@ Un tipo o un valore nuovo si aggiunge prima qui, poi in `rigenera.py`, nello ste
 - un `id` fuori sequenza o ripetuto, un `t` che torna indietro nel tempo;
 - una `correzione` che punta a un evento che non esiste o che viene dopo di lei;
 - con `--base <ref>`: il registro non inizia esattamente con il registro di quel commit (qualcuno ha modificato o cancellato righe già scritte invece di aggiungerne);
-- un evento che parla di salute: qualunque campo o testo con le parole `salute`, `sonno`, `peso`, `allenamento`, `battito`. Questo repository è pubblico; i dati personali e di salute del Direttore non entrano qui per nessuna ragione.
+- un `tipo` scritto da chi non può scriverlo (per esempio una `nota` del Direttore), o un `rif` mancante dove è obbligatorio, o che punta a un file che non esiste;
+- un evento dall'app senza `dati.pubblico: true`, o di un tipo che dall'app non può arrivare;
+- un possibile dato personale nel testo (email, telefono, codice fiscale, IBAN, handle social): sono gli stessi controlli di `redazione/controllo_privacy.py`, importati da lì.
 
 ## Cosa questo registro NON fa (ancora)
 
-- **Non riceve ciò che il Direttore scrive in Watchtower.** L'app oggi scrive decisioni, ordini, uscite, banco e registro nel proprio database. Portare quegli scritti qui è il passo successivo, e va deciso prima cosa può diventare pubblico.
+- **Non riceve ancora ciò che il Direttore scrive in Watchtower.** Le regole per riceverlo ci sono; manca nell'app il gesto «pubblica» che crea l'evento con `dati.pubblico: true`, e manca il passaggio che lo porta nel registro.
+- **Non legge le intenzioni.** Un agente può ancora scrivere in una `nota` di lavoro una frase personale su qualcuno senza email o numeri: la struttura riduce il rischio, non lo azzera. Lo copre il verdetto di Cassius sui file del ciclo, non questo script.
 - **Non è in tempo reale.** Lo stato avanza a ogni commit, non durante un passo.
 - **Non garantisce che gli eventi siano veri**: controlla la forma, non il contenuto. Il contenuto lo garantisce il fatto che ogni evento rimanda (`rif`) a un file del ciclo, che Cassius ha già verificato.
