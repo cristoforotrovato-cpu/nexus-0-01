@@ -1,0 +1,90 @@
+{
+  "agenti": {
+    "filo": {
+      "attivita": "Sintesi pronta: il titolo lo sceglie il Direttore",
+      "stato": "attende"
+    },
+    "cassius": {
+      "attivita": "Standard «16% o 32%» APPROVED al secondo giro",
+      "stato": "pausa"
+    },
+    "ambrose": {
+      "attivita": "Ciclo registrato, 4 non-so in domande aperte",
+      "stato": "pausa"
+    },
+    "lucien": {
+      "attivita": "Integrazione Istat: definizione cambiata da 7 a 8 tecnologie",
+      "stato": "pausa"
+    },
+    "vesper": {
+      "attivita": "Watchtower 3D v5: aspetta i tuoi fps e il tuo giudizio",
+      "stato": "attende"
+    },
+    "pascal": {
+      "attivita": "Numeri Eurostat rifatti; registro token aperto",
+      "stato": "pausa"
+    },
+    "zephyr": {
+      "attivita": "Idee in attesa nel Registro dell'Estro",
+      "stato": "dorme"
+    }
+  },
+  "aggiornato": "18/12/2026 09:00",
+  "eventi": [
+    {
+      "chi": "lucien",
+      "t": "15/12 20:20",
+      "testo": "Istat conferma: nel 2025 le tecnologie AI contate passano da 7 a 8"
+    },
+    {
+      "chi": "pascal",
+      "t": "15/12 20:20",
+      "testo": "serie Eurostat 2021-2025 rifatta, sha256 verificato"
+    },
+    {
+      "chi": "cassius",
+      "t": "15/12 20:30",
+      "testo": "EDITABILE: Istat ha pubblicato oggi il dato 2026, 29,5%"
+    },
+    {
+      "chi": "filo",
+      "t": "15/12 20:40",
+      "testo": "sintesi aggiornata al dato 2026"
+    },
+    {
+      "chi": "cassius",
+      "t": "15/12 20:50",
+      "testo": "round 2 APPROVED"
+    },
+    {
+      "chi": "ambrose",
+      "t": "15/12 20:55",
+      "testo": "ciclo registrato, anche quello del 14/12"
+    },
+    {
+      "chi": "pascal",
+      "t": "15/12 20:56",
+      "testo": "riga nel nuovo registro token"
+    },
+    {
+      "chi": "vesper",
+      "t": "15/12 22:15",
+      "testo": "direzione Ponte olografico e sala comune"
+    },
+    {
+      "chi": "vesper",
+      "t": "15/12 22:27",
+      "testo": "interfaccia nuova e dati veri nella sala"
+    },
+    {
+      "chi": "sistema",
+      "t": "18/12 09:00",
+      "testo": "Registro avviato: eventi ricostruiti dal documento torre/stato del 15/12/2026, l'ultimo scritto prima del registro"
+    }
+  ],
+  "verdetto": {
+    "cosa": "Standard «Il 16% o il 32%?» (r2)",
+    "esito": "APPROVED"
+  },
+  "fonte": "torre/eventi.jsonl fino a E000017"
+}

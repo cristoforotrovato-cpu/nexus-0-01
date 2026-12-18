@@ -1,0 +1,34 @@
+{
+  "fonte": "torre/eventi.jsonl fino a E000017",
+  "totali": {
+    "eventi": 17,
+    "corretti": 0,
+    "verdetti": 1,
+    "approved": 1
+  },
+  "giorni": {
+    "2026-12-15": {
+      "eventi": 16,
+      "verdetti": [
+        {
+          "cosa": "Standard «Il 16% o il 32%?» (r2)",
+          "esito": "APPROVED"
+        }
+      ],
+      "agenti_al_lavoro": [
+        "ambrose",
+        "cassius",
+        "filo",
+        "lucien",
+        "pascal",
+        "vesper",
+        "zephyr"
+      ]
+    },
+    "2026-12-18": {
+      "eventi": 1,
+      "verdetti": [],
+      "agenti_al_lavoro": []
+    }
+  }
+}
